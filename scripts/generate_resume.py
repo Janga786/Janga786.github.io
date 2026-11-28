@@ -214,7 +214,7 @@ def build_resume():
     story.extend(section_heading("Skills"))
     skill_rows = [
         ("Control", "joint PD + gravity/friction feed-forward (200 Hz over CAN), Jacobian and damped-least-squares IK, minimum-jerk trajectories, IMU-fused heading hold, Kuramoto CPG gaits, RL locomotion (PPO, Isaac Lab)"),
-        ("Robotics &amp; ML", "PyTorch, ROS 1/ROS 2, MoveIt, Isaac Lab, MuJoCo, Gazebo, NaVILA (VLN) deployment, YOLOv8/YOLO-World, Blender synthetic data, Open3D, LLM agents on Neo4j, AI coding agents &amp; orchestration (Claude Code, Codex, local LLMs)"),
+        ("Robotics &amp; ML", "PyTorch, ROS 1/ROS 2, MoveIt, Isaac Lab, MuJoCo, Gazebo, NaVILA (VLN) deployment, YOLOv8/YOLO-World, Blender synthetic data, Open3D, LLM agents on Neo4j"),
         ("Hardware", "board bring-up, soldering, embedded C drivers (GPIO, PWM, ADC, UART), ATmega PCB design, CAN bus, oscilloscope, logic analyzer, FPGA (Verilog, Vivado)"),
         ("Programming", "Python, C++, C, Verilog, Cypher; Linux, Docker, Git | Spanish (conversational)"),
     ]

@@ -17,7 +17,7 @@ export const profile: Profile = {
 
   longBio: [
     "I'm a computer engineering senior at Fort Lewis College, with minors in mathematics and business administration, graduating in May 2027. From May to August 2026 I did full-time research with Dr. Yiyan Li on a Booster K1 humanoid: NaVILA, a vision-language navigation model, issuing commands at about 1 Hz to a 50 Hz reinforcement-learning walking policy I trained. I added the K1 to the VLN-CE-Isaac benchmark and ran all 1,077 episodes in simulation. Pipeline fixes and policy retraining raised success from under 1% to 18.3%. That is still below the published 24.4% baseline for an H1 humanoid whose walking policy, like mine, used only proprioception. In a 2,400-episode ablation, two identically configured 300-episode runs scored 15.0% and 16.0% yet disagreed on 11.0% of individual episodes, so I now report every success rate with its uncertainty. NaVILA also ran live on the real K1 for two natural-language episodes using Booster's built-in walker; my own walking policy has only worked in simulation.",
-    "This fall I moved to hardware control on my senior-capstone arm, a seven-motor reBot B601-DM I am adapting for bridge crack inspection. My teammate is building a second arm, so I am the only person working on this one. I brought up its motors over CAN with a 200 Hz control loop and built its Jacobian, inverse kinematics, and a minimum-jerk planner. A slow torque test measured 6.6 N·m of gravity load at the elbow against 2.7 N·m from the URDF; gravity and friction feed-forward with retuned gains cut loaded-joint holding error from 0.04–0.05 rad to 0.005 rad or less.",
+    "This fall I moved to hardware control on my senior-capstone arm, a seven-motor reBot B601-DM I am adapting for bridge crack inspection. My teammate is building a second arm, so I am the only person working on this one. I brought up its seven motors over CAN with a 200 Hz control loop and built its Jacobian, damped-least-squares inverse kinematics, and a minimum-jerk planner. A slow torque test measured 6.6 N·m of gravity load at the elbow against 2.7 N·m from the URDF; gravity and friction feed-forward with retuned gains cut single-joint holding error from 0.04–0.05 rad to about 0.005 rad. The arm now runs a full inspection without contact on a 3D-printed plate with a crack-shaped groove: it searches with the wrist camera, segments the crack, turns depth into a 3D path, and traces it with the fingertip about 45 mm above the plate. Hand-eye calibration failed its 3 mm check (16.4 mm rms), so I re-estimated the camera's pose from data. In a 74-run session, encoder-based joint tracking on the trace was 2.04 mm rms over 9 repeated traces with a fitted friction model, against 4.82 mm over 3 with the earlier feed-forward. Separately, the camera measured the fingertip about 6 mm (6.2 mm median) from the crack centreline, and I have not yet explained why.",
     "Earlier projects gave me the rest of the stack. I led a four-person team that built an 18-DoF hexapod for NASA Space Grant's Colorado Robotics Challenge, designing its electrical system and extending its firmware (originally Mark W's open-source code) with heading hold and bump avoidance. As a solo summer research assistant under Dr. Kevin Wedeward, I revived two discontinued Rethink robots, Sawyer and Baxter. I also built xembench, a simulation benchmark for language-grounded manipulation across two robot bodies, a KUKA kinematics library with analytic, finite-difference, and URDF cross-checks, and point-cloud methods for a five-person LiDAR design project. Embedded, FPGA, and PCB work keeps the hardware layer concrete.",
     "I want to learn to build reliable learned control for robots, down to the embedded layer that drives the motors, especially learning that uses model predictive control (MPC) and trajectory optimization as priors or safety layers. I am applying to MS programs in robotics for Fall 2027 and hope to do a graduate co-op or internship at a robotics company. After the MS I plan to build embedded robot controllers at a robot company, and eventually start my own company that puts robots to work on needs like food and housing.",
   ],
@@ -34,7 +34,7 @@ export const profile: Profile = {
     "cumulative; 4.00 in Spring 2026 (17 credits), Dean's List",
 
   interests: [
-    "Learned control for humanoid & legged robots",
+    "Control of robot bodies, from the learned policy down to the embedded loop that drives each motor",
     "Reinforcement learning",
     "Model predictive control & trajectory optimization",
     "System identification",
@@ -79,10 +79,10 @@ export const profile: Profile = {
     },
     {
       title: "Senior Design — Bridge Crack-Inspection Arm",
-      organization: "Fort Lewis College · Advisor: Dr. Yiyan Li · two-person team; my teammate is building a second arm from scratch, so all work on this arm is mine",
+      organization: "Fort Lewis College · Advisor: Dr. Yiyan Li · two-person team; my teammate is building a second arm from scratch, and I am the only person working on this arm",
       dateLabel: "Sep 2026 – present",
       summary:
-        "Brought up a 6+1-DoF arm over CAN at 200 Hz, identified gravity/friction feed-forward on the real hardware (post-tuning single-joint holds ≤ 0.005 rad; 41 logged hardware runs, 28 completed), and ran guarded trajectories on the real arm. A zero-shot crack-segmentation model, with weights used as released, runs on the wrist camera; no crack has been traced yet.",
+        "Brought up a 6+1-DoF arm's seven motors over CAN at 200 Hz and built its Jacobian, damped-least-squares IK and minimum-jerk planner. A slow torque test found 6.6 N·m of elbow gravity load against 2.7 N·m in the URDF; identified feed-forward took single-joint holding error from 0.04–0.05 rad to about 0.005 rad. The arm now searches for a crack with its wrist camera, segments it, turns depth into a 3D path and traces it without contact, on a 3D-printed plate. In a 74-run session, encoder-based joint tracking on the trace was 2.04 mm rms with a fitted friction model, against 4.82 mm with the earlier feed-forward. The camera measured the fingertip about 6 mm from the crack centreline, for reasons not yet explained.",
       href: "/projects/rebot-crack-inspection/",
     },
     {
@@ -138,7 +138,7 @@ export const profile: Profile = {
 
   graduateStudyStatement: [
     "I want an MS in robotics to turn hands-on range into depth in learned control for robots, especially learning that uses MPC and trajectory optimization as priors or safety layers, down to the embedded layer.",
-    "My K1 stack was a slow decision-maker over a fast walker: NaVILA at about 1 Hz over a 50 Hz RL walking policy. It reached 18.3% success in simulation, and its policy tended to stall on contact with walls. On the capstone arm, hand-fitted gravity and friction feed-forward cut holding error to 0.005 rad or less; I want to learn to do that identification properly, including corrections learned from data.",
+    "My K1 stack was a slow decision-maker over a fast walker: NaVILA at about 1 Hz over a 50 Hz RL walking policy. It reached 18.3% success in simulation, and its policy tended to stall on contact with walls. On the capstone arm, hand-fitted gravity and friction feed-forward cut single-joint holding error to about 0.005 rad; I want to learn to do that identification properly, including corrections learned from data.",
     "I hope to do a graduate co-op or internship at a robotics company, then build embedded robot controllers after the degree.",
   ],
 
@@ -189,7 +189,7 @@ export const profile: Profile = {
     },
     {
       label: "Hardware control",
-      detail: "7 motors over CAN at 200 Hz · single-joint holding error ≤ 0.005 rad",
+      detail: "7 motors over CAN at 200 Hz · single-joint holding error about 0.005 rad",
       icon: "Layers",
     },
     {
@@ -214,7 +214,7 @@ export const profile: Profile = {
     {
       title: "Robotics & ML",
       description:
-        "PyTorch, ROS 1/ROS 2, MoveIt, Isaac Lab, MuJoCo, Gazebo, NaVILA (VLN) deployment, YOLOv8/YOLO-World, Blender synthetic data, Open3D, LLM agents on Neo4j, AI coding agents & orchestration (Claude Code, Codex, local LLMs)",
+        "PyTorch, ROS 1/ROS 2, MoveIt, Isaac Lab, MuJoCo, Gazebo, NaVILA (VLN) deployment, YOLOv8/YOLO-World, Blender synthetic data, Open3D, LLM agents on Neo4j",
       icon: "Bot",
     },
     {
