@@ -82,7 +82,7 @@ export const profile: Profile = {
       organization: "Fort Lewis College · Advisor: Dr. Yiyan Li · two-person team; my teammate is building a second arm from scratch, and I am the only person working on this arm",
       dateLabel: "Sep 2026 – present",
       summary:
-        "Brought up a 6+1-DoF arm's seven motors over CAN at 200 Hz and built its Jacobian, damped-least-squares IK and minimum-jerk planner. A slow torque test found 6.6 N·m of elbow gravity load against 2.7 N·m in the URDF; identified feed-forward took single-joint holding error from 0.04–0.05 rad to about 0.005 rad. The arm now searches for a crack with its wrist camera, segments it, turns depth into a 3D path and traces it without contact, on a 3D-printed plate. In a 74-run session, encoder-based joint tracking on the trace was 2.04 mm rms with a fitted friction model, against 4.82 mm with the earlier feed-forward. The camera measured the fingertip about 6 mm from the crack centreline, for reasons not yet explained.",
+        "Brought up the seven motors of a 6+1-DoF arm over CAN at 200 Hz and built its Jacobian, damped-least-squares IK and minimum-jerk planner. A slow torque test found 6.6 N·m of elbow gravity load against 2.7 N·m in the URDF; identified feed-forward took single-joint holding error from 0.04–0.05 rad to about 0.005 rad. The arm now searches for a crack with its wrist camera, segments it, turns depth into a 3D path and traces it without contact, on a 3D-printed plate. In a 74-run session, encoder-based joint tracking on the trace was 2.04 mm rms with a fitted friction model, against 4.82 mm with the earlier feed-forward. Separately, the camera measured the fingertip about 6 mm from the crack centreline, for reasons not yet explained.",
       href: "/projects/rebot-crack-inspection/",
     },
     {
@@ -208,7 +208,7 @@ export const profile: Profile = {
     {
       title: "Control",
       description:
-        "joint PD + gravity/friction feed-forward (200 Hz over CAN), Jacobian and damped-least-squares IK, minimum-jerk trajectories, IMU-fused heading hold, Kuramoto CPG gaits, RL locomotion (PPO, Isaac Lab)",
+        "joint PD + gravity/friction feed-forward (200 Hz over CAN), Jacobian and damped-least-squares IK, minimum-jerk trajectories, IMU-fused heading hold, Kuramoto CPG gaits (simulation), RL locomotion (PPO, Isaac Lab)",
       icon: "Workflow",
     },
     {
