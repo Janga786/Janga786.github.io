@@ -35,7 +35,7 @@ npm run build
 
 The production site is emitted to `out/`. There is no server runtime.
 
-`public/resume.pdf` is the final resume PDF with the phone number left off the public copy, copied in directly. `scripts/generate_resume.py` carries the same text in a different layout; running it (`python3 scripts/generate_resume.py`) overwrites that file.
+`public/resume.pdf` is the final resume PDF with the phone number left off the public copy, copied in directly.
 
 ## Content architecture
 
