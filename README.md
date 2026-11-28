@@ -5,7 +5,7 @@ Portfolio site for Jangara Bliss, a computer engineering senior at Fort Lewis Co
 Featured projects:
 
 - Booster K1 / NaVILA navigation research: 1,077-episode simulation benchmark (under 1% to 18.3% success), a 2,400-episode ablation, and two live episodes on the real K1
-- Bridge crack-inspection arm (reBot B601-DM): seven-motor CAN bring-up at 200 Hz, measured gravity/friction feed-forward, and zero-shot crack segmentation
+- Bridge crack-inspection arm (reBot B601-DM): seven-motor CAN bring-up at 200 Hz, measured gravity/friction feed-forward, and a full camera search, segmentation, 3D path and trace on a 3D-printed crack plate, without contact
 - xembench: cross-embodiment manipulation benchmark in simulation
 
 The homepage systems section covers the Colorado Robotics Challenge hexapod, KUKA kinematics, Sawyer/Baxter restoration, and embedded/FPGA/PCB work; the projects page also includes CLiDA LiDAR motion analysis and the KDUR data platform.
@@ -35,7 +35,7 @@ npm run build
 
 The production site is emitted to `out/`. There is no server runtime.
 
-`public/resume.pdf` is the final resume PDF with the phone number left off the public copy, copied in directly. `scripts/generate_resume.py` carries the same text in a different layout; running it (`python3 scripts/generate_resume.py`) overwrites that file.
+`public/resume.pdf` is the final resume PDF with the phone number left off the public copy, copied in directly.
 
 ## Content architecture
 
