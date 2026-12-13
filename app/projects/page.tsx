@@ -1,28 +1,47 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
-import { allProjects, categories } from "@/content/projects";
-import { SectionShell } from "@/components/shared/SectionShell";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { ProjectsExplorer } from "@/components/project/ProjectsExplorer";
+import { projectsInGroup } from "@/content/projects";
+import { ProjectCard } from "@/components/ProjectCard";
+import { SectionHead } from "@/components/SectionHead";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Research & Systems",
-  description:
-    "Evidence-backed case studies in robot learning, autonomy, control, perception, systems integration, and embedded hardware.",
-  path: "/projects/",
-});
+const description =
+  "All projects, real hardware first: a crack-inspection robot arm, a Booster K1 humanoid, a hexapod, two revived Rethink arms, FPGA and embedded work, and simulation and software projects.";
+
+export const metadata: Metadata = {
+  title: "Work",
+  description,
+  alternates: { canonical: "/projects/" },
+  openGraph: { url: "/projects/", title: "Work | Jangara Bliss", description },
+};
+
+const groups = [
+  { key: "robots", title: "Real robots", cols: "md:grid-cols-2" },
+  { key: "hardware", title: "Hardware and embedded", cols: "md:grid-cols-2" },
+  { key: "simulation", title: "Simulation and software", cols: "md:grid-cols-2" },
+  { key: "more", title: "Other work", cols: "md:grid-cols-2" },
+] as const;
 
 export default function ProjectsPage() {
   return (
-    <SectionShell>
-      <SectionHeading
-        as="h1"
-        eyebrow="Research & Systems Archive"
-        title="Case studies"
-        lede="Research studies and engineering systems share one evidence standard: completed results, active work, personal contribution, upstream foundations, failures, and limitations stay distinct."
-      />
-      <h2 className="sr-only">All projects</h2>
-      <ProjectsExplorer projects={allProjects} categories={categories} />
-    </SectionShell>
+    <div className="wrap pt-10 sm:pt-14">
+      <h1 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">Work</h1>
+      <p className="mt-3 max-w-[62ch] leading-relaxed text-muted sm:text-lg">
+        Real hardware first, then simulation. Each page states the result, the evidence behind it, and its limits.
+      </p>
+      {groups.map((group, i) => (
+        <section key={group.key} aria-labelledby={`${group.key}-h`} className="pt-12 sm:pt-16">
+          <SectionHead index={`0${i + 1}`} id={`${group.key}-h`} title={group.title} />
+          <div className={`grid gap-5 ${group.cols}`}>
+            {projectsInGroup(group.key).map((p, j) => (
+              <ProjectCard
+                key={p.slug}
+                project={p}
+                eager={i === 0 && j < 2}
+                showImage={group.key === "robots" || group.key === "hardware"}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
   );
 }

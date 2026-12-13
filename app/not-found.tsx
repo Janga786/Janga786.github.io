@@ -1,30 +1,46 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
-    <div className="bg-grid-faint">
-      <div className="glow-top mx-auto flex min-h-[60vh] w-full max-w-6xl flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
-        <p className="meta-label">404 — route not found</p>
-        <h1 className="mt-4 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-          That page doesn&apos;t exist — the projects do.
-        </h1>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/projects/"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-accent/85"
-          >
-            View projects
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-lg border border-line bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-line-strong"
-          >
+    <div className="wrap py-20 sm:py-28">
+      <p className="label text-accent">404</p>
+      <h1 className="mt-3 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">This page does not exist.</h1>
+      <p className="mt-4 max-w-[52ch] leading-relaxed text-muted">
+        The address may be mistyped, or the page may have moved. These are the main pages:
+      </p>
+      <ul className="mt-6 flex flex-wrap gap-2.5">
+        <li>
+          <Link href="/" className="btn btn-primary">
             Home
           </Link>
-        </div>
-      </div>
+        </li>
+        <li>
+          <Link href="/projects/" className="btn">
+            Work
+          </Link>
+        </li>
+        <li>
+          <Link href="/projects/embedded-hardware-systems/" className="btn">
+            Hardware
+          </Link>
+        </li>
+        <li>
+          <Link href="/about/" className="btn">
+            About
+          </Link>
+        </li>
+        <li>
+          <Link href="/resume/" className="btn">
+            Resume
+          </Link>
+        </li>
+      </ul>
     </div>
   );
 }

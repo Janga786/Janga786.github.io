@@ -1,49 +1,12 @@
-/**
- * Central site configuration and feature toggles.
- *
- * Everything an admissions-season edit might need to flip lives here —
- * no component changes required.
- */
+/** Site-wide settings. */
 export const siteConfig = {
-  /** Production URL. Update if the site moves to a custom domain. */
   siteUrl: "https://janga786.github.io",
-
-  title: "Jangara Bliss",
-  titleTemplate: "%s — Jangara Bliss",
+  name: "Jangara Bliss",
+  /** Browser title and link-preview title for the home page. */
+  homeTitle: "Jangara Bliss: robotics, control and embedded hardware",
+  titleTemplate: "%s | Jangara Bliss",
   description:
-    "Jangara Bliss, computer engineering senior at Fort Lewis College: learned control for robots, a Booster K1 navigation benchmark in simulation, and motor control on a real seven-motor arm, with simulation and hardware results kept separate.",
-
-  /* ── Visibility toggles ─────────────────────────────────────────────── */
-
-  /** Target programs stay private by default. Flip to render them on About. */
-  showTargetProgramsPublicly: false,
-
-  /** GPA appears on the About page; keep it off the homepage. */
-  showGpaOnHome: false,
-  showGpaOnAbout: true,
-
-  /** Small "graduate study focus" card on the About page. */
-  showAdmissionsContextSection: false,
-
-  /** Render the /resume route and header link. */
-  showResumePage: true,
-
-  /** Render the /writing route, homepage preview, and header link. */
-  enableWritingPage: true,
-
-  /* ── Presentation ───────────────────────────────────────────────────── */
-
-  /** The design is dark-first; this exists for future theming work. */
-  darkModeDefault: true,
-
-  /** Master switch for Framer Motion reveals (reduced-motion always wins). */
-  enableMotion: true,
-
-  /**
-   * Path to a resume PDF inside /public (e.g. "/resume.pdf").
-   * Set to undefined to hide the download button — the resume page adapts.
-   */
-  resumePdfPath: "/resume.pdf" as string | undefined,
+    "Computer engineering senior at Fort Lewis College and incoming MSE in Robotics student at the University of Pennsylvania (Fall 2027). Control and machine learning on real robots, and the embedded and hardware layer under them.",
+  /** Served byte-for-byte from /public. */
+  resumePdfPath: "/resume.pdf",
 } as const;
-
-export type SiteConfig = typeof siteConfig;

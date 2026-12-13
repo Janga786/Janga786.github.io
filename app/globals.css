@@ -1,220 +1,254 @@
 @import "tailwindcss";
 
 /* ── Design tokens ──────────────────────────────────────────────────────
-   Dark-first "instrument panel" palette: graphite base, steel-blue accent,
-   desaturated cyan for secondary signals. Thin borders, soft depth.       */
+   Graphite and steel blue, as before, now with a light counterpart.
+   Two extra signal colours say where a result ran: amber for real
+   hardware, cyan for simulation. Every pair below meets WCAG AA (4.5:1)
+   for text on --bg, --surface and --card.                               */
 :root {
-  --background: #0a0d12;
-  --surface: #0d1117;
-  --card: #11161e;
-  --card-2: #151b25;
-  --foreground: #e7eaf0;
-  --muted: #94a0b4;
-  --faint: #7e8aa2; /* ≥4.5:1 on background, card, and card-2 (WCAG AA) */
-  --line: rgba(148, 163, 184, 0.14);
-  --line-strong: rgba(148, 163, 184, 0.3);
+  color-scheme: dark;
+  --bg: #0b0e13;
+  --surface: #0f131a;
+  --card: #131922;
+  --fg: #e8ebf1;
+  --muted: #a7b0c0;
+  --faint: #8792a8;
+  --line: rgba(148, 163, 184, 0.17);
+  --line-strong: rgba(148, 163, 184, 0.36);
   --accent: #7aa5ff;
+  --accent-ink: #0b0e13;
   --accent-soft: rgba(122, 165, 255, 0.12);
-  --accent-2: #6fd3e3;
-  --ring: #7aa5ff;
+  --hw: #f0b35a;
+  --hw-soft: rgba(240, 179, 90, 0.11);
+  --sim: #6fd3e3;
+  --sim-soft: rgba(111, 211, 227, 0.1);
+  --grid: rgba(148, 163, 184, 0.055);
+  --series-1: #338ced;
+  --series-2: #e76624;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f6f5f1;
+    --surface: #efeee9;
+    --card: #ffffff;
+    --fg: #12161d;
+    --muted: #454e5d;
+    --faint: #5a6373;
+    --line: rgba(18, 22, 29, 0.13);
+    --line-strong: rgba(18, 22, 29, 0.32);
+    --accent: #1d4ed8;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(29, 78, 216, 0.08);
+    --hw: #8a4a00;
+    --hw-soft: rgba(138, 74, 0, 0.08);
+    --sim: #0a6270;
+    --sim-soft: rgba(10, 98, 112, 0.08);
+    --grid: rgba(18, 22, 29, 0.045);
+    --series-1: #257de0;
+    --series-2: #b85c10;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --surface: #efeee9;
+  --card: #ffffff;
+  --fg: #12161d;
+  --muted: #454e5d;
+  --faint: #5a6373;
+  --line: rgba(18, 22, 29, 0.13);
+  --line-strong: rgba(18, 22, 29, 0.32);
+  --accent: #1d4ed8;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --hw: #8a4a00;
+  --hw-soft: rgba(138, 74, 0, 0.08);
+  --sim: #0a6270;
+  --sim-soft: rgba(10, 98, 112, 0.08);
+  --grid: rgba(18, 22, 29, 0.045);
+  --series-1: #257de0;
+  --series-2: #b85c10;
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-card: var(--card);
-  --color-card-2: var(--card-2);
-  --color-foreground: var(--foreground);
+  --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
-  --color-accent-2: var(--accent-2);
-  --color-ring: var(--ring);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-jbmono);
+  --color-hw: var(--hw);
+  --color-hw-soft: var(--hw-soft);
+  --color-sim: var(--sim);
+  --color-sim-soft: var(--sim-soft);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
-}
-
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   html {
-    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+  }
+
+  /* One focus treatment everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Media never overflows its column. */
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  summary {
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  text-rendering: optimizeLegibility;
+/* ── Recurring pieces ───────────────────────────────────────────────── */
+@layer components {
+  /* Page gutter and width. */
+  .wrap {
+    width: 100%;
+    max-width: 70rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Mono label: section numbers, tags, table heads, captions. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  /* Numbers set in mono with tabular figures so columns line up. */
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* Faint engineering grid behind the first screen. */
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+  }
+
+  /* Text links inside prose. */
+  .link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    text-underline-offset: 0.18em;
+  }
+  .link:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  /* Buttons. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    color: var(--fg);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  @media (max-width: 639px) {
+    .btn {
+      padding-inline: 0.8rem;
+    }
+  }
+  .btn:hover {
+    border-color: var(--accent);
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--accent) 88%, var(--fg));
+  }
+
+  /* Card surface. */
+  .card {
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 0.75rem;
+  }
 }
 
-::selection {
-  background: rgba(122, 165, 255, 0.28);
-}
-
-/* ── Recurring utilities ──────────────────────────────────────────────── */
-
-/* Faint engineering grid — used behind hero and section accents. */
-.bg-grid-faint {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Radial glow anchored to the top of a section. */
-.glow-top {
-  background: radial-gradient(
-    600px circle at 50% -10%,
-    rgba(122, 165, 255, 0.09),
-    transparent 70%
-  );
-}
-
-/* Standard panel treatment. */
-.panel {
-  border: 1px solid var(--line);
-  background: var(--card);
-  border-radius: 0.75rem;
-}
-
-.panel-hover {
-  transition:
-    border-color 180ms ease,
-    background-color 180ms ease,
-    transform 180ms ease,
-    box-shadow 180ms ease;
-}
-.panel-hover:hover {
-  border-color: var(--line-strong);
-  background: var(--card-2);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.55);
-}
 @media (prefers-reduced-motion: reduce) {
-  .panel-hover:hover {
-    transform: none;
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 
-/* Mono metadata label — eyebrow text, tags, schematic labels. */
-.meta-label {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-/* Calibration sweep — a faint horizontal scanline drifting down the hero grid. */
-@keyframes scan-sweep {
-  0% {
-    transform: translateY(-10%);
-    opacity: 0;
+@media print {
+  header nav,
+  header button,
+  footer,
+  video {
+    display: none !important;
   }
-  12% {
-    opacity: 1;
+  body {
+    background: #fff;
+    color: #000;
   }
-  88% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(52vh);
-    opacity: 0;
-  }
-}
-.scanline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(122, 165, 255, 0.22) 30%,
-    rgba(122, 165, 255, 0.22) 70%,
-    transparent
-  );
-  animation: scan-sweep 9s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* Sliding underline for header nav links. */
-.nav-link {
-  position: relative;
-}
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 100%;
-  bottom: -3px;
-  height: 1px;
-  background: var(--accent);
-  transition: right 220ms ease;
-}
-.nav-link:hover::after,
-.nav-link:focus-visible::after {
-  right: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scanline {
-    animation: none;
-    opacity: 0;
-  }
-  .nav-link::after {
-    transition: none;
-  }
-}
-
-/* ── Instrumentation dynamics ─────────────────────────────────────────
-   Pointer-reactive glow (set via --gx/--gy by PointerFX) and small
-   self-running schematic animations. All autonomous motion is disabled
-   under prefers-reduced-motion; pointer glow needs a fine pointer.      */
-
-[data-glow] {
-  position: relative;
-}
-[data-glow]::after {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity 300ms ease;
-  background: radial-gradient(
-    260px circle at var(--gx, 50%) var(--gy, 50%),
-    rgba(122, 165, 255, 0.14),
-    transparent 70%
-  );
-}
-[data-glow="wide"]::after {
-  background: radial-gradient(
-    620px circle at var(--gx, 50%) var(--gy, 30%),
-    rgba(122, 165, 255, 0.09),
-    transparent 70%
-  );
-}
-@media (hover: hover) and (pointer: fine) {
-  [data-glow]:hover::after {
-    opacity: 1;
-  }
-}
-
-/* Shared focus treatment (interactive elements also use Tailwind ring utils). */
-a:focus-visible,
-button:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-  border-radius: 4px;
 }

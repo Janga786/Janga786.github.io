@@ -1,324 +1,258 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Info } from "lucide-react";
-import { pageMetadata, absoluteUrl } from "@/lib/seo";
-import { profile } from "@/content/profile";
-import {
-  projects,
-  getProject,
-  getCategory,
-  adjacentProjects,
-} from "@/content/projects";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { MotionReveal } from "@/components/shared/MotionReveal";
-import { ProjectHero } from "@/components/project/ProjectHero";
-import { ProjectFacts } from "@/components/project/ProjectFacts";
-import { AttributionBox } from "@/components/project/AttributionBox";
-import { PlaceholderMedia } from "@/components/project/PlaceholderMedia";
-import { ArchitectureCard } from "@/components/project/ArchitectureCard";
-import { EvidenceGrid } from "@/components/project/EvidenceGrid";
-import { ArtifactLinks } from "@/components/project/ArtifactLinks";
-import { ProjectPager } from "@/components/project/ProjectPager";
+import { allProjects, getProject, projects } from "@/content/projects";
+import type { MediaItem, ProjectSection, SourceLink } from "@/lib/types";
+import { BulletList } from "@/components/BulletList";
+import { Figure } from "@/components/Figure";
+import { ResultsTable } from "@/components/ResultsTable";
+import { SectionHead } from "@/components/SectionHead";
+import { TraceErrorPlot } from "@/components/TraceErrorPlot";
+import { WhereTag } from "@/components/WhereTag";
 
-const isEditorNote = (s: string) => s.trim().startsWith("[");
-
-/** Renders content strings; editor-note strings ("[...]") get a muted hint treatment. */
-function NoteAware({ text }: { text: string }) {
-  if (!isEditorNote(text)) return <>{text}</>;
-  return (
-    <span className="italic text-faint">
-      {text}
-      <span className="ml-2 inline-flex items-center rounded-full border border-dashed border-line-strong px-1.5 py-px align-middle font-mono text-[10px] not-italic tracking-wide text-faint">
-        to fill
-      </span>
-    </span>
-  );
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
-function NoteAwareList({ items }: { items: string[] }) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return {};
+  const url = `/projects/${project.slug}/`;
+  return {
+    title: project.title,
+    description: project.seoDescription,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: `${project.title} | Jangara Bliss`,
+      description: project.seoDescription,
+    },
+  };
+}
+
+function isInternal(href: string) {
+  return href.startsWith("/");
+}
+
+function LinkList({ links }: { links: SourceLink[] }) {
   return (
-    <ul className="space-y-3">
-      {items.map((item) => (
-        <li key={item} className="flex gap-3">
-          <span
-            aria-hidden="true"
-            className="mt-2.5 h-px w-4 shrink-0 bg-line-strong"
-          />
-          <span className="min-w-0 text-sm leading-relaxed text-muted">
-            <NoteAware text={item} />
-          </span>
+    <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      {links.map((l) => (
+        <li key={l.href}>
+          {isInternal(l.href) ? (
+            <Link href={l.href} className="link">
+              {l.label}
+            </Link>
+          ) : (
+            <a href={l.href} className="link">
+              {l.label}
+            </a>
+          )}
         </li>
       ))}
     </ul>
   );
 }
 
-interface PageProps {
-  params: Promise<{ slug: string }>;
+/** Portrait clips and small frames sit in a narrow column so they are not blown up. */
+function mediaClass(m: MediaItem) {
+  if (m.height > m.width) return "sm:max-w-xs";
+  if (m.width < 520) return "sm:max-w-md";
+  return "";
 }
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+function MediaGrid({ items }: { items: MediaItem[] }) {
+  return (
+    <div className="grid items-start gap-x-6 gap-y-8 md:grid-cols-2">
+      {items.map((m) => (
+        <Figure key={m.src} media={m} sizes="(min-width: 768px) 520px, 100vw" className={mediaClass(m)} />
+      ))}
+    </div>
+  );
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const project = getProject(slug);
-  if (!project) return { title: "Project not found" };
-  return pageMetadata({
-    title: project.shortTitle ?? project.title,
-    description: project.seoDescription,
-    path: `/projects/${slug}/`,
-  });
+function SectionBlock({ section, index }: { section: ProjectSection; index: number }) {
+  return (
+    <section id={section.id} aria-labelledby={`${section.id}-h`} className="pt-14 sm:pt-16">
+      <div className="mb-6 border-t border-line-strong pt-3">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
+          <span aria-hidden="true" className="label text-accent">
+            {`0${index + 1}`}
+          </span>
+          <h2 id={`${section.id}-h`} className="text-xl font-semibold tracking-tight text-fg sm:text-2xl">
+            {section.heading}
+          </h2>
+          <WhereTag where={section.where} />
+        </div>
+        {section.context ? <p className="label mt-2">{section.context}</p> : null}
+      </div>
+      <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <div className="max-w-[66ch] space-y-4 leading-relaxed text-fg">
+            {section.body.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          {section.results?.length ? (
+            <div className="mt-6">
+              <ResultsTable rows={section.results} caption={`${section.heading}: results`} />
+            </div>
+          ) : null}
+          {section.links?.length ? (
+            <div className="mt-5">
+              <LinkList links={section.links} />
+            </div>
+          ) : null}
+        </div>
+        {section.limits?.length ? (
+          <div>
+            <h3 className="label mb-3">Limits</h3>
+            <BulletList items={section.limits} />
+          </div>
+        ) : null}
+      </div>
+      {section.media?.length ? (
+        <div className="mt-8">
+          <MediaGrid items={section.media} />
+        </div>
+      ) : null}
+    </section>
+  );
 }
 
-export default async function ProjectPage({ params }: PageProps) {
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
 
-  const categoryLabel = getCategory(project.category)?.label ?? project.category;
-  const { prev, next } = adjacentProjects(project.slug);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    name: project.title,
-    description: project.seoDescription,
-    url: absoluteUrl(`/projects/${project.slug}/`),
-    author: {
-      "@type": "Person",
-      name: profile.name,
-    },
-  };
+  const i = allProjects.findIndex((p) => p.slug === project.slug);
+  const prev = allProjects[i - 1];
+  const next = allProjects[i + 1];
+  const [hero, ...restMedia] = project.media;
+  let n = 0;
+  const num = () => `0${++n}`;
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <article className="wrap pt-8 sm:pt-12">
+      <nav aria-label="Breadcrumb" className="label">
+        <Link href="/projects/" className="hover:text-fg">
+          Work
+        </Link>
+        <span aria-hidden="true"> / </span>
+        <span>{project.shortTitle}</span>
+      </nav>
 
-      <article className="space-y-14 sm:space-y-16">
-        <div className="space-y-6">
-          <ProjectHero project={project} categoryLabel={categoryLabel} />
+      <header className="mt-5">
+        <div className="flex flex-wrap items-center gap-2">
+          {project.where.map((w) => (
+            <WhereTag key={w} where={w} />
+          ))}
+          <span className="label">{project.dateLabel}</span>
+        </div>
+        <h1 className="mt-3 max-w-[24ch] text-3xl font-semibold leading-tight tracking-tight text-fg sm:text-4xl">
+          {project.title}
+        </h1>
+        <p className="mt-4 max-w-[64ch] text-lg leading-relaxed text-fg">{project.summary}</p>
+      </header>
 
-          {project.isPlaceholder ? (
-            <div className="panel flex items-start gap-3 border-dashed p-4">
-              <Info
-                size={18}
-                aria-hidden="true"
-                className="mt-0.5 shrink-0 text-faint"
-              />
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="inline-flex items-center rounded-full border border-line-strong px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.12em] text-faint">
-                  placeholder
-                </span>
-                <p className="text-sm leading-relaxed text-muted">
-                  This is a structured slot awaiting a real project — the
-                  layout below shows the evidence it&apos;s built to hold.
-                </p>
-              </div>
+      <div className={`mt-8 grid items-start gap-8 ${hero ? "lg:grid-cols-[1fr_1.1fr]" : ""}`}>
+        <div className="max-w-[66ch] space-y-4 leading-relaxed text-muted">
+          {project.lead.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          {project.links.length ? (
+            <div className="pt-2">
+              <LinkList links={project.links} />
             </div>
           ) : null}
         </div>
-
-        <MotionReveal>
-          <ProjectFacts project={project} />
-        </MotionReveal>
-
-        <MotionReveal>
-          <AttributionBox project={project} />
-        </MotionReveal>
-
-        {project.media[0] ? (
-          <MotionReveal>
-            <PlaceholderMedia media={project.media[0]} />
-          </MotionReveal>
-        ) : null}
-
-        <MotionReveal>
-          <section>
-            <SectionHeading
-              as="h2"
-              eyebrow="01"
-              title="Overview"
-              className="mb-6"
-            />
-            <p className="max-w-2xl text-base leading-relaxed text-muted">
-              <NoteAware text={project.summary} />
-            </p>
-            {project.bodySections?.map((section) => (
-              <div key={section.heading} className="mt-8 max-w-2xl">
-                <h3 className="text-base font-medium text-foreground">
-                  {section.heading}
-                </h3>
-                {section.paragraphs.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="mt-3 text-sm leading-relaxed text-muted"
-                  >
-                    <NoteAware text={paragraph} />
-                  </p>
-                ))}
-              </div>
-            ))}
-          </section>
-        </MotionReveal>
-
-        {project.methodology?.length ? (
-          <MotionReveal>
-            <section>
-              <SectionHeading
-                as="h2"
-                eyebrow="02"
-                title="Methodology"
-                className="mb-6"
-              />
-              <NoteAwareList items={project.methodology} />
-            </section>
-          </MotionReveal>
-        ) : null}
-
-        <MotionReveal>
-          <ArchitectureCard
-            summary={project.architectureSummary}
-            nodes={project.architectureNodes}
+        {hero ? (
+          <Figure
+            media={hero}
+            eager
+            sizes="(min-width: 1024px) 560px, 100vw"
+            className={hero.height > hero.width ? "sm:max-w-sm" : ""}
           />
-        </MotionReveal>
+        ) : null}
+      </div>
 
-        {project.media.length > 1 ? (
-          <MotionReveal>
-            <div className="grid gap-5 sm:grid-cols-2">
-              {project.media.slice(1).map((m) => (
-                <PlaceholderMedia key={m.alt} media={m} />
-              ))}
+      {project.results.length ? (
+        <section aria-labelledby="results-h" className="pt-14 sm:pt-16">
+          <SectionHead
+            index={num()}
+            id="results-h"
+            title="Results"
+            lede="Each number with the conditions it holds under. Real-hardware results come first."
+          />
+          <ResultsTable rows={project.results} caption={`${project.title}: results`} />
+          {project.slug === "rebot-crack-inspection" ? (
+            <div className="mt-8 max-w-xl">
+              <TraceErrorPlot />
             </div>
-          </MotionReveal>
-        ) : null}
+          ) : null}
+        </section>
+      ) : null}
 
-        <MotionReveal>
-          <section>
-            <SectionHeading
-              as="h2"
-              eyebrow="03"
-              title="My contribution"
-              className="mb-6"
-            />
-            <NoteAwareList items={project.contributions} />
-          </section>
-        </MotionReveal>
+      {project.sections?.map((section, k) => <SectionBlock key={section.id} section={section} index={k} />)}
 
-        {project.provenance?.length ? (
-          <MotionReveal>
-            <section className="panel border-dashed p-6">
-              <SectionHeading
-                as="h2"
-                eyebrow="Scope"
-                title="Provenance & claim boundary"
-                className="mb-6"
-              />
-              <NoteAwareList items={project.provenance} />
+      {project.did.length || project.limits.length ? (
+        <div className="grid gap-x-12 lg:grid-cols-2">
+          {project.did.length ? (
+            <section aria-labelledby="did-h" className="pt-14 sm:pt-16">
+              <SectionHead index={num()} id="did-h" title="What I did" />
+              <BulletList items={project.did} />
             </section>
-          </MotionReveal>
-        ) : null}
-
-        {project.experimentalDesign?.length ? (
-          <MotionReveal>
-            <section>
-              <SectionHeading
-                as="h2"
-                eyebrow="04"
-                title="Experimental design"
-                className="mb-6"
-              />
-              <NoteAwareList items={project.experimentalDesign} />
+          ) : null}
+          {project.limits.length ? (
+            <section aria-labelledby="limits-h" className="pt-14 sm:pt-16">
+              <SectionHead index={num()} id="limits-h" title="Limits and what is not claimed" />
+              <BulletList items={project.limits} />
             </section>
-          </MotionReveal>
-        ) : null}
+          ) : null}
+        </div>
+      ) : null}
 
-        <MotionReveal>
-          <section>
-            <SectionHeading
-              as="h2"
-              eyebrow="05"
-              title="Results & evidence"
-              className="mb-6"
-            />
-            <EvidenceGrid
-              evidence={project.evidence}
-              metrics={project.metrics}
-            />
-          </section>
-        </MotionReveal>
+      {restMedia.length ? (
+        <section aria-labelledby="media-h" className="pt-14 sm:pt-16">
+          <SectionHead
+            index={num()}
+            id="media-h"
+            title="Photos and video"
+            lede="Each caption says exactly what is shown. Clips are muted and play only when you start them."
+          />
+          <MediaGrid items={restMedia} />
+        </section>
+      ) : null}
 
-        {project.failureAnalysis?.length ? (
-          <MotionReveal>
-            <section className="panel p-6">
-              <SectionHeading
-                as="h2"
-                eyebrow="06"
-                title="Failure analysis"
-                className="mb-6"
-              />
-              <NoteAwareList items={project.failureAnalysis} />
-            </section>
-          </MotionReveal>
-        ) : null}
-
-        <MotionReveal>
-          <div className="grid gap-4 md:grid-cols-2">
-            <section className="panel p-6">
-              <p className="meta-label mb-2">07</p>
-              <h2 className="text-lg font-medium text-foreground">
-                Limitations
-              </h2>
-              <div className="mt-4">
-                <NoteAwareList items={project.limitations} />
-              </div>
-            </section>
-            <section className="panel p-6">
-              <p className="meta-label mb-2">08</p>
-              <h2 className="text-lg font-medium text-foreground">
-                Lessons & tradeoffs
-              </h2>
-              <div className="mt-4">
-                <NoteAwareList items={project.lessons} />
-              </div>
-            </section>
+      {project.credit.length ? (
+        <section aria-labelledby="credit-h" className="pt-14 sm:pt-16">
+          <SectionHead index={num()} id="credit-h" title="Team and credit" />
+          <div className="max-w-[70ch] space-y-3 leading-relaxed text-muted">
+            {project.credit.map((c) => (
+              <p key={c}>{c}</p>
+            ))}
           </div>
-        </MotionReveal>
+        </section>
+      ) : null}
 
-        {project.nextQuestions?.length ? (
-          <MotionReveal>
-            <section>
-              <SectionHeading
-                as="h2"
-                eyebrow="09"
-                title="Next questions"
-                className="mb-6"
-              />
-              <NoteAwareList items={project.nextQuestions} />
-            </section>
-          </MotionReveal>
+      <nav aria-label="More work" className="mt-16 grid gap-4 border-t border-line pt-6 sm:grid-cols-2">
+        {prev ? (
+          <Link href={`/projects/${prev.slug}/`} className="group">
+            <span className="label">Previous</span>
+            <span className="mt-1 block font-medium text-fg group-hover:text-accent">{prev.title}</span>
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next ? (
+          <Link href={`/projects/${next.slug}/`} className="group sm:text-right">
+            <span className="label">Next</span>
+            <span className="mt-1 block font-medium text-fg group-hover:text-accent">{next.title}</span>
+          </Link>
         ) : null}
-
-        <MotionReveal>
-          <section>
-            <SectionHeading
-              as="h2"
-              eyebrow="10"
-              title="Artifacts"
-              className="mb-6"
-            />
-            <ArtifactLinks artifacts={project.artifacts} />
-          </section>
-        </MotionReveal>
-
-        <ProjectPager prev={prev} next={next} />
-      </article>
-    </div>
+      </nav>
+    </article>
   );
 }
