@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { experience, profile, skills } from "@/content/profile";
 import { email, socials } from "@/content/socials";
@@ -12,8 +13,7 @@ const description =
 export const metadata: Metadata = {
   title: "About",
   description,
-  alternates: { canonical: "/about/" },
-  openGraph: { url: "/about/", title: "About | Jangara Bliss", description },
+  ...pageMetadata({ path: "/about/", title: "About | Jangara Bliss", description }),
 };
 
 export default function AboutPage() {
@@ -106,7 +106,7 @@ export default function AboutPage() {
                 <p className="mt-2 max-w-[70ch] leading-relaxed text-muted">{x.summary}</p>
                 {x.href ? (
                   <p className="mt-2 text-sm">
-                    <Link href={x.href} className="link">
+                    <Link href={x.href} className="link tap">
                       Result, evidence and limits
                     </Link>
                   </p>
@@ -116,7 +116,7 @@ export default function AboutPage() {
           ))}
         </ol>
         <p className="mt-4 text-sm">
-          <Link href="/projects/embedded-hardware-systems/" className="link">
+          <Link href="/projects/embedded-hardware-systems/" className="link tap">
             Hardware and embedded projects
           </Link>
         </p>

@@ -4,7 +4,7 @@ import "./globals.css";
 import { siteConfig } from "@/content/site-config";
 import { profile } from "@/content/profile";
 import { email, socials } from "@/content/socials";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -31,12 +31,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   authors: [{ name: profile.name, url: siteConfig.siteUrl }],
-  openGraph: {
-    type: "website",
-    siteName: profile.name,
-    locale: "en_US",
-  },
-  twitter: { card: "summary_large_image" },
+  ...pageMetadata({ path: "/", title: siteConfig.homeTitle, description: siteConfig.description }),
   robots: { index: true, follow: true },
 };
 
@@ -86,7 +81,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
         />
         <SiteHeader />
-        <main id="main" className="flex-1">
+        <main id="main" tabIndex={-1} className="flex-1">
           {children}
         </main>
         <SiteFooter />

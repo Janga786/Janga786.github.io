@@ -9,7 +9,7 @@ export const writing: WritingItem[] = [
     title: "Inspection arm: session records",
     typeLabel: "Run records",
     summary:
-      "Logs, per-run tables and analysis for the arm's hardware sessions, including the 21 Nov 2026 session behind the 2.0 mm and 4.8 mm figures.",
+      "Session records, per-run tables and analysis for the arm's hardware sessions, including the 21 Nov 2026 session behind the 2.0 mm and 4.8 mm figures. The raw 200 Hz logs are kept privately and are available on request.",
     status: "Public records",
     link: `${GH}/rebot-crack-vision/tree/main/evidence/operator`,
     dateLabel: "2026",

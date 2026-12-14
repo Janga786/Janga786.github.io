@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { writing } from "@/content/writing";
 
 const description =
@@ -7,8 +8,7 @@ const description =
 export const metadata: Metadata = {
   title: "Reports and records",
   description,
-  alternates: { canonical: "/writing/" },
-  openGraph: { url: "/writing/", title: "Reports and records | Jangara Bliss", description },
+  ...pageMetadata({ path: "/writing/", title: "Reports and records | Jangara Bliss", description }),
 };
 
 export default function WritingPage() {
@@ -35,7 +35,7 @@ export default function WritingPage() {
               </h2>
               <p className="mt-1.5 max-w-[70ch] leading-relaxed text-muted">{w.summary}</p>
               <p className="mt-2 text-sm">
-                <a href={w.link} className="link" aria-label={`${w.title}: open on GitHub`}>
+                <a href={w.link} className="link tap" aria-label={`${w.title}: open on GitHub`}>
                   Open on GitHub
                 </a>
               </p>

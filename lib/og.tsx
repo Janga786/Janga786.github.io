@@ -3,9 +3,9 @@ import path from "node:path";
 
 export const ogSize = { width: 1200, height: 630 };
 
-/** Reads a link-preview photo from /public/og as a data URL. */
+/** Reads a link-preview photo from /assets/og as a data URL. */
 export async function ogPhoto(name: string): Promise<string> {
-  const file = await readFile(path.join(process.cwd(), "public/og", `${name}.jpg`));
+  const file = await readFile(path.join(process.cwd(), "assets/og", `${name}.jpg`));
   return `data:image/jpeg;base64,${file.toString("base64")}`;
 }
 

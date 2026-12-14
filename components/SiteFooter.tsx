@@ -17,10 +17,10 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Footer">
           <p className="label">Site</p>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-2 space-y-0.5">
             {footerNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="link">
+                <Link href={item.href} className="link tap">
                   {item.label}
                 </Link>
               </li>
@@ -29,9 +29,9 @@ export function SiteFooter() {
         </nav>
         <div>
           <p className="label">Contact</p>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-2 space-y-0.5">
             <li>
-              <a href={`mailto:${email}`} className="link break-all">
+              <a href={`mailto:${email}`} className="link tap break-all">
                 {email}
               </a>
             </li>
@@ -39,13 +39,13 @@ export function SiteFooter() {
               .filter((s) => s.kind !== "email")
               .map((s) => (
                 <li key={s.href}>
-                  <a href={s.href} className="link">
+                  <a href={s.href} className="link tap">
                     {s.label}
                   </a>
                 </li>
               ))}
             <li>
-              <a href={siteConfig.resumePdfPath} className="link">
+              <a href={siteConfig.resumePdfPath} className="link tap">
                 Resume (PDF)
               </a>
             </li>

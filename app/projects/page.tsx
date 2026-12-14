@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { projectsInGroup } from "@/content/projects";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHead } from "@/components/SectionHead";
@@ -9,8 +10,7 @@ const description =
 export const metadata: Metadata = {
   title: "Work",
   description,
-  alternates: { canonical: "/projects/" },
-  openGraph: { url: "/projects/", title: "Work | Jangara Bliss", description },
+  ...pageMetadata({ path: "/projects/", title: "Work | Jangara Bliss", description }),
 };
 
 const groups = [

@@ -4,7 +4,7 @@
  */
 
 /** Where a result ran. Shown as a tag next to every result and figure. */
-export type Where = "hardware" | "simulation" | "coursework" | "software";
+export type Where = "hardware" | "simulation" | "coursework" | "software" | "analysis";
 
 /** Home and index grouping, in display order. */
 export type ProjectGroup = "robots" | "hardware" | "simulation" | "more";
@@ -43,7 +43,7 @@ export interface MediaItem {
 export interface ProjectSection {
   id: string;
   heading: string;
-  where: Where;
+  where: Where[];
   /** Course or context line under the heading. */
   context?: string;
   body: string[];
@@ -65,6 +65,8 @@ export interface Project {
   /** Opening paragraphs on the project page. */
   lead: string[];
   results: ResultRow[];
+  /** Measurements behind the main results, shown in a second table. */
+  supporting?: ResultRow[];
   did: string[];
   limits: string[];
   /** Team, advisor, upstream systems. */

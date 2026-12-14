@@ -35,13 +35,14 @@ There is no server runtime.
 - `content/site-config.ts`: site URL and page metadata
 - `components/`: results table, figure, where-it-ran tag, trace-error plot, header and footer
 - `public/media/`: photos and clips of the robots and boards
-- `public/og/`: photos used in link-preview images
+- `assets/og/`: photos used in link-preview images (built into `/og/<name>/card.png`)
+- `scripts/postbuild.mjs`: keeps the older link-preview addresses working after a build
 - `public/resume.pdf`: the public resume, copied in as is
 
 ## Content rules
 
-- Every number on the site traces to a record: a run log, a generated table or a report in one of my repositories.
-- Every result and figure carries a tag that says where it ran: real hardware, simulation, coursework or software.
+- Every number on the site traces to my records: my resume, a run log, a generated table or a report in one of my repositories.
+- Every result and figure carries a tag that says where it came from: real hardware, simulation, coursework, software or offline analysis.
 - A clip of a robot is captioned with what controlled it. A number carries the conditions it holds under.
 - Team work, course material and other people's models and hardware are credited on the page that uses them.
 - Limits stay on the page. A number without a record is removed.

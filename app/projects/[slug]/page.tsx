@@ -9,6 +9,7 @@ import { ResultsTable } from "@/components/ResultsTable";
 import { SectionHead } from "@/components/SectionHead";
 import { TraceErrorPlot } from "@/components/TraceErrorPlot";
 import { WhereTag } from "@/components/WhereTag";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -18,17 +19,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  const url = `/projects/${project.slug}/`;
   return {
     title: project.title,
     description: project.seoDescription,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      url,
+    ...pageMetadata({
+      path: `/projects/${project.slug}/`,
       title: `${project.title} | Jangara Bliss`,
       description: project.seoDescription,
-    },
+      image: project.slug,
+      imageAlt: `${project.title}: a photo or figure from the project.`,
+      type: "article",
+    }),
   };
 }
 
@@ -38,15 +39,15 @@ function isInternal(href: string) {
 
 function LinkList({ links }: { links: SourceLink[] }) {
   return (
-    <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+    <ul className="flex flex-wrap gap-x-5 gap-y-0.5 text-sm">
       {links.map((l) => (
         <li key={l.href}>
           {isInternal(l.href) ? (
-            <Link href={l.href} className="link">
+            <Link href={l.href} className="link tap">
               {l.label}
             </Link>
           ) : (
-            <a href={l.href} className="link">
+            <a href={l.href} className="link tap">
               {l.label}
             </a>
           )}
@@ -84,7 +85,11 @@ function SectionBlock({ section, index }: { section: ProjectSection; index: numb
           <h2 id={`${section.id}-h`} className="text-xl font-semibold tracking-tight text-fg sm:text-2xl">
             {section.heading}
           </h2>
-          <WhereTag where={section.where} />
+          <span className="flex flex-wrap gap-1.5 self-center">
+            {section.where.map((w) => (
+              <WhereTag key={w} where={w} />
+            ))}
+          </span>
         </div>
         {section.context ? <p className="label mt-2">{section.context}</p> : null}
       </div>
@@ -137,7 +142,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <article className="wrap pt-8 sm:pt-12">
       <nav aria-label="Breadcrumb" className="label">
-        <Link href="/projects/" className="hover:text-fg">
+        <Link href="/projects/" className="tap hover:text-fg">
           Work
         </Link>
         <span aria-hidden="true"> / </span>
@@ -180,16 +185,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {project.results.length ? (
         <section aria-labelledby="results-h" className="pt-14 sm:pt-16">
-          <SectionHead
-            index={num()}
-            id="results-h"
-            title="Results"
-            lede="Each number with the conditions it holds under. Real-hardware results come first."
-          />
+          <SectionHead index={num()} id="results-h" title="Results" />
           <ResultsTable rows={project.results} caption={`${project.title}: results`} />
           {project.slug === "rebot-crack-inspection" ? (
             <div className="mt-8 max-w-xl">
               <TraceErrorPlot />
+            </div>
+          ) : null}
+          {project.supporting?.length ? (
+            <div className="mt-10">
+              <h3 className="label mb-3">Supporting measurements</h3>
+              <ResultsTable rows={project.supporting} caption={`${project.title}: supporting measurements`} />
             </div>
           ) : null}
         </section>
@@ -216,12 +222,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {restMedia.length ? (
         <section aria-labelledby="media-h" className="pt-14 sm:pt-16">
-          <SectionHead
-            index={num()}
-            id="media-h"
-            title="Photos and video"
-            lede="Each caption says exactly what is shown. Clips are muted and play only when you start them."
-          />
+          <SectionHead index={num()} id="media-h" title="Photos and video" />
           <MediaGrid items={restMedia} />
         </section>
       ) : null}

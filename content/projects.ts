@@ -28,25 +28,17 @@ export const projects: Project[] = [
     where: ["hardware"],
     dateLabel: "Sep 2026 to present",
     summary:
-      "A seven-motor arm that finds a 3D-printed crack with its wrist depth camera, maps it in 3D and traces it. A friction model I fit held encoder-based tracking error at 2.0 mm rms over nine traces, against 4.8 mm over three with the earlier feed-forward.",
+      "A robot arm with seven motors on a CAN bus that finds a 3D-printed crack with its wrist depth camera, maps it in 3D and traces it. A friction model I fit held encoder-based tracking error at 2.0 mm rms over nine traces, against 4.8 mm over three with the earlier feed-forward.",
     lead: [
-      "This is my senior design project at Fort Lewis College, advised by Dr. Yiyan Li. The arm is a reBot B601-DM: six joints plus a gripper, driven by seven Damiao motors on a CAN bus. I brought up all seven motors over CAN and built a 200 Hz control loop that streams each motor its setpoint, stiffness and damping gains, and feed-forward torque.",
+      "This is my senior design project at Fort Lewis College, advised by Dr. Yiyan Li. The arm is a reBot B601-DM: six joints plus a gripper, driven by seven Damiao motors on a CAN bus. I brought up all seven motors over CAN and built a 200 Hz control loop that streams each motor its setpoint, stiffness and damping gains, and feed-forward torque. The loop runs on an Ubuntu workstation and reaches the motors through a USB-to-CAN bridge.",
       "The arm now runs the full inspection on a 3D-printed crack. It finds the crack with its wrist depth camera, maps it in 3D, and traces it from a hover above the plate. The project's target is bridge crack inspection. The work so far is on a bench, with one 3D-printed crack plate.",
     ],
     results: [
       {
-        label: "Full inspection runs that traced the crack",
-        value: "7 of 9; 27 of 29",
-        detail:
-          "Counted from the run logs, after I re-estimated the camera's pose from data. 15 to 18 Nov 2026: 7 of 9 full runs traced along the crack. 21 Nov: 27 of 29; the other two were refused by the runner's own 30-second check. One plate, traced from a hover with no contact. These are counts, not a success rate.",
-        where: "hardware",
-        source: { label: "Session records", href: `${ARM}/tree/main/evidence/operator` },
-      },
-      {
-        label: "Tracking error on the trace, fitted friction model",
+        label: "Tracking error on the crack trace: fitted friction model against the earlier feed-forward",
         value: "2.0 vs 4.8 mm rms",
         detail:
-          "In a 74-run session on 21 Nov 2026, nine repeated traces averaged 2.0 mm rms with the friction model, against 4.8 mm over three traces with the earlier feed-forward. Encoder-based: this is joint tracking computed from the joint encoders, not distance from the crack.",
+          "In a 74-run session on 21 Nov 2026, nine repeated traces averaged 2.0 mm rms with the friction model, against 4.8 mm over three traces with the earlier feed-forward (my gravity model plus a flat friction term). Encoder-based: the error is the distance between the gripper position computed from the measured joint angles and the one computed from the commanded angles. It is joint tracking, not distance from the crack.",
         where: "hardware",
         source: {
           label: "Per-run table",
@@ -57,22 +49,49 @@ export const projects: Project[] = [
         label: "Camera check, same session: tool offset from the crack centerline",
         value: "about 6 mm",
         detail:
-          "The wrist camera measured the tool about 6 mm to the side of the crack's centerline with the friction model. That is a separate error that better joint tracking did not fix, and I have not yet explained it.",
+          "The wrist camera measured the tool about 6 mm to the side of the crack's centerline with the friction model (15 runs), and 3.7 mm with the earlier feed-forward (3 runs). So better joint tracking did not bring the tool closer to the crack. Each run plans its trace again, so the camera number includes the plan. I have not yet explained this error.",
         where: "hardware",
+        source: {
+          label: "Session record",
+          href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-20/README.md`,
+        },
       },
+      {
+        label: "Full inspection runs that traced along the crack, 15 to 18 Nov",
+        value: "7 of 9",
+        detail:
+          "Counted from the run logs, after I re-estimated the camera's pose from data. In the 21 Nov session, 27 of 29 crack-trace runs executed their trace; in the other two the runner's 30-second pre-trace check did not finish, and it refused the trace. One plate in one position, traced from a hover with no contact. These are counts, not a success rate for cracks in general.",
+        where: "hardware",
+        source: { label: "Session records", href: `${ARM}/tree/main/evidence/operator` },
+      },
+      {
+        label: "Control-loop period at 200 Hz",
+        value: "5.000 ms median",
+        detail:
+          "The host loop sends one command frame to each motor per cycle, and each frame is answered by a feedback frame. In the 11 Nov runs without a chain of segments, the period had a median of 5.000 ms and a 99th percentile of 5.1 to 5.4 ms, with worst cycles of 13 to 17 ms. In chained runs single cycles stretched to as much as 40.6 ms during holds, while a background thread checked the next segment.",
+        where: "hardware",
+        source: {
+          label: "Log analysis",
+          href: `${ARM}/blob/main/evidence/operator/smooth-run-2026-11-11/log_analysis_2026-11-12/README.md`,
+        },
+      },
+    ],
+    supporting: [
       {
         label: "Gravity and friction model fit",
         value: "16 runs",
         detail:
-          "Least-squares fit to 16 logged runs, 223,000 samples per joint, scored leave-one-run-out. First check, one back-to-back run pair on 18 Nov: 5.7 to 1.7 mm rms, encoder-based, where the joint simulation had predicted 1.8 mm.",
+          "Least squares on 16 logged runs, 223,000 samples per joint, scored leave-one-run-out. The model has gravity (point masses per link), friction with a constant part and a part that grows with the gravity load, a viscous term and inertia. A simulation of the joints predicted the fitted friction model would cut the trace error to 1.8 mm rms; the 21 Nov session measured 2.0 mm.",
         where: "hardware",
+        source: { label: "Friction study", href: `${ARM}/blob/main/docs/motion/CONTROL_RESEARCH_2026-11-17.md` },
       },
       {
-        label: "Loaded-joint holding error",
+        label: "Loaded-joint holding error, single-joint holds",
         value: "0.005 rad or less",
         detail:
           "Down from 0.04 to 0.05 rad, after gravity and friction feed-forward plus retuned gains, across 41 logged hardware runs, 28 completed.",
         where: "hardware",
+        source: { label: "Tuning write-up", href: `${ARM}/blob/main/docs/motion/CONTROLLER_TUNING.md` },
       },
       {
         label: "Elbow gravity load",
@@ -81,37 +100,51 @@ export const projects: Project[] = [
         where: "hardware",
       },
       {
-        label: "Depth noise after averaging",
-        value: "0.27×",
-        detail: "Averaging 15-frame depth bursts. The ideal for 15 frames is 0.26×.",
+        label: "Hand-eye calibration check",
+        value: "failed: 16.4 mm",
+        detail:
+          "My check was 3 mm. The new camera pose gave 16.4 mm rms on four held-out poses; the CAD camera model gave 32.6 mm on the same poses. I use the new pose because it is the better of the two, and I do not call it calibrated.",
         where: "hardware",
+        source: {
+          label: "Session record, 15 Nov",
+          href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-15/README.md`,
+        },
+      },
+      {
+        label: "Frame-to-frame depth noise after averaging",
+        value: "0.27×",
+        detail:
+          "Averaging 15-frame depth bursts, measured on saved camera frames. The ideal for 15 frames is 0.26×. A fixed spatial pattern in the depth does not average out.",
+        where: "hardware",
+        source: { label: "Depth notes", href: `${ARM}/blob/main/docs/DEPTH_ACCURACY_2026-11-09.md` },
       },
       {
         label: "Share of remaining error that repeats",
         value: "77 to 88%",
         detail:
-          "On two test curves, ten runs each, 77 to 88% of the remaining mean-squared error repeated from run to run. This is an offline ceiling for a repeated path: error that a better model or a learned correction could, in principle, remove. It is not an improvement achieved.",
-        where: "hardware",
+          "On two test curves, ten runs each, 77 to 88% of the remaining mean-squared error repeated from run to run. This is an offline analysis of logged runs and a ceiling for a repeated path: error that a better model or a learned correction could, in principle, remove. It is not an improvement achieved. The analysis files are not in the public repository.",
+        where: "analysis",
       },
     ],
     did: [
-      "Brought up all seven motors over CAN and built the 200 Hz control loop.",
+      "Brought up all seven motors over CAN (a 1 Mbit/s bus behind a USB-to-CAN bridge) and built the 200 Hz control loop on the host.",
       "Built the arm's Jacobian, damped-least-squares inverse kinematics and a minimum-jerk trajectory planner. New motion scripts and safety checks are rehearsed in simulation before hardware runs.",
       "Measured the elbow's gravity load on the arm, then cut holding error with gravity and friction feed-forward and retuned gains.",
-      "Found that my first trace plans ran 6 to 9 cm beside the crack because the camera's mounting model was wrong, and re-estimated the camera's pose from data.",
+      "Audited my first traces and found that the planned paths lay 6 to 9 cm beside the crack, because the camera's mounting model was wrong. Other model errors had cancelled most of that, so those traces had looked accurate. I then re-estimated the camera's pose from data.",
       "Fit gravity and friction models by least squares to logged runs and tested the friction model in repeated runs on the arm.",
       "Built a per-axis Kalman filter with a chi-square innovation gate that fuses the camera with the joint encoders to estimate the tool's offset from the crack. It has run live in shadow mode only, not in the control loop.",
     ],
     limits: [
       "One 3D-printed plate on a bench. No concrete and no bridge. The tool hovers above the plate and does not touch it.",
       "Every tracking number here is encoder-based. None of them is distance from the crack.",
-      "The camera read the tool about 6 mm to the side of the crack's centerline on 21 Nov. The cause is not verified.",
-      "I do not claim a calibrated camera-to-arm transform. The camera pose I use is re-estimated from data and missed my own 3 mm validation check.",
-      "The Kalman filter has only run in shadow mode. A disturbance observer I tried did not improve the trace on the arm.",
+      "The camera read the tool about 6 mm to the side of the crack's centerline on 21 Nov with the friction model, and 3.7 mm with the earlier feed-forward. The cause is not verified.",
+      "The nine friction-model traces and the three earlier-feed-forward traces ran in separate blocks of the 21 Nov session, in random order within each block. They were not interleaved.",
+      "I do not claim a calibrated camera-to-arm transform. The camera pose I use is re-estimated from data and failed my own 3 mm check (16.4 mm rms on held-out poses).",
+      "The Kalman filter has only run in shadow mode. A disturbance observer I tried did not improve the trace on the arm (2.01 against 2.04 mm rms, three runs).",
       "No learned controller has run on the arm.",
     ],
     credit: [
-      "Senior design at Fort Lewis College, advised by Dr. Yiyan Li. I work in a two-person team inside a larger senior-design group. My teammate is building a second arm from scratch, and all work on this arm is mine.",
+      "Senior design at Fort Lewis College, advised by Dr. Yiyan Li. I work in a two-person team inside a larger senior-design group. My teammate is building a second arm from scratch. I am the only person working on this arm.",
       "The arm (Seeed Studio reBot B601-DM), its Damiao motors and the Intel RealSense D405 camera are commercial products. The crack-segmentation weights are the public OpenCrack nnU-Net, used as released; I did not train them.",
     ],
     media: [
@@ -133,7 +166,7 @@ export const projects: Project[] = [
         height: 720,
         alt: "Replay of an inspection run: three wrist-camera views with the crack highlighted, a 3D view of the arm planning its path, the trace along the crack with distance readouts, and a results summary.",
         caption:
-          "Replay of one full run on the real arm (15 Nov 2026), built from the arm's own camera frames and logs. The 3D arm is drawn from logged joint data; it is not footage. The on-screen numbers are from that single run, measured by the wrist camera. In the 21 Nov session the same camera measure averaged about 6 mm.",
+          "Replay of one full run on the real arm (15 Nov 2026), built from the arm's own camera frames and logs. The 3D arm is drawn from logged joint data; it is not footage. The on-screen numbers are from that single run's camera measurements and logs. This run used the earlier feed-forward. On 21 Nov the same camera measure read about 6 mm with the friction model (15 runs) and 3.7 mm with the earlier feed-forward (3 runs); the cause is not verified.",
         where: "hardware",
       },
       {
@@ -192,7 +225,14 @@ export const projects: Project[] = [
       { label: "Code and records: rebot-crack-vision", href: ARM },
       { label: "Session record, 15 Nov", href: `${ARM}/tree/main/evidence/operator/lab-session-2026-11-15` },
       { label: "Session record, 18 Nov", href: `${ARM}/tree/main/evidence/operator/lab-session-2026-11-18` },
-      { label: "Session record, 21 Nov", href: `${ARM}/tree/main/evidence/operator/lab-session-2026-11-20` },
+      {
+        label: "Session record, 21 Nov (folder dated 20 Nov)",
+        href: `${ARM}/tree/main/evidence/operator/lab-session-2026-11-20`,
+      },
+      {
+        label: "Trace-accuracy audit, 12 Nov",
+        href: `${ARM}/blob/main/evidence/operator/smooth-run-2026-11-11/trace_accuracy_audit_2026-11-12/README.md`,
+      },
     ],
     cardImage: {
       src: "/media/arm-lab-800.webp",
@@ -201,7 +241,7 @@ export const projects: Project[] = [
       alt: "The robot arm on a lab bench with its wrist depth camera.",
     },
     seoDescription:
-      "A seven-motor robot arm that finds, maps and traces a 3D-printed crack with a wrist depth camera. 200 Hz control over CAN, a fitted friction model, and the limits of each result.",
+      "A robot arm with seven motors on CAN that finds, maps and traces a 3D-printed crack with a wrist depth camera. 200 Hz control, a fitted friction model, and the limits of each result.",
     sortOrder: 1,
   },
 
@@ -223,7 +263,7 @@ export const projects: Project[] = [
         label: "Pretrained NaVILA model live on the real K1: time per inference",
         value: "about 350 ms",
         detail:
-          "My relay ran the model on an RTX 5090 at about 350 ms per inference and drove the robot through Booster SDK velocity commands. Two natural-language episodes in May 2026 with zero teleoperation, both on Booster's built-in walker. One is on video; the second was not recorded. No navigation score is claimed for them.",
+          "My relay passed the robot's camera frames to the model on an RTX 5090, which answered in about 350 ms, and sent Booster SDK velocity commands back to the robot. Two natural-language episodes in May 2026 with zero teleoperation, both on Booster's built-in walker. One is on video; the second was not filmed and is documented in the project record. No navigation score is claimed for them.",
         where: "hardware",
         source: { label: "Live-episode receipt", href: `${K1}/blob/main/receipts/media/LIVE_EPISODE_RECEIPT.md` },
       },
@@ -239,22 +279,22 @@ export const projects: Project[] = [
         label: "Benchmark success, all 1,077 episodes",
         value: "under 1% to 18.3%",
         detail:
-          "VLN-CE-Isaac benchmark with the K1 added. Pipeline fixes and policy retraining raised success to 197 of 1,077 episodes (95% Wilson interval 16.1 to 20.7%). The under-1% starting figure is a recorded value; its raw run was not kept.",
+          "VLN-CE-Isaac benchmark with the K1 added. Pipeline fixes and policy retraining raised success to 197 of 1,077 episodes (95% Wilson interval 16.1 to 20.7%). 69.7% of episodes never came within the goal radius, and 12.0% reached it but did not stop. The under-1% starting figure is a recorded value; its raw run was not kept.",
         where: "simulation",
         source: { label: "Full results", href: `${K1}/blob/main/FINAL_RESULTS_full1077.md` },
       },
       {
-        label: "Early episodes cut short by an evaluation bug",
+        label: "Early episodes cut short by my own evaluation limit",
         value: "about 61%",
         detail:
-          "A tilt limit in the evaluation config I wrote (0.8 rad) did not match training, which let the policy recover from steeper tilts. Raising it to 1.3 rad, plus a camera warm-up fix, more than doubled mean distance walked per episode, 0.81 m to 1.95 m. Both figures come from early partial runs whose raw logs were not kept.",
+          "The evaluation config I wrote ended an episode at 0.8 rad of tilt. Training had no such limit, so the policy could recover from steeper tilts than the evaluation allowed. Raising the limit to 1.3 rad, plus a camera warm-up fix, more than doubled mean distance walked per episode, 0.81 m to 1.95 m. Both figures come from early partial runs over different episodes; success was 0% in both, and their raw logs were not kept.",
         where: "simulation",
       },
       {
         label: "Against the published baseline",
         value: "18.3% vs 24.4%",
         detail:
-          "Below the paper's published Go2 and H1 results. My policy, like the benchmark's blind H1 baseline (24.4%), walked without vision. It stalled whenever it touched a wall.",
+          "Below the published NaVILA results for the Go2 and H1 robots. My policy, like the benchmark's blind H1 baseline (24.4%), walked without vision. In a simulated wall test it marched in place when jammed against the wall; the raw output of that test was not kept.",
         where: "simulation",
       },
       {
@@ -269,7 +309,7 @@ export const projects: Project[] = [
         label: "What the ablation could detect",
         value: "about nine points",
         detail:
-          "At 300 episodes per condition, only differences above about nine points were reliably detectable. A fixed time limit also cut off conditions unequally (2.0% vs 12.3% of episodes).",
+          "At 300 episodes per condition, only differences above about nine points were reliably detectable (alpha 0.05, power 0.80). A fixed time limit also cut off conditions unequally (2.0% vs 12.3% of episodes).",
         where: "simulation",
       },
       {
@@ -282,14 +322,14 @@ export const projects: Project[] = [
     did: [
       "Built the relay between the robot and the GPU workstation: camera frames in, Booster SDK velocity commands out.",
       "Trained the 50 Hz walking policy in Isaac Lab (PPO), with a sim-to-sim check in MuJoCo.",
-      "Added the K1 to the VLN-CE-Isaac benchmark, ran all 1,077 episodes, and traced the bottleneck to the walking policy.",
-      "Preregistered the ablation before launch. An early probe showed episodes diverging under byte-identical settings, so I switched from a paired test to an unpaired two-proportion test before comparing any conditions.",
+      "Added the K1 to the VLN-CE-Isaac benchmark, ran all 1,077 episodes, and broke down where they fail.",
+      "Preregistered the ablation before launch. An early probe showed episodes diverging under byte-identical settings, so I switched from a paired test to an unpaired two-proportion test before comparing any conditions. The change is recorded as Amendment 1 to the preregistration.",
       "Built the cart-seek stack in ROS 2: detection, approach, stop at a standoff, and orbit.",
     ],
     limits: [
       "My trained walking policy has not yet worked outside simulation. One hardware attempt was aborted.",
       "NaVILA is a pretrained model. I deployed it; I did not train it.",
-      "The two live episodes are a demonstration, not an evaluation. The second one was not recorded.",
+      "The two live episodes are a demonstration, not an evaluation. The second one was not filmed.",
       "Cart-seek run logs and video are not in the public repository, and neither is the QR decoder used in those runs.",
       "18.3% is a simulation result and sits below the published baselines for other robots.",
     ],
@@ -373,24 +413,18 @@ export const projects: Project[] = [
     ],
     results: [
       {
-        label: "Gaits on the robot",
-        value: "3 gaits",
-        detail:
-          "Tripod, wave and ripple, all from one coupled-oscillator network. Tested in simulation and then run on the robot, including at the competition.",
-        where: "hardware",
-      },
-      {
-        label: "Autonomous behaviors",
+        label: "Behaviors selected by the firmware's state machine",
         value: "8",
         detail:
-          "Selected through a 3-bit binary command interface (active-low inputs plus a confirm button) and a state machine, replacing the original gamepad control.",
+          "A 3-bit binary command interface (active-low inputs plus a confirm button) and a state machine select among eight autonomous behaviors, replacing the original gamepad control: idle, wave, forward walk with heading hold and bump avoidance, dance, body pump, twist, stomp and a full routine.",
         where: "hardware",
-        source: { label: "Firmware", href: `${HEX}/tree/main/firmware/hexapod_full` },
+        source: { label: "Firmware", href: `${HEX}/tree/main/firmware` },
       },
       {
-        label: "Gait simulator test suite",
-        value: "34 tests",
-        detail: "Open-source Python model of the oscillator network, with tests run in CI.",
+        label: "Gait model",
+        value: "3 gaits",
+        detail:
+          "Tripod, wave and ripple from one coupled-oscillator network, in an open-source Python simulator with 34 tests run in CI. The target phase offsets are designed; the coupling makes the legs lock onto them from random starting phases.",
         where: "simulation",
         source: { label: "hexapod-cpg", href: HEX },
       },
@@ -405,7 +439,8 @@ export const projects: Project[] = [
     ],
     limits: [
       "No competition result is claimed.",
-      "The public repository holds the Python gait model with its 34 tests, and the firmware. The firmware in the repository walks a tripod gait and does not include the oscillator code.",
+      "How the oscillator gaits were implemented on the Arduino is not documented. The firmware in the public repository walks a tripod gait and has no oscillator code, and the Python model there is a kinematic simulation with no dynamics or contact.",
+      "The firmware has no automated tests, and no field logs are kept in the repository.",
       "The simulator's figures and animations are simulation output, not robot footage.",
     ],
     credit: [
@@ -471,7 +506,7 @@ export const projects: Project[] = [
         height: 1125,
         alt: "Three gait diagrams, each with colored bars for six legs over ten seconds: wave, ripple and tripod.",
         caption:
-          "Gait diagrams from the simulator for wave, ripple and tripod gaits. The figure's own title says they come from changing the drive frequency only.",
+          "Gait diagrams from the simulator for wave, ripple and tripod gaits. The target phase offsets are designed: the drive frequency blends a wave pattern into a tripod pattern, and ripple is the blend in between.",
         where: "simulation",
       },
     ],
@@ -524,7 +559,7 @@ export const projects: Project[] = [
     ],
     did: [
       "Traced Sawyer's boot failure through BIOS settings to the CMOS battery.",
-      "Set up ROS 1 and ROS 2 with Docker, MoveIt and Gazebo for both arms.",
+      "Set up ROS 1 and ROS 2 with Docker, MoveIt and Gazebo.",
       "Built a Blender pipeline that renders synthetic thermal training images, and trained a YOLOv8 hotspot detector on them.",
       "Ran the end-to-end check with Baxter holding the thermal camera.",
       "Wrote up the fixes as a public troubleshooting guide.",
@@ -625,11 +660,11 @@ export const projects: Project[] = [
       {
         id: "fpga",
         heading: "FPGA digital logic",
-        where: "hardware",
+        where: ["coursework", "hardware"],
         context: "Basys 3 (Artix-7), Verilog, Vivado. CE 433 Embedded Devices, grade A.",
         body: [
           "I built an HD44780 LCD driver, traffic-light state machines with a testbench, and PicoBlaze soft-processor systems programmed in assembly. I verified an XADC serial link on an oscilloscope.",
-          "The serial link sends XADC samples from the FPGA to an Arduino over a clocked three-wire link. The scope captures show the 500 Hz clock against the select and data lines.",
+          "The serial link sends XADC samples from the FPGA to an Arduino over a clocked three-wire link. The scope capture below shows the 500 Hz clock against the select line.",
         ],
         media: [
           {
@@ -640,7 +675,7 @@ export const projects: Project[] = [
             height: 406,
             alt: "A finger in a pulse sensor next to a breadboard and a Basys 3 FPGA board, then a monitor plotting a pulse-like waveform.",
             caption:
-              "XADC serial link: a finger pulse sensor as the analog source, the Basys 3 sampling it, and the received values plotted on a PC.",
+              "XADC serial link: a finger pulse sensor as the analog source, the Basys 3 sampling it and sending each reading to an Arduino, and the received values plotted on a PC.",
             where: "hardware",
           },
           {
@@ -683,7 +718,7 @@ export const projects: Project[] = [
       {
         id: "vlsi",
         heading: "CMOS VLSI",
-        where: "coursework",
+        where: ["coursework", "simulation"],
         context: "Electric VLSI, SPICE, Cadence. CE 338 Digital VLSI Design, grade A.",
         body: [
           "I designed and simulated an 8-bit ALU (438 transistors), a mirror-adder 8-bit ripple-carry adder and a ring oscillator in a 0.6 µm process.",
@@ -695,7 +730,7 @@ export const projects: Project[] = [
       {
         id: "atmega",
         heading: "ATmega2560, register-level C",
-        where: "hardware",
+        where: ["coursework", "hardware"],
         context: "CE 351 Microcontrollers, grade A.",
         body: [
           "I soldered and brought up the course's ATmega2560 board, then wrote GPIO, PWM, ADC, UART and SPI drivers with timer interrupts in register-level C. That includes a 40 kHz ADC sampler and a 38 kHz IR serial link with addressed, checksummed messages.",
@@ -715,14 +750,14 @@ export const projects: Project[] = [
         ],
         limits: [
           "The board is the course's design, not mine. I soldered it, tested it and wrote the firmware.",
-          "The public repository has the ADC sampler and the IR link. The SPI and SD-card labs are not in it. Some sketches started from lab templates.",
+          "The public repository has the ADC sampler, the IR link, the timer-interrupt music box and the bring-up sketches for the self-balancing robot's sensors and motor driver. The SPI and SD-card labs are not in it. Some sketches started from lab templates.",
         ],
         links: [{ label: "arduino-mega-microcontrollers", href: MEGA }],
       },
       {
         id: "custom-board",
         heading: "Custom ATmega2560 board",
-        where: "hardware",
+        where: ["coursework"],
         context: "CE 351 course project.",
         body: [
           "My own board, separate from the course board. I did schematic capture and 2-layer PCB layout in Autodesk EAGLE, then assembled and programmed it as the controller for a self-balancing robot (MPU-6050 IMU, TB6612FNG motor driver).",
@@ -736,9 +771,9 @@ export const projects: Project[] = [
       {
         id: "on-the-robots",
         heading: "On the robots",
-        where: "hardware",
+        where: ["hardware"],
         body: [
-          "Arm: seven Damiao motors brought up over CAN, with a 200 Hz loop that streams each motor its setpoint, gains and feed-forward torque.",
+          "Arm: seven Damiao motors brought up over CAN (a 1 Mbit/s bus behind a USB-to-CAN bridge), with a 200 Hz host loop that streams each motor its setpoint, gains and feed-forward torque. Measured loop period: 5.000 ms median, 5.1 to 5.4 ms at the 99th percentile.",
           "Hexapod: electrical system design (Arduino Mega, 9-DoF IMU, bump sensors, LiPo with SBEC power) and C firmware with a state machine, IMU heading hold, gyro-bias calibration and debounced bump inputs.",
         ],
         links: [
@@ -772,7 +807,7 @@ export const projects: Project[] = [
     where: ["simulation"],
     dateLabel: "2026",
     summary:
-      "A simulation benchmark for language-conditioned manipulation on a Franka Panda arm and a Unitree G1 upper body. 6,550 evaluation episodes, and a plainly stated null: transfer between bodies is not yet measurable.",
+      "A simulation benchmark for language-conditioned manipulation on a Franka Panda arm and a Unitree G1 upper body. 6,550 evaluation episodes, and a plainly stated non-result: transfer between bodies is not yet measurable.",
     lead: [
       "xembench asks whether one policy interface can drive two different robot bodies on matched tasks: a Franka Panda arm and the upper body of a Unitree G1 humanoid, both in ManiSkill3. Both bodies share a canonical 21-dimensional action space.",
       "The main result is negative. Every transfer cell scored 0%, and in every transfer pair at least one task also scores 0% natively, so the benchmark cannot yet separate a transfer failure from a baseline failure.",
@@ -816,7 +851,10 @@ export const projects: Project[] = [
       "The baselines are weak on grasping tasks, which is why transfer is not yet measurable.",
       "Code, configs, tests and aggregated result tables are in the repository. Per-episode data, demonstrations and checkpoints are not.",
     ],
-    credit: ["ManiSkill3 is the simulator. The Panda and G1 are other companies' robots, used here as simulation models."],
+    credit: [
+      "ManiSkill3 is the simulator. The Panda and G1 are other companies' robots, used here as simulation models.",
+      "The Push-T and PullCubeTool demonstrations are ManiSkill's published demos. I generated the pick and stack demonstrations with motion planning and trained the PPO experts for the two G1 tasks.",
+    ],
     media: [
       {
         kind: "image",
@@ -839,7 +877,7 @@ export const projects: Project[] = [
       alt: "Simulated tabletop manipulation tasks.",
     },
     seoDescription:
-      "xembench: a ManiSkill3 benchmark for language-conditioned manipulation across a Panda arm and a Unitree G1, with 6,550 evaluation episodes and a clearly stated null transfer result.",
+      "xembench: a ManiSkill3 benchmark for language-conditioned manipulation across a Panda arm and a Unitree G1, with 6,550 evaluation episodes and a clearly stated non-result on transfer.",
     sortOrder: 6,
   },
 
@@ -851,7 +889,7 @@ export const projects: Project[] = [
     where: ["software"],
     dateLabel: "Spring 2026",
     summary:
-      "Forward and inverse kinematics, Jacobian, singularity checks and trajectories for a KUKA KR 6 R900 sixx, written from the geometry and cross-checked against a generated URDF. 39 tests.",
+      "Forward and inverse kinematics, Jacobian, singularity checks and trajectories for a KUKA KR 6 R900 sixx, written from the geometry and checked against the KUKA data sheet and a generated URDF. 39 tests.",
     lead: [
       "This began as my final project for Intro to Robotics at Fort Lewis College (grade A). I later cleaned it up into a small Python package with tests.",
       "The package derives the robot's kinematics from its geometry: forward kinematics from DH parameters, a closed-form inverse position solution, the geometric Jacobian, and quintic and trapezoidal-velocity trajectories. No physical robot was involved.",
@@ -865,10 +903,17 @@ export const projects: Project[] = [
         source: { label: "Tests", href: `${KUKA}/tree/main/tests` },
       },
       {
+        label: "Wrist-center reach against the KUKA data sheet",
+        value: "within 5 mm",
+        detail: "At the zero pose, against the data-sheet reach of 0.901 m.",
+        where: "software",
+        source: { label: "Checks", href: `${KUKA}#readme` },
+      },
+      {
         label: "URDF cross-check",
         value: "within 50 µm",
         detail:
-          "A URDF generated from the same geometry must agree with the DH model's end-effector position to within 50 µm at the ready pose. This is a test tolerance.",
+          "A URDF generated from the same parameters must agree with the DH model's end-effector position at the ready pose. 50 µm is the test tolerance; the measured difference is about 2 µm. The URDF comes from my own parameters, so this checks the frame conventions and the export, not the geometry.",
         where: "software",
       },
       {
@@ -881,7 +926,7 @@ export const projects: Project[] = [
     did: [
       "Derived the DH model and the closed-form inverse kinematics with a spherical-wrist decoupling.",
       "Wrote the Jacobian and a wrist-singularity sweep.",
-      "Generated a URDF from the same parameters as an independent check.",
+      "Generated a URDF from the same parameters to check the frame conventions and the export.",
     ],
     limits: [
       "A model and its tests. Nothing here ran on a physical KUKA.",
@@ -915,10 +960,10 @@ export const projects: Project[] = [
       src: "/media/kuka-urdf-crosscheck-800.webp",
       width: 800,
       height: 387,
-      alt: "The KUKA arm drawn from two independent models.",
+      alt: "The KUKA arm drawn from the DH model and from the generated URDF.",
     },
     seoDescription:
-      "A Python kinematics package for the KUKA KR 6 R900 sixx: forward and inverse kinematics, Jacobian, singularities and trajectories, with 39 tests and independent cross-checks.",
+      "A Python kinematics package for the KUKA KR 6 R900 sixx: forward and inverse kinematics, Jacobian, singularities and trajectories, with 39 tests, a data-sheet check and a URDF cross-check.",
     sortOrder: 7,
   },
 

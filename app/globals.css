@@ -125,6 +125,13 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
+  video:focus-visible {
+    outline-offset: 2px;
+  }
+  /* The skip link moves focus here; no ring around the whole page. */
+  main:focus {
+    outline: none;
+  }
 
   /* Media never overflows its column. */
   img,
@@ -188,6 +195,11 @@
   }
   .link:hover {
     text-decoration-color: var(--accent);
+  }
+  /* A link that stands alone (lists, footers): at least 24 px tall to tap. */
+  .tap {
+    display: inline-block;
+    padding-block: 0.25rem;
   }
 
   /* Buttons. */

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Page not found",
+  description: "This page does not exist on Jangara Bliss's site.",
   robots: { index: false, follow: true },
 };
 

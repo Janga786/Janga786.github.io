@@ -17,7 +17,7 @@ export const profile = {
 
   bio: [
     "I am a computer engineering senior at Fort Lewis College in Durango, Colorado, with minors in mathematics and business administration. I graduate in May 2027 and start the MSE in Robotics at the University of Pennsylvania that fall.",
-    "My senior design project is a seven-motor robot arm that finds a 3D-printed crack with its wrist depth camera, maps it in 3D and traces it. I brought up its motors over CAN, built its 200 Hz control loop, and fit the gravity and friction models that cut its tracking error.",
+    "My senior design project is a robot arm that finds a 3D-printed crack with its wrist depth camera, maps it in 3D and traces it. I brought up its seven motors over CAN, built its 200 Hz control loop, and fit the gravity and friction models that cut its encoder-based tracking error.",
     "Before that I spent a summer of full-time research on a Booster K1 humanoid. I ran the pretrained NaVILA navigation model live on the real robot through a relay I built, trained a walking policy in simulation, and measured how far one benchmark success rate can be trusted.",
     "Under the robots is the hardware layer: FPGA logic in Verilog, CMOS design in SPICE, register-level C on an ATmega2560, and a board of my own that I designed, assembled and programmed.",
   ],
@@ -59,20 +59,20 @@ export const profile = {
 export const headlineResults: HeadlineResult[] = [
   {
     value: "2.0 mm rms",
-    text: "Encoder-based tracking error on a real seven-motor arm, averaged over nine crack traces with a friction model I fit. The earlier feed-forward gave 4.8 mm over three traces.",
+    text: "Encoder-based tracking error on a real robot arm, over nine crack traces with a friction model I fit. The earlier feed-forward gave 4.8 mm over three. This is joint tracking, not distance from the crack.",
     where: "hardware",
     href: "/projects/rebot-crack-inspection/",
   },
   {
-    value: "~350 ms",
-    text: "Per inference, with the pretrained NaVILA model driving a real Booster K1 humanoid from language commands. Zero teleoperation, on Booster's built-in walker.",
+    value: "200 Hz",
+    text: "Control loop I built for the same arm's seven motors over CAN. It streams each motor its setpoint, gains and feed-forward torque. Measured period: 5.000 ms median.",
     where: "hardware",
-    href: "/projects/k1-navila-research/",
+    href: "/projects/rebot-crack-inspection/",
   },
   {
     prefix: "under 1% to",
     value: "18.3%",
-    text: "Simulated benchmark success over all 1,077 episodes, after my pipeline fixes and policy retraining (95% CI 16.1 to 20.7%).",
+    text: "Simulated benchmark success for a Booster K1 humanoid over all 1,077 episodes, after my pipeline fixes and policy retraining (95% CI 16.1 to 20.7%).",
     where: "simulation",
     href: "/projects/k1-navila-research/",
   },

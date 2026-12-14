@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { experience, profile, skills } from "@/content/profile";
 import { siteConfig } from "@/content/site-config";
@@ -10,8 +11,7 @@ const description =
 export const metadata: Metadata = {
   title: "Resume",
   description,
-  alternates: { canonical: "/resume/" },
-  openGraph: { url: "/resume/", title: "Resume | Jangara Bliss", description },
+  ...pageMetadata({ path: "/resume/", title: "Resume | Jangara Bliss", description }),
 };
 
 export default function ResumePage() {
@@ -47,7 +47,7 @@ export default function ResumePage() {
               <div>
                 <h3 className="font-semibold tracking-tight text-fg">
                   {x.href ? (
-                    <Link href={x.href} className="hover:text-accent">
+                    <Link href={x.href} className="tap hover:text-accent">
                       {x.title}
                     </Link>
                   ) : (
@@ -62,7 +62,7 @@ export default function ResumePage() {
             <p className="label pt-1">2025 to 2026</p>
             <div>
               <h3 className="font-semibold tracking-tight text-fg">
-                <Link href="/projects/embedded-hardware-systems/" className="hover:text-accent">
+                <Link href="/projects/embedded-hardware-systems/" className="tap hover:text-accent">
                   Hardware and embedded projects
                 </Link>
               </h3>

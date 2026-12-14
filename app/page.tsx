@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { headlineResults, profile } from "@/content/profile";
 import { getProject, projectsInGroup } from "@/content/projects";
@@ -8,10 +9,11 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHead } from "@/components/SectionHead";
 import { WhereTag } from "@/components/WhereTag";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  openGraph: { url: "/", title: siteConfig.homeTitle, description: siteConfig.description },
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title: siteConfig.homeTitle,
+  description: siteConfig.description,
+});
 
 const hardwareItems = [
   {
@@ -126,6 +128,13 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+          <p className="border-t border-line pt-3 text-[0.8125rem] leading-snug text-muted md:mt-3 md:border-0 md:pt-0 md:text-sm">
+            <Link href="/projects/embedded-hardware-systems/" className="link font-medium">
+              Hardware and embedded
+            </Link>
+            : FPGA logic in Verilog, CMOS design in SPICE, register-level C on an ATmega2560, and a board I designed,
+            assembled and programmed.
+          </p>
         </div>
       </section>
 
@@ -190,7 +199,7 @@ export default function HomePage() {
           </div>
           {hardware ? (
             <p className="mt-5">
-              <Link href={`/projects/${hardware.slug}/`} className="link">
+              <Link href={`/projects/${hardware.slug}/`} className="link tap">
                 All hardware and embedded work, with repositories and limits
               </Link>
             </p>
@@ -213,7 +222,7 @@ export default function HomePage() {
           <p className="mt-5 max-w-[70ch] leading-relaxed text-muted">
             The K1 project also has a simulation half: a 1,077-episode benchmark and a 2,400-episode repeatability
             study.{" "}
-            <Link href="/projects/k1-navila-research/" className="link">
+            <Link href="/projects/k1-navila-research/" className="link tap">
               See the K1 page
             </Link>
           </p>
@@ -244,18 +253,18 @@ export default function HomePage() {
               <p>{profile.bio[0]}</p>
               <p>{profile.availability}</p>
               <p>
-                <Link href="/about/" className="link">
+                <Link href="/about/" className="link tap">
                   More about me
                 </Link>
                 {" · "}
-                <Link href="/writing/" className="link">
+                <Link href="/writing/" className="link tap">
                   Reports and records
                 </Link>
               </p>
             </div>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1">
               <li>
-                <a href={`mailto:${email}`} className="link break-all">
+                <a href={`mailto:${email}`} className="link tap break-all">
                   {email}
                 </a>
               </li>
@@ -263,13 +272,13 @@ export default function HomePage() {
                 .filter((s) => s.kind !== "email")
                 .map((s) => (
                   <li key={s.href}>
-                    <a href={s.href} className="link">
+                    <a href={s.href} className="link tap">
                       {s.label}
                     </a>
                   </li>
                 ))}
               <li>
-                <a href={siteConfig.resumePdfPath} className="link">
+                <a href={siteConfig.resumePdfPath} className="link tap">
                   Resume (PDF)
                 </a>
               </li>
