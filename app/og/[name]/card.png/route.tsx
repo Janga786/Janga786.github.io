@@ -16,7 +16,6 @@ const where: Record<Where, string> = {
   simulation: "SIMULATION",
   coursework: "COURSEWORK",
   software: "SOFTWARE",
-  analysis: "OFFLINE ANALYSIS",
 };
 
 export async function GET(_request: Request, { params }: { params: Promise<{ name: string }> }) {

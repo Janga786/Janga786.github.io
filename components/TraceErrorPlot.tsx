@@ -170,10 +170,8 @@ export function TraceErrorPlot() {
         Each dot is one trace of the same crack, detected and planned again on every run. The nine
         friction-model traces (runs 12 to 32) and the three earlier-feed-forward traces (runs 36, 37 and 46)
         ran in separate blocks of the 21 Nov session, in random order within each block. Five more
-        friction-model reference traces spread through the session read 1.80 to 2.59 mm. This is joint
-        tracking, not distance from the crack: in the same session the wrist camera measured the tool about
-        6 mm to the side of the crack&apos;s centerline with the friction model, and 3.7 mm with the earlier
-        feed-forward.{" "}
+        friction-model reference traces spread through the session read 1.80 to 2.59 mm. Dots are spread
+        vertically only so they do not overlap. This is joint tracking, not distance from the crack.{" "}
         <a href={SOURCE} className="link">
           Per-run table
         </a>

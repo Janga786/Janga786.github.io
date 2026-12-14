@@ -5,7 +5,6 @@ const text: Record<Where, string> = {
   simulation: "Simulation",
   coursework: "Coursework",
   software: "Software",
-  analysis: "Offline analysis",
 };
 
 const tone: Record<Where, string> = {
@@ -13,7 +12,6 @@ const tone: Record<Where, string> = {
   simulation: "border-sim/45 bg-sim-soft text-sim",
   coursework: "border-line-strong text-muted",
   software: "border-line-strong text-muted",
-  analysis: "border-line-strong text-muted",
 };
 
 /** Says where a result came from. Amber for real hardware, cyan for simulation. */

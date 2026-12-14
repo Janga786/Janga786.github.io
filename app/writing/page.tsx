@@ -29,7 +29,7 @@ export default function WritingPage() {
             </p>
             <div>
               <h2 className="font-semibold tracking-tight text-fg">
-                <a href={w.link} className="hover:text-accent">
+                <a href={w.link} className="tap hover:text-accent">
                   {w.title}
                 </a>
               </h2>

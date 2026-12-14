@@ -51,6 +51,14 @@ export function ResultsTable({ rows, caption }: { rows: ResultRow[]; caption?: s
                     </a>
                   </>
                 ) : null}
+                {row.source2 ? (
+                  <>
+                    {" · "}
+                    <a href={row.source2.href} className="link whitespace-nowrap">
+                      {row.source2.label}
+                    </a>
+                  </>
+                ) : null}
               </td>
             </tr>
           ))}

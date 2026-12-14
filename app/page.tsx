@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { Where } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { headlineResults, profile } from "@/content/profile";
@@ -15,25 +16,29 @@ export const metadata: Metadata = pageMetadata({
   description: siteConfig.description,
 });
 
-const hardwareItems = [
+const hardwareItems: { href: string; title: string; where: Where[]; text: string }[] = [
   {
     href: "/projects/embedded-hardware-systems/#fpga",
     title: "FPGA digital logic",
+    where: ["coursework", "hardware"],
     text: "Basys 3 (Artix-7), Verilog, Vivado. An HD44780 LCD driver, traffic-light state machines, PicoBlaze soft-processor systems in assembly, and an XADC serial link verified on an oscilloscope.",
   },
   {
     href: "/projects/embedded-hardware-systems/#vlsi",
     title: "CMOS VLSI",
+    where: ["coursework", "simulation"],
     text: "An 8-bit ALU (438 transistors), a mirror-adder 8-bit ripple-carry adder and a ring oscillator in a 0.6 µm process, designed and simulated in Electric VLSI and SPICE.",
   },
   {
     href: "/projects/embedded-hardware-systems/#atmega",
     title: "ATmega2560, register-level C",
+    where: ["coursework", "hardware"],
     text: "GPIO, PWM, ADC, UART and SPI drivers with timer interrupts on a course board I soldered and brought up, including a 40 kHz ADC sampler and a 38 kHz IR serial link.",
   },
   {
     href: "/projects/embedded-hardware-systems/#custom-board",
     title: "Custom ATmega2560 board",
+    where: ["coursework"],
     text: "Schematic capture and 2-layer PCB layout in Autodesk EAGLE. I assembled and programmed it as the controller for a self-balancing robot.",
   },
 ];
@@ -145,7 +150,7 @@ export default function HomePage() {
             index="01"
             id="robots-h"
             title="Real robots"
-            lede="Work that ran on physical hardware. Each page says what was measured, how, and what is not claimed."
+            lede="Work that ran on physical hardware."
           />
           <div className="grid gap-5">
             {arm ? <ProjectCard project={arm} wide /> : null}
@@ -169,6 +174,11 @@ export default function HomePage() {
             <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
               {hardwareItems.map((item) => (
                 <li key={item.href} className="relative bg-card p-5">
+                  <p className="mb-2 flex flex-wrap gap-1.5">
+                    {item.where.map((w) => (
+                      <WhereTag key={w} where={w} />
+                    ))}
+                  </p>
                   <h3 className="font-semibold tracking-tight text-fg">
                     <Link href={item.href} className="after:absolute after:inset-0 hover:text-accent">
                       {item.title}
@@ -212,7 +222,7 @@ export default function HomePage() {
             index="03"
             id="simulation-h"
             title="Simulation and software"
-            lede="Results that have not left the simulator or the test suite, labeled as such."
+            lede="Results that have not left the simulator or the test suite."
           />
           <div className="grid gap-5 md:grid-cols-2">
             {simulation.map((p) => (

@@ -4,7 +4,7 @@
  */
 
 /** Where a result ran. Shown as a tag next to every result and figure. */
-export type Where = "hardware" | "simulation" | "coursework" | "software" | "analysis";
+export type Where = "hardware" | "simulation" | "coursework" | "software";
 
 /** Home and index grouping, in display order. */
 export type ProjectGroup = "robots" | "hardware" | "simulation" | "more";
@@ -22,6 +22,8 @@ export interface ResultRow {
   detail: string;
   where: Where;
   source?: SourceLink;
+  /** A second record, when the row draws on two. */
+  source2?: SourceLink;
 }
 
 export interface MediaItem {

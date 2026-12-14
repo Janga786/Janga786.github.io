@@ -96,7 +96,7 @@ export default function AboutPage() {
               <div>
                 <h3 className="font-semibold tracking-tight text-fg">
                   {x.href ? (
-                    <Link href={x.href} className="hover:text-accent">
+                    <Link href={x.href} className="tap hover:text-accent">
                       {x.title}
                     </Link>
                   ) : (
