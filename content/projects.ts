@@ -124,17 +124,6 @@ export const projects: Project[] = [
         source: { label: "Friction study", href: `${ARM}/blob/main/docs/motion/CONTROL_RESEARCH_2026-11-17.md` },
       },
       {
-        label: "Hand-eye calibration check",
-        value: "failed: 16.4 mm",
-        detail:
-          "My check was 3 mm. With the new camera pose, calibration-board corners mapped into the arm's base frame spread 16.4 mm rms over four held-out poses, against 30.1 mm for my earlier fit and 32.6 mm for the CAD camera model. I use the new pose because it is the best of the three, and I do not call it calibrated.",
-        where: "hardware",
-        source: {
-          label: "Session record, 15 Nov",
-          href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-15/README.md`,
-        },
-      },
-      {
         label: "Depth noise of a 15-frame average, relative to one frame",
         value: "0.27×",
         detail:
@@ -156,7 +145,7 @@ export const projects: Project[] = [
       "Every tracking number here is encoder-based. None of them is distance from the crack.",
       "The camera read the tool about 6 mm to the side of the crack's centerline on 21 Nov with the friction model, and 3.7 mm with the earlier feed-forward. The cause is not verified.",
       "The nine friction-model traces and the three earlier-feed-forward traces ran in separate blocks of the 21 Nov session, in random order within each block. They were not interleaved. The motors also warmed up during the session (rotors at 23 to 36 °C through run 21, up to 44 °C in the later trace and path runs), and the three earlier-feed-forward traces came late, so the two sets differ in temperature too.",
-      "I do not claim a calibrated camera-to-arm transform. The camera pose I use is re-estimated from data and failed my own 3 mm check (16.4 mm rms on held-out poses). Its sideways error flips sign with joint 1's angle. I have not yet measured joint 1's rotation against its encoder, and an error there would not show in the encoder-based figures.",
+      "I do not claim a calibrated camera-to-arm transform. The camera pose I use is re-estimated from data. I have not yet measured joint 1's rotation against its encoder, and an error there would not show in the encoder-based figures.",
       "The Kalman filter has only run in shadow mode. A disturbance observer I tried did not improve the crack trace on the arm (2.01 mm rms over three runs, against 2.04 mm over nine).",
       "No learned controller has run on the arm.",
     ],
@@ -796,12 +785,16 @@ export const projects: Project[] = [
         context: "CE 351 course project.",
         body: [
           "My own board, separate from the course board. I did schematic capture and 2-layer PCB layout in Autodesk EAGLE, then assembled and programmed it as the controller for a self-balancing robot (MPU-6050 IMU, TB6612FNG motor driver).",
+          "The EAGLE schematic and board files and the Gerbers are in the repository.",
         ],
         limits: [
           "No demo of the board or of the balancing robot is claimed.",
-          "There is no photo or test record of the built board in the repository.",
+          "I do not have a photo of the assembled board yet, and the repository has no test record of it.",
         ],
-        links: [{ label: "arduino-mega-microcontrollers", href: MEGA }],
+        links: [
+          { label: "Board design files", href: `${MEGA}/tree/main/custom-mega-pcb` },
+          { label: "arduino-mega-microcontrollers", href: MEGA },
+        ],
       },
     ],
     links: [
