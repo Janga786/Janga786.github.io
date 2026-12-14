@@ -38,7 +38,7 @@ export const projects: Project[] = [
         label: "Tracking error on the crack trace: fitted friction model against the earlier feed-forward",
         value: "2.0 vs 4.8 mm rms",
         detail:
-          "In a 74-run session on 21 Nov 2026, nine repeated traces averaged 2.0 mm rms with the friction model, against 4.8 mm over three traces with the earlier feed-forward (my gravity model plus a flat friction term). The earlier feed-forward was also worse on the two other test paths run that session. Encoder-based: the error is the distance between the gripper position computed from the measured joint angles and the one computed from the commanded angles. It is joint tracking, not distance from the crack.",
+          "In a 74-run session on 21 Nov 2026, nine repeated traces averaged 2.0 mm rms with the friction model, against 4.8 mm over three traces with the earlier feed-forward (my gravity model plus a flat friction term). Encoder-based: the error is the distance between the gripper position computed from the measured joint angles and the one computed from the commanded angles. It is joint tracking, not distance from the crack.",
         where: "hardware",
         source: {
           label: "Per-run table",
@@ -60,15 +60,33 @@ export const projects: Project[] = [
         label: "Full inspection runs that traced along the crack, 15 to 18 Nov",
         value: "7 of 9",
         detail:
-          "A full run searches for the crack, scans it, plans and traces, from scratch. After I re-estimated the camera's pose from data, 7 of the 9 full runs finished their trace. In those seven the camera measured a median offset from the crack of 1.0 to 7.2 mm; one of them strayed as far as 33 mm. A separate count for 21 Nov: 27 of 29 crack-trace runs executed their trace, and the runner refused the other two when its 30-second pre-trace check did not finish. One plate in one position, traced from a hover with no contact. These are counts, not a success rate for cracks in general.",
+          "A full run searches for the crack, scans it, plans and traces, from scratch. After I re-estimated the camera's pose from data, 7 of the 9 full runs finished their trace. In those seven the camera measured a median offset from the crack of 1.0 to 7.2 mm. In one of them the first five camera frames read 20 to 33 mm off, while the tool was still on its way to the start of the crack; after that the largest reading was 7.8 mm. One plate in one position, traced from a hover with no contact. These are counts, not a success rate for cracks in general.",
         where: "hardware",
-        source: { label: "Session records", href: `${ARM}/tree/main/evidence/operator` },
+        source: {
+          label: "Session record, 15 Nov",
+          href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-15/README.md`,
+        },
+        source2: {
+          label: "Session record, 18 Nov",
+          href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-18/README.md`,
+        },
+      },
+      {
+        label: "Crack-trace runs that executed their trace, 21 Nov",
+        value: "27 of 29",
+        detail:
+          "A separate count from the 21 Nov session. The runner refused the other two runs when its 30-second pre-trace check did not finish. Same plate, same position, traced from a hover with no contact.",
+        where: "hardware",
+        source: {
+          label: "Session record, 21 Nov",
+          href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-20/README.md`,
+        },
       },
       {
         label: "Host-loop period at 200 Hz",
         value: "5.000 ms median",
         detail:
-          "The loop runs on the workstation and streams setpoints, gains and feed-forward torque; the position loop itself runs in each motor's driver. In the 11 Nov runs without a chain of segments, the period had a median of 5.000 ms and a 99th percentile of 5.1 to 5.4 ms, with worst cycles of 13 to 17 ms. Chained runs have longer gaps: up to 40.6 ms on 11 Nov, during holds while a background thread checked the next segment, and a largest gap of 24 to 35 ms in each 21 Nov crack trace.",
+          "The loop runs on the workstation and streams setpoints, gains and feed-forward torque; the position loop itself runs in each motor's driver. In the 11 Nov runs without a chain of segments, the period had a median of 5.000 ms and a 99th percentile of 5.1 to 5.4 ms, with worst cycles of 13 to 17 ms. Chained runs have longer gaps: up to 40.6 ms on 11 Nov, during holds while a background thread checked the next segment, and a largest gap of 24 to 35 ms in each 21 Nov crack-trace run.",
         where: "hardware",
         source: {
           label: "Log analysis",
@@ -84,7 +102,8 @@ export const projects: Project[] = [
       {
         label: "Elbow gravity load",
         value: "6.6 vs 2.7 N·m",
-        detail: "A slow up-and-down torque test on the arm measured 6.6 N·m, against the 2.7 N·m the URDF predicted.",
+        detail:
+          "A slow up-and-down torque test on the arm put the elbow's gravity load at 6.6 N·m, the center of the band between the two directions, against the 2.7 N·m the URDF predicted.",
         where: "hardware",
         source: { label: "Tuning write-up", href: `${ARM}/blob/main/docs/motion/CONTROLLER_TUNING.md` },
       },
@@ -92,7 +111,7 @@ export const projects: Project[] = [
         label: "Loaded-joint holding error, single-joint holds",
         value: "0.005 rad or less",
         detail:
-          "Down from 0.04 to 0.05 rad, after gravity and friction feed-forward plus retuned gains, across 41 logged hardware runs, 28 completed.",
+          "After gravity and friction feed-forward and retuned gains, each joint held within 0.005 rad of its target after a 0.10 rad move. Before tuning, on 14 Oct, joints 1 to 4 were 0.04 to 0.05 rad off; joints 5 and 6 were already within 0.004 rad. The tuning campaign was 41 logged hardware runs, 28 completed.",
         where: "hardware",
         source: { label: "Tuning write-up", href: `${ARM}/blob/main/docs/motion/CONTROLLER_TUNING.md` },
       },
@@ -116,10 +135,10 @@ export const projects: Project[] = [
         },
       },
       {
-        label: "Frame-to-frame depth noise after averaging",
+        label: "Depth noise of a 15-frame average, relative to one frame",
         value: "0.27×",
         detail:
-          "Averaging 15-frame depth bursts, measured on saved camera frames. The ideal for 15 frames is 0.26×. A fixed spatial pattern in the depth does not average out.",
+          "Measured on saved camera frames. The ideal for 15 frames is 0.26×. A fixed spatial pattern in the depth does not average out.",
         where: "hardware",
         source: { label: "Depth notes", href: `${ARM}/blob/main/docs/DEPTH_ACCURACY_2026-11-09.md` },
       },
@@ -128,7 +147,7 @@ export const projects: Project[] = [
       "Brought up all seven motors over CAN, through a USB-to-CAN bridge, and built the 200 Hz loop on the host that streams each motor its setpoint, gains and feed-forward torque.",
       "Built the arm's Jacobian, damped-least-squares inverse kinematics and a minimum-jerk trajectory planner. New motion scripts and safety checks are rehearsed in simulation before hardware runs.",
       "Measured the elbow's gravity load on the arm, then cut holding error with gravity and friction feed-forward and retuned gains.",
-      "Audited my first traces and found that the planned paths lay 6 to 9 cm beside the crack, because the camera's mounting model was wrong. Other model errors had cancelled most of that, so those traces had looked accurate. I then re-estimated the camera's pose from data.",
+      "Audited my first traces. Measured against a camera pose I fitted to the same views, the planned paths lay 6 to 9 cm beside the crack: the camera's mounting model was wrong. Other model errors had cancelled most of that, so those traces had looked accurate. I then re-estimated the camera's pose from data.",
       "Fit gravity and friction models by least squares to logged runs and tested the friction model in repeated runs on the arm.",
       "Built a per-axis Kalman filter with a chi-square innovation gate that fuses the camera with the joint encoders to estimate the tool's offset from the crack. The encoders give the part of the offset that comes from joint tracking; the filter estimates the rest from the camera and rejects outlier readings. It has run live in shadow mode only: its estimates are logged, and nothing is fed back to the control loop.",
     ],
@@ -136,7 +155,7 @@ export const projects: Project[] = [
       "One 3D-printed plate on a bench. No concrete and no bridge. The tool hovers above the plate and does not touch it.",
       "Every tracking number here is encoder-based. None of them is distance from the crack.",
       "The camera read the tool about 6 mm to the side of the crack's centerline on 21 Nov with the friction model, and 3.7 mm with the earlier feed-forward. The cause is not verified.",
-      "The nine friction-model traces and the three earlier-feed-forward traces ran in separate blocks of the 21 Nov session, in random order within each block. They were not interleaved. The motors also warmed up during the session (rotors at 23 to 36 °C through run 21, up to 44 °C after), and the three earlier-feed-forward traces came late, so the two sets differ in temperature too.",
+      "The nine friction-model traces and the three earlier-feed-forward traces ran in separate blocks of the 21 Nov session, in random order within each block. They were not interleaved. The motors also warmed up during the session (rotors at 23 to 36 °C through run 21, up to 44 °C in the later trace and path runs), and the three earlier-feed-forward traces came late, so the two sets differ in temperature too.",
       "I do not claim a calibrated camera-to-arm transform. The camera pose I use is re-estimated from data and failed my own 3 mm check (16.4 mm rms on held-out poses). Its sideways error flips sign with joint 1's angle. I have not yet measured joint 1's rotation against its encoder, and an error there would not show in the encoder-based figures.",
       "The Kalman filter has only run in shadow mode. A disturbance observer I tried did not improve the crack trace on the arm (2.01 mm rms over three runs, against 2.04 mm over nine).",
       "No learned controller has run on the arm.",
@@ -277,23 +296,26 @@ export const projects: Project[] = [
         label: "Benchmark success, 197 of 1,077 episodes",
         value: "18.3%",
         detail:
-          "VLN-CE-Isaac benchmark with the K1 added (95% Wilson interval 16.1 to 20.7%). The interval is episode-level: it ignores that the episodes share 11 scenes. My first full pipeline scored under 1%; pipeline fixes and policy retraining raised that to 18.3%. The under-1% figure is a recorded value, and its raw run was not kept. 69.7% of episodes never came within the goal radius, and 12.0% reached it but did not stop.",
+          "VLN-CE-Isaac benchmark with the K1 added (95% Wilson interval 16.1 to 20.7%). The interval is episode-level: it ignores that the episodes share 11 scenes. My first full pipeline scored under 1%. After I fixed its bugs, one of them my own evaluation limit (next row), and retrained the walking policy, it scored 18.3%. The under-1% figure is a recorded value, and its raw run was not kept. 69.7% of episodes never came within the goal radius, and 12.0% reached it but did not stop.",
         where: "simulation",
         source: { label: "Full results", href: `${K1}/blob/main/FINAL_RESULTS_full1077.md` },
+        source2: { label: "Robustness notes", href: `${K1}/blob/main/receipts/analysis/ROBUSTNESS.md` },
       },
       {
         label: "Early episodes cut short by my own evaluation limit",
         value: "about 61%",
         detail:
-          "The evaluation config I wrote ended an episode at 0.8 rad of tilt. Training had no such limit, so the policy could recover from steeper tilts than the evaluation allowed. Raising the limit to 1.3 rad, plus a camera warm-up fix, more than doubled mean distance walked per episode, 0.81 m to 1.95 m. Both figures come from early partial runs of different lengths (the first 199 and the first 140 episodes); success was 0% in both, and their raw logs were not kept.",
+          "With an early policy, about 61% of episodes ended in under 2 s. The evaluation config I wrote ended an episode at 0.8 rad of tilt. Training had no such limit, so the policy could recover from steeper tilts than the evaluation allowed. Raising the limit to 1.3 rad, plus a camera warm-up fix, more than doubled mean distance walked per episode, 0.81 m to 1.95 m. Both figures come from early partial runs of different lengths (the first 199 and the first 140 episodes); success was 0% in both, and their raw logs were not kept.",
         where: "simulation",
+        source: { label: "Evidence ledger", href: `${K1}/blob/main/EVIDENCE.md` },
       },
       {
         label: "Against the published baseline",
         value: "18.3% vs 24.4%",
         detail:
-          "Below the published NaVILA results for the Go2 and H1 robots. My policy, like the benchmark's blind H1 baseline (24.4%), walked without vision.",
+          "Below the published NaVILA results for the Go2 and H1 robots. My policy, like the benchmark's blind H1 baseline (24.4%), walked without vision. The K1 is a different robot with a lower camera (0.78 m against about 1.5 m on the H1); whether that causes the gap is unresolved.",
         where: "simulation",
+        source: { label: "Full results", href: `${K1}/blob/main/FINAL_RESULTS_full1077.md` },
       },
       {
         label: "Episodes where two identical runs disagreed",
@@ -309,6 +331,7 @@ export const projects: Project[] = [
         detail:
           "At 300 episodes per condition, only differences above about nine points were reliably detectable (alpha 0.05, power 0.80). A fixed time limit also cut off conditions unequally (2.0% vs 12.3% of episodes).",
         where: "simulation",
+        source: { label: "Ablation analysis", href: `${K1}/blob/main/receipts/analysis/ANALYSIS.md` },
       },
       {
         label: "Training compute",
@@ -330,6 +353,7 @@ export const projects: Project[] = [
       "The two live episodes are a demonstration, not an evaluation. The second one was not filmed.",
       "Cart-seek run logs and video are not in the public repository, and neither is the QR decoder used in those runs.",
       "18.3% is a simulation result and sits below the published baselines for other robots.",
+      "A rendering defect found after the benchmark run can put the robot's own head and arm in its camera view. Its effect on the 18.3% is not measured.",
     ],
     credit: [
       "Paid, full-time undergraduate research at Fort Lewis College, advised by Dr. Yiyan Li. A solo project.",
@@ -392,7 +416,7 @@ export const projects: Project[] = [
       alt: "The Booster K1 humanoid standing in a hallway.",
     },
     seoDescription:
-      "The pretrained NaVILA model run live on a real Booster K1 humanoid through a relay I built, plus a 1,077-episode simulation benchmark and a 2,400-episode repeatability study.",
+      "The pretrained NaVILA model run live on a real Booster K1 humanoid through a relay I built, plus a 1,077-episode simulation benchmark and a 2,400-episode ablation with a repeatability check.",
     sortOrder: 2,
   },
 
@@ -414,7 +438,7 @@ export const projects: Project[] = [
         label: "Behaviors selected by the firmware's state machine",
         value: "8",
         detail:
-          "Three switch inputs and a confirm button pick the behavior, and a state machine runs it, replacing the original gamepad control. The eight are idle, a forward walk with heading hold and bump avoidance, and six scripted routines: wave, dance, body pump, twist, stomp and a full routine. Only the walk uses sensor feedback.",
+          "Three input pins carry a 3-bit command and a fourth confirms it. A state machine then runs the chosen behavior, replacing the original gamepad control. The eight are idle, a forward walk with heading hold and bump avoidance, and six scripted routines: wave, dance, body pump, twist, stomp and a full routine. Only the walk uses sensor feedback.",
         where: "hardware",
         source: { label: "Firmware", href: `${HEX}/tree/main/firmware` },
       },
@@ -535,7 +559,7 @@ export const projects: Project[] = [
     ],
     results: [
       {
-        label: "Induced hotspot flagged, end-to-end check",
+        label: "Induced hotspot flagged, end-to-end check (qualitative)",
         value: "every saved frame",
         detail:
           "August 2025. Baxter's end effector held the thermal camera over four small test modules. Four modules cannot drive a real hotspot, so I induced one by heating a single cell with a heat gun. Qualitative only: no live thermal feed, no closed-loop inspection, and no mAP or accuracy figure is claimed.",
@@ -656,6 +680,19 @@ export const projects: Project[] = [
     media: [],
     sections: [
       {
+        id: "on-the-robots",
+        heading: "On the robots",
+        where: ["hardware"],
+        body: [
+          "Arm: seven Damiao motors brought up over CAN through a USB-to-CAN bridge, with a 200 Hz loop on the host that streams each motor its setpoint, gains and feed-forward torque. The position loop runs in each motor's driver. Median loop period 5.000 ms; the arm page has the full timing record.",
+          "Hexapod: electrical system design (Arduino Mega, 9-DoF IMU, bump sensors, LiPo with SBEC power) and C firmware with a state machine, IMU heading hold, gyro-bias calibration and debounced bump inputs.",
+        ],
+        links: [
+          { label: "Inspection arm", href: "/projects/rebot-crack-inspection/" },
+          { label: "Hexapod", href: "/projects/hexapod-nasa-challenge/" },
+        ],
+      },
+      {
         id: "fpga",
         heading: "FPGA digital logic",
         where: ["coursework", "hardware"],
@@ -766,19 +803,6 @@ export const projects: Project[] = [
         ],
         links: [{ label: "arduino-mega-microcontrollers", href: MEGA }],
       },
-      {
-        id: "on-the-robots",
-        heading: "On the robots",
-        where: ["hardware"],
-        body: [
-          "Arm: seven Damiao motors brought up over CAN through a USB-to-CAN bridge, with a 200 Hz loop on the host that streams each motor its setpoint, gains and feed-forward torque. The position loop runs in each motor's driver. Median loop period 5.000 ms; the arm page has the full timing record.",
-          "Hexapod: electrical system design (Arduino Mega, 9-DoF IMU, bump sensors, LiPo with SBEC power) and C firmware with a state machine, IMU heading hold, gyro-bias calibration and debounced bump inputs.",
-        ],
-        links: [
-          { label: "Inspection arm", href: "/projects/rebot-crack-inspection/" },
-          { label: "Hexapod", href: "/projects/hexapod-nasa-challenge/" },
-        ],
-      },
     ],
     links: [
       { label: "basys3-fpga-portfolio", href: FPGA },
@@ -817,9 +841,10 @@ export const projects: Project[] = [
         detail: "73 cells of behavior-cloning baselines. 750 of the episodes are cross-embodiment transfer.",
         where: "simulation",
         source: { label: "Summary table", href: `${XEM}/blob/master/reports/summary.md` },
+        source2: { label: "Campaign report", href: `${XEM}/blob/master/reports/phase_b_campaign_report.md` },
       },
       {
-        label: "Push-T task, trained and tested on the Panda arm",
+        label: "Push-T task, trained and tested on the Panda arm with a stick tool",
         value: "45%",
         detail: "300 episodes, canonical instructions (95% interval 39 to 51%).",
         where: "simulation",

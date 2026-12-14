@@ -17,7 +17,7 @@ export const profile = {
 
   bio: [
     "I am a computer engineering senior at Fort Lewis College in Durango, Colorado, with minors in mathematics and business administration. I graduate in May 2027 and start the MSE in Robotics at the University of Pennsylvania that fall.",
-    "My senior design project is a robot arm that finds a 3D-printed crack with its wrist depth camera, maps it in 3D and traces it. I brought up its seven motors over CAN, built its 200 Hz control loop, and fit gravity and friction models to its logs. The friction model cut its encoder-based tracking error.",
+    "My senior design project is a robot arm that finds a 3D-printed crack with its wrist depth camera, maps it in 3D and traces it. I brought up its seven motors over CAN, built its 200 Hz control loop, and fit gravity and friction models to its logs. With the friction model, encoder-based tracking error on the crack trace averaged 2.0 mm rms over nine traces, against 4.8 mm over three with the earlier feed-forward.",
     "Before that I spent a summer of full-time research on a Booster K1 humanoid. I ran the pretrained NaVILA navigation model live on the real robot through a relay I built, trained a walking policy in simulation, and measured how far one benchmark success rate can be trusted.",
     "Under the robots is the hardware layer: FPGA logic in Verilog, CMOS design in SPICE, register-level C on an ATmega2560, and a board of my own that I designed, assembled and programmed.",
   ],
@@ -59,13 +59,13 @@ export const profile = {
 export const headlineResults: HeadlineResult[] = [
   {
     value: "2.0 mm rms",
-    text: "Encoder-based tracking error on a real robot arm, over nine crack traces with a friction model I fit. My earlier feed-forward, with a flat friction term, gave 4.8 mm over three. This is joint tracking, not distance from the crack.",
+    text: "Encoder-based tracking error on a real robot arm as it traced a 3D-printed crack, averaged over nine runs with a friction model I fit. My earlier feed-forward, with a flat friction term, gave 4.8 mm over three. This is joint tracking, not distance from the crack.",
     where: "hardware",
     href: "/projects/rebot-crack-inspection/",
   },
   {
     value: "200 Hz",
-    text: "Host loop I built for the same arm. A program on an Ubuntu workstation streams each of the seven motors its setpoint, gains and feed-forward torque over CAN; the position loop runs in each motor's driver. Median period: 5.000 ms.",
+    text: "Host loop I built for the same arm. A program on an Ubuntu workstation streams each of the seven motors its setpoint, gains and feed-forward torque over CAN, and each motor's driver closes the position loop. Median period 5.000 ms; worst cycles 13 to 17 ms in single-segment runs and up to 40.6 ms in chained runs.",
     where: "hardware",
     href: "/projects/rebot-crack-inspection/",
   },

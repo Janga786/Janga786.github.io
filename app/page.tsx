@@ -230,8 +230,8 @@ export default function HomePage() {
             ))}
           </div>
           <p className="mt-5 max-w-[70ch] leading-relaxed text-muted">
-            The K1 project also has a simulation half: a 1,077-episode benchmark and a 2,400-episode repeatability
-            study.{" "}
+            The K1 project also has a simulation half: a 1,077-episode benchmark and a 2,400-episode ablation with a
+            repeatability check.{" "}
             <Link href="/projects/k1-navila-research/" className="link tap">
               See the K1 page
             </Link>
