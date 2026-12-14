@@ -27,8 +27,12 @@ export default function AboutPage() {
             {profile.bio.map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <p>{profile.direction}</p>
             <p>{profile.availability}</p>
+          </div>
+          <div className="mt-6 max-w-[66ch] leading-relaxed text-muted">
+            <h2 className="label">Research interests</h2>
+            <p className="mt-2">{profile.direction}</p>
+            <p className="mt-2">{profile.longerAim}</p>
           </div>
           <ul className="mt-6 flex flex-wrap gap-2.5">
             <li>

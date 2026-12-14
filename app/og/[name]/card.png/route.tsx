@@ -25,7 +25,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ nam
     return new ImageResponse(
       (
         <OgCard
-          kicker="ROBOTICS · CONTROL · EMBEDDED HARDWARE"
+          kicker="ROBOT LEARNING · CONTROL · EMBEDDED HARDWARE"
           title="Jangara Bliss"
           titleSize={72}
           lines={[

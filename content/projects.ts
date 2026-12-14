@@ -259,7 +259,7 @@ export const projects: Project[] = [
     where: ["hardware", "simulation"],
     dateLabel: "May to Aug 2026",
     summary:
-      "I ran the pretrained NaVILA model live on a real Booster K1 from natural-language commands, at about 350 ms per inference with zero teleoperation, on Booster's built-in walker. In simulation, fixes and retraining raised benchmark success from under 1% to 18.3% of 1,077 episodes.",
+      "I ran the pretrained NaVILA vision-language model live on a real Booster K1 from natural-language commands, at about 350 ms per inference with zero teleoperation, on Booster's built-in walker. I also trained a reinforcement-learning walking policy for the K1 (PPO, Isaac Lab). In simulation, fixes and retraining raised benchmark success from under 1% to 18.3% of 1,077 episodes.",
     lead: [
       "Full-time summer research at Fort Lewis College with Dr. Yiyan Li, as a solo project. I built a two-tier navigation stack for a Booster K1 humanoid. The pretrained NaVILA model, an 8-billion-parameter vision-language navigation model, issues commands at about 1 Hz. Under it runs a 50 Hz reinforcement-learning walking policy that I trained in Isaac Lab with PPO.",
       "My trained walking policy has not yet worked outside simulation. Every run on the real K1 described here used Booster's built-in walker.",
@@ -330,7 +330,7 @@ export const projects: Project[] = [
       },
     ],
     did: [
-      "Built the relay between the robot and the GPU workstation: camera frames in, Booster SDK velocity commands out.",
+      "Deployed the pretrained NaVILA model on the real K1 through a relay I built between the robot and the GPU workstation: camera frames in, Booster SDK velocity commands out.",
       "Trained the 50 Hz walking policy in Isaac Lab (PPO), with a sim-to-sim check in MuJoCo.",
       "Added the K1 to the VLN-CE-Isaac benchmark, ran all 1,077 episodes, and broke down where they fail.",
       "Preregistered the ablation before launch. An early probe showed episodes diverging under byte-identical settings, so I switched from a paired test to an unpaired two-proportion test. I committed that change on 27 July, after the first condition finished and before comparing any, and added it to the preregistration as Amendment 1 on 22 August.",
@@ -405,7 +405,7 @@ export const projects: Project[] = [
       alt: "The Booster K1 humanoid standing in a hallway.",
     },
     seoDescription:
-      "The pretrained NaVILA model run live on a real Booster K1 humanoid through a relay I built, plus a 1,077-episode simulation benchmark and a 2,400-episode ablation with a repeatability check.",
+      "The pretrained NaVILA model run live on a real Booster K1 humanoid through a relay I built, a walking policy trained with PPO in Isaac Lab, a 1,077-episode simulation benchmark and a 2,400-episode ablation.",
     sortOrder: 2,
   },
 
@@ -541,10 +541,10 @@ export const projects: Project[] = [
     where: ["hardware"],
     dateLabel: "May to Sep 2025",
     summary:
-      "I got two dead Rethink Robotics arms running again with no vendor support, then used Baxter to hold a thermal camera for a solar-panel hotspot detector I trained on synthetic data.",
+      "I trained a YOLOv8 thermal hotspot detector for solar panels on synthetic data from a Blender pipeline I built, and checked it with a Baxter arm holding the thermal camera. To get there I got two dead Rethink Robotics arms running again with no vendor support.",
     lead: [
       "Summer research at Fort Lewis College with Dr. Kevin Wedeward, as a solo project. Two Rethink Robotics arms, a Sawyer and a Baxter, were not working, and there was no vendor support: Rethink went bankrupt, and the company that acquired it dropped support.",
-      "I revived both. I then trained a thermal hotspot detector for solar panels and used Baxter to hold the camera for an end-to-end check.",
+      "I revived both. I then built a Blender pipeline that renders synthetic thermal images, trained a YOLOv8 hotspot detector for solar panels on them, and used Baxter to hold the camera for an end-to-end check.",
     ],
     results: [
       {
@@ -569,10 +569,10 @@ export const projects: Project[] = [
       },
     ],
     did: [
-      "Traced Sawyer's boot failure through BIOS settings to the CMOS battery.",
-      "Set up ROS 1 and ROS 2 with Docker, MoveIt and Gazebo.",
       "Built a Blender pipeline that renders synthetic thermal training images, and trained a YOLOv8 hotspot detector on them.",
       "Ran the end-to-end check with Baxter holding the thermal camera.",
+      "Traced Sawyer's boot failure through BIOS settings to the CMOS battery.",
+      "Set up ROS 1 and ROS 2 with Docker, MoveIt and Gazebo.",
       "Wrote up fixes from this work as a public troubleshooting guide. The CMOS battery diagnosis is not in it.",
     ],
     limits: [
@@ -644,7 +644,7 @@ export const projects: Project[] = [
       alt: "Baxter powered on in the lab.",
     },
     seoDescription:
-      "Two Rethink Robotics arms revived with no vendor support, and a solar-panel thermal hotspot detector trained on synthetic data and checked with Baxter holding the camera.",
+      "A YOLOv8 thermal hotspot detector for solar panels, trained on synthetic data and checked with a Baxter arm holding the camera, and two Rethink Robotics arms revived with no vendor support.",
     sortOrder: 4,
   },
 

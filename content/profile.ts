@@ -11,20 +11,22 @@ export const profile = {
   /** First screen: who. */
   who: "Computer engineering senior at Fort Lewis College. Incoming MSE in Robotics student at the University of Pennsylvania, starting Fall 2027.",
   /** First screen: what. */
-  what: "I work on control and machine learning for real robots, and on the embedded and hardware layer under them.",
+  what: "I work on robot learning and control for real robots, and on the embedded and hardware layer under them.",
   /** First screen: availability. */
   availability: "Looking for a Summer 2027 internship. Available from May 6, 2027.",
 
   bio: [
     "I am a computer engineering senior at Fort Lewis College in Durango, Colorado, with minors in mathematics and business administration. I graduate in May 2027 and start the MSE in Robotics at the University of Pennsylvania that fall.",
     "My senior design project is a robot arm that finds a 3D-printed crack with its wrist depth camera, maps it in 3D and traces it. I brought up its seven motors over CAN, built its 200 Hz control loop, and fit gravity and friction models to its logs. With the friction model, encoder-based tracking error on the crack trace averaged 2.0 mm rms over nine traces, against 4.8 mm over three with the earlier feed-forward.",
-    "Before that I spent a summer of full-time research on a Booster K1 humanoid. I ran the pretrained NaVILA navigation model live on the real robot through a relay I built, trained a walking policy in simulation, and measured how far one benchmark success rate can be trusted.",
+    "Before that I spent a summer of full-time research on a Booster K1 humanoid. I ran the pretrained NaVILA navigation model live on the real robot through a relay I built, trained a reinforcement-learning walking policy for it in simulation (PPO, Isaac Lab), and measured how far one benchmark success rate can be trusted. My trained policy has not yet worked outside simulation.",
     "Under the robots is the hardware layer: FPGA logic in Verilog, CMOS design in SPICE, register-level C on an ATmega2560, and a board of my own that I designed, assembled and programmed.",
   ],
 
   /** Direction, kept apart from results. */
   direction:
-    "What I want to learn next is how to make a robot's body do what we ask of it, from the learned policy down to the embedded loop that drives each motor.",
+    "At Penn I want to go deep on robot learning: reinforcement and imitation learning for controllers that transfer from simulation to real machines, built on dynamics, control and estimation.",
+  /** About page only. */
+  longerAim: "The longer aim: making robots more general and adaptable.",
 
   education: [
     {
@@ -91,7 +93,7 @@ export const experience: ExperienceItem[] = [
     organization: "Fort Lewis College. Advisor: Dr. Yiyan Li. Full-time, solo project.",
     dateLabel: "May to Aug 2026",
     summary:
-      "Deployed the pretrained NaVILA model on a Booster K1 humanoid: my relay drove Booster's built-in walker from natural-language commands with zero teleoperation. Trained a 50 Hz walking policy in simulation, which has not yet worked outside simulation. Raised benchmark success from under 1% to 18.3% of 1,077 simulated episodes and ran a 2,400-episode ablation.",
+      "Deployed the pretrained NaVILA model on a Booster K1 humanoid: my relay drove Booster's built-in walker from natural-language commands with zero teleoperation. Trained a 50 Hz reinforcement-learning walking policy in simulation (PPO, Isaac Lab), which has not yet worked outside simulation. Raised benchmark success from under 1% to 18.3% of 1,077 simulated episodes and ran a 2,400-episode ablation.",
     href: "/projects/k1-navila-research/",
   },
   {
@@ -107,7 +109,7 @@ export const experience: ExperienceItem[] = [
     organization: "Fort Lewis College. Advisor: Dr. Kevin Wedeward. Solo project.",
     dateLabel: "May to Sep 2025",
     summary:
-      "Revived two Rethink Robotics arms, a Sawyer and a Baxter, with no vendor support. Trained a YOLOv8 thermal hotspot detector for solar panels on synthetic data; with Baxter holding the thermal camera, it flagged an induced hotspot on every saved frame (qualitative).",
+      "Trained a YOLOv8 thermal hotspot detector for solar panels on synthetic data from a Blender pipeline I built; with Baxter holding the thermal camera, it flagged an induced hotspot on every saved frame (qualitative). Revived two Rethink Robotics arms, a Sawyer and a Baxter, with no vendor support.",
     href: "/projects/legacy-robot-restoration-inspection/",
   },
   {
@@ -123,6 +125,11 @@ export const experience: ExperienceItem[] = [
 /** Skill groups in the wording of my resume. */
 export const skills: SkillGroup[] = [
   {
+    title: "Machine learning and vision",
+    items:
+      "PyTorch, computer vision (YOLOv8, YOLO-World, OpenCV), vision-language model deployment, reinforcement learning (PPO, Isaac Lab), Blender synthetic data, statistics; familiar with scikit-learn and TensorFlow",
+  },
+  {
     title: "Embedded and hardware",
     items:
       "Embedded C firmware and drivers (GPIO, PWM, ADC, timers, ISRs; UART, SPI, I2C, CAN), board bring-up, schematic capture, PCB layout, digital logic (Verilog, Vivado), SPICE, Cadence Virtuoso, oscilloscope, logic analyzer",
@@ -131,11 +138,6 @@ export const skills: SkillGroup[] = [
     title: "Robotics and control",
     items:
       "ROS 1 and ROS 2, MoveIt, MuJoCo, kinematics (Jacobian, IK), trajectory planning, PD plus feed-forward control",
-  },
-  {
-    title: "Machine learning and vision",
-    items:
-      "PyTorch, computer vision (YOLOv8, YOLO-World, OpenCV), vision-language model deployment, reinforcement learning (PPO, Isaac Lab), Blender synthetic data, statistics; familiar with scikit-learn and TensorFlow",
   },
   {
     title: "Programming",
