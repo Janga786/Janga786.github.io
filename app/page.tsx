@@ -16,6 +16,39 @@ export const metadata: Metadata = pageMetadata({
   description: siteConfig.description,
 });
 
+const learningItems: { href: string; title: string; where: Where[]; text: string }[] = [
+  {
+    href: "/projects/k1-navila-research/",
+    title: "Reinforcement-learning walking policy",
+    where: ["simulation"],
+    text: "A 50 Hz walking policy for the Booster K1 humanoid, trained with PPO in Isaac Lab and re-run in a second simulator, MuJoCo, as a sim-to-sim check. It has not yet worked outside simulation; one hardware attempt was aborted.",
+  },
+  {
+    href: "/projects/k1-navila-research/",
+    title: "Benchmark and ablation",
+    where: ["simulation"],
+    text: "With that policy under the pretrained NaVILA model: 18.3% success over 1,077 simulated navigation episodes, below the published 24.4% for the H1 humanoid with a blind (proprioception-only) walking policy. A preregistered 2,400-episode ablation found no significant difference in success rate between its conditions, and two identically configured 300-episode runs disagreed on 11.0% of episodes.",
+  },
+  {
+    href: "/projects/xembench/",
+    title: "Imitation-learning baselines on two robot bodies",
+    where: ["simulation"],
+    text: "Behavior-cloning policies for language-conditioned manipulation on a Franka Panda arm and a Unitree G1 upper body in ManiSkill3, over 6,550 evaluation episodes. With the training wording, the best scored 45% on Push-T, from ManiSkill's published demonstrations, and 17% on box transport. Pick, stack and apple-in-bowl scored 0%, fine-tuning with PPO did not change that, and every transfer cell scored 0%, so transfer is not yet measurable.",
+  },
+  {
+    href: "/projects/k1-navila-research/",
+    title: "Pretrained vision-language model on a real robot",
+    where: ["hardware"],
+    text: "NaVILA is a pretrained 8-billion-parameter navigation model; I did not train it. I built the relay that ran it live on the K1: two episodes with zero teleoperation, about 350 ms per inference, on Booster's built-in walker. A demonstration, not scored.",
+  },
+  {
+    href: "/projects/legacy-robot-restoration-inspection/",
+    title: "Detector trained on synthetic data",
+    where: ["hardware"],
+    text: "A YOLOv8 thermal hotspot detector for solar panels, trained on images from a Blender pipeline I built. With a Baxter arm holding the camera, it flagged an induced hotspot on every saved frame. Qualitative only: no accuracy figure is claimed.",
+  },
+];
+
 const hardwareItems: { href: string; title: string; where: Where[]; text: string }[] = [
   {
     href: "/projects/embedded-hardware-systems/#fpga",
@@ -55,7 +88,7 @@ export default function HomePage() {
       {/* First screen: who, what, three results, how to reach me. */}
       <section className="relative border-b border-line">
         <div aria-hidden="true" className="grid-bg pointer-events-none absolute inset-0" />
-        <div className="wrap relative pb-8 pt-7 sm:pb-14 sm:pt-14">
+        <div className="wrap relative pb-8 pt-7 sm:pb-12 sm:pt-8">
           <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
             <div>
               <h1 className="text-4xl font-semibold tracking-tight text-fg sm:text-5xl">{profile.name}</h1>
@@ -63,13 +96,13 @@ export default function HomePage() {
                 {profile.who}
               </p>
               <p className="mt-2.5 max-w-[58ch] text-[0.9375rem] leading-relaxed text-muted sm:mt-3 sm:text-lg">
-                {profile.what}
+                {profile.what} {profile.whatSoFar}
               </p>
               <p className="mt-2 max-w-[58ch] text-[0.9375rem] leading-relaxed text-muted sm:mt-3 sm:text-lg">
                 {profile.availability}
               </p>
 
-              <ul className="mt-5 flex flex-wrap gap-2 sm:mt-6 sm:gap-2.5">
+              <ul className="mt-5 flex flex-wrap gap-2 sm:mt-5 sm:gap-2.5">
                 <li>
                   <a href={siteConfig.resumePdfPath} className="btn btn-primary" aria-label="Resume (PDF)">
                     Resume<span className="hidden sm:inline"> (PDF)</span>
@@ -113,8 +146,8 @@ export default function HomePage() {
             </figure>
           </div>
 
-          <h2 className="sr-only">Strongest results</h2>
-          <ul className="mt-6 grid md:mt-10 md:grid-cols-3 md:gap-3">
+          <h2 className="sr-only">Key results</h2>
+          <ul className="mt-6 grid md:mt-6 md:grid-cols-3 md:gap-3">
             {headlineResults.map((r) => (
               <li
                 key={r.value}
@@ -134,11 +167,19 @@ export default function HomePage() {
             ))}
           </ul>
           <p className="border-t border-line pt-3 text-[0.8125rem] leading-snug text-muted md:mt-3 md:border-0 md:pt-0 md:text-sm">
+            <Link href="/#learning" className="link font-medium">
+              Robot learning
+            </Link>
+            : in simulation, a PPO walking policy, behavior-cloning baselines and 1,077 navigation benchmark episodes;
+            on a real humanoid, a pretrained vision-language model run live.
+          </p>
+          <p className="mt-1.5 text-[0.8125rem] leading-snug text-muted md:text-sm">
             <Link href="/projects/embedded-hardware-systems/" className="link font-medium">
               Hardware and embedded
             </Link>
-            : FPGA logic in Verilog, CMOS design in SPICE, register-level C on an ATmega2560, and a board I designed,
-            assembled and programmed.
+            : on the robots, CAN motor bring-up with a 200 Hz loop and a hexapod&apos;s electrical system and C firmware;
+            in coursework, FPGA logic in Verilog, CMOS design in SPICE, register-level C on an ATmega2560, and a board I
+            designed, assembled and programmed.
           </p>
         </div>
       </section>
@@ -162,10 +203,44 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 02 Hardware and embedded */}
-        <section id="systems" aria-labelledby="hardware-h" className="pt-16 sm:pt-20">
+        {/* 02 Robot learning */}
+        <section id="learning" aria-labelledby="learning-h" className="pt-16 sm:pt-20">
           <SectionHead
             index="02"
+            id="learning-h"
+            title="Robot learning"
+            lede="Policies I trained and evaluated in simulation, a pretrained model I deployed on a real robot, and a detector I trained on synthetic data."
+          />
+          <ul className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {learningItems.map((item) => (
+              <li key={item.title} className="relative bg-card p-5">
+                <p className="mb-2 flex flex-wrap gap-1.5">
+                  {item.where.map((w) => (
+                    <WhereTag key={w} where={w} />
+                  ))}
+                </p>
+                <h3 className="font-semibold tracking-tight text-fg">
+                  <Link href={item.href} className="after:absolute after:inset-0 hover:text-accent">
+                    {item.title}
+                  </Link>
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+              </li>
+            ))}
+            <li className="bg-card p-5">
+              <p className="label mb-2">Not yet</p>
+              <p className="text-sm leading-relaxed text-muted">
+                My trained walking policy has not yet worked outside simulation, and no learned controller has run on
+                the arm. The arm&apos;s feed-forward uses gravity and friction models I fit to its logs by least squares.
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        {/* 03 Hardware and embedded */}
+        <section id="systems" aria-labelledby="hardware-h" className="pt-16 sm:pt-20">
+          <SectionHead
+            index="03"
             id="hardware-h"
             title="Hardware and embedded"
             lede="The layer under the robots: digital logic, transistor-level design, register-level firmware and a board of my own."
@@ -216,10 +291,10 @@ export default function HomePage() {
           ) : null}
         </section>
 
-        {/* 03 Simulation and software */}
+        {/* 04 Simulation and software */}
         <section aria-labelledby="simulation-h" className="pt-16 sm:pt-20">
           <SectionHead
-            index="03"
+            index="04"
             id="simulation-h"
             title="Simulation and software"
             lede="Results that have not left the simulator or the test suite."
@@ -229,18 +304,11 @@ export default function HomePage() {
               <ProjectCard key={p.slug} project={p} showImage={false} />
             ))}
           </div>
-          <p className="mt-5 max-w-[70ch] leading-relaxed text-muted">
-            The K1 project also has a simulation half: a 1,077-episode benchmark and a 2,400-episode ablation with a
-            repeatability check.{" "}
-            <Link href="/projects/k1-navila-research/" className="link tap">
-              See the K1 page
-            </Link>
-          </p>
         </section>
 
-        {/* 04 More */}
+        {/* 05 Other work */}
         <section aria-labelledby="more-h" className="pt-16 sm:pt-20">
-          <SectionHead index="04" id="more-h" title="Other work" />
+          <SectionHead index="05" id="more-h" title="Other work" />
           <ul className="divide-y divide-line border-y border-line">
             {more.map((p) => (
               <li key={p.slug} className="relative grid gap-1 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
@@ -255,9 +323,9 @@ export default function HomePage() {
           </ul>
         </section>
 
-        {/* 05 About and contact */}
+        {/* 06 About and contact */}
         <section aria-labelledby="about-h" className="pt-16 sm:pt-20">
-          <SectionHead index="05" id="about-h" title="About and contact" />
+          <SectionHead index="06" id="about-h" title="About and contact" />
           <div className="grid gap-8 md:grid-cols-[1.5fr_1fr]">
             <div className="space-y-4 leading-relaxed text-muted">
               <p>{profile.bio[0]}</p>

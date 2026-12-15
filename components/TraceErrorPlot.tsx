@@ -72,7 +72,7 @@ export function TraceErrorPlot() {
   const ticks = Array.from({ length: MAX_MM + 1 }, (_, i) => i);
 
   return (
-    <figure>
+    <figure className="grid items-start gap-x-8 gap-y-3 lg:grid-cols-[minmax(0,36rem)_1fr]">
       <div className="card p-5 sm:p-6">
         <p className="font-medium text-fg">Tracking error on the crack trace, one dot per trace</p>
         <p className="mt-1 text-sm text-muted">
@@ -135,7 +135,7 @@ export function TraceErrorPlot() {
         </p>
 
         <details className="mt-4 text-sm">
-          <summary className="inline-block cursor-pointer py-1 text-muted hover:text-fg">Values as a table</summary>
+          <summary className="link inline-block cursor-pointer py-1">Show the twelve values as a table</summary>
           <div className="mt-3 overflow-x-auto">
             <table className="num w-full min-w-[20rem] border-collapse text-left text-sm">
               <thead>
@@ -166,7 +166,7 @@ export function TraceErrorPlot() {
           </div>
         </details>
       </div>
-      <figcaption className="mt-2.5 text-sm leading-relaxed text-muted">
+      <figcaption className="text-sm leading-relaxed text-muted lg:pt-1 lg:text-base lg:leading-relaxed">
         Each dot is one trace of the same crack, detected and planned again on every run. The nine
         friction-model traces (runs 12 to 32) and the three earlier-feed-forward traces (runs 36, 37 and 46)
         ran in separate blocks of the 21 Nov session, in random order within each block. Five more

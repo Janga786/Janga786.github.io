@@ -30,15 +30,15 @@ export const projects: Project[] = [
     summary:
       "A robot arm with seven motors on a CAN bus that finds a 3D-printed crack with its wrist depth camera, maps it in 3D and traces it. A friction model I fit held encoder-based tracking error at 2.0 mm rms over nine traces, against 4.8 mm over three with the earlier feed-forward.",
     lead: [
-      "This is my senior design project at Fort Lewis College, advised by Dr. Yiyan Li. The arm is a reBot B601-DM: six joints plus a gripper, driven by seven Damiao motors on a CAN bus. I brought up all seven motors over CAN and built a 200 Hz control loop that streams each motor its setpoint, stiffness and damping gains, and feed-forward torque. The loop runs on an Ubuntu workstation and reaches the motors through a USB-to-CAN bridge.",
-      "The arm now runs the full inspection on a 3D-printed crack. It finds the crack with its wrist depth camera, maps it in 3D, and traces it from a hover above the plate. The project's target is bridge crack inspection. The work so far is on a bench, with one 3D-printed crack plate.",
+      "This is my senior design project at Fort Lewis College, advised by Dr. Yiyan Li. The arm is a commercial one, a Seeed Studio reBot B601-DM: six joints plus a gripper, driven by seven Damiao motors on a CAN bus. All work on this arm is mine. I brought up all seven motors over CAN and built a 200 Hz control loop that streams each motor its setpoint, stiffness and damping gains, and feed-forward torque. The loop runs on an Ubuntu workstation and reaches the motors through a USB-to-CAN bridge.",
+      "The arm now runs the full inspection on a 3D-printed crack. It finds the crack in its wrist depth camera's image, using public pretrained segmentation weights as released, maps it in 3D, and traces it from a hover above the plate. The project's target is bridge crack inspection. The work so far is on a bench, with one 3D-printed crack plate.",
     ],
     results: [
       {
-        label: "Tracking error on the crack trace: fitted friction model against the earlier feed-forward",
+        label: "Encoder-based tracking error on the crack trace: fitted friction model (9 traces) against the earlier feed-forward (3)",
         value: "2.0 vs 4.8 mm rms",
         detail:
-          "In a 74-run session on 21 Nov 2026, nine repeated traces averaged 2.0 mm rms with the friction model, against 4.8 mm over three traces with the earlier feed-forward (my gravity model plus a flat friction term). Encoder-based: the error is the distance between the gripper position computed from the measured joint angles and the one computed from the commanded angles. It is joint tracking, not distance from the crack.",
+          "In a 74-run session on 21 Nov 2026, nine repeated traces averaged 2.0 mm rms with the friction model, against 4.8 mm over three traces with the earlier feed-forward (my gravity model plus a flat friction term). Encoder-based: the error is the distance between the gripper position computed from the measured joint angles and the one computed from the commanded angles. It is joint tracking, not distance from the crack. The model was fit to runs logged on 11 and 15 Nov, so none of these traces is data it was fit to. Most of the difference is at joint 2: its error was 16.9 to 17.7 mrad rms with the earlier feed-forward and 3.4 to 6.4 mrad with the friction model.",
         where: "hardware",
         source: {
           label: "Per-run table",
@@ -46,10 +46,10 @@ export const projects: Project[] = [
         },
       },
       {
-        label: "Camera check, same session, friction model: tool offset from the crack centerline (not yet explained)",
+        label: "Wrist-camera check, same session: sideways offset of the tool from the crack, friction model (not yet explained)",
         value: "about 6 mm",
         detail:
-          "The wrist camera measured the tool about 6 mm to the side of the crack's centerline with the friction model (15 runs), and 3.7 mm with the earlier feed-forward (3 runs). So better joint tracking did not bring the tool closer to the crack. Each run plans its trace again, so the camera number includes the plan. I have not yet explained this error.",
+          "The 2.0 mm above is how closely the joints followed the plan. This is a different measurement: where the camera saw the tool relative to the crack. It read about 6 mm to the side of the centerline with the friction model (15 runs, 4.4 to 7.5 mm) and 3.7 mm with the earlier feed-forward (3 runs, 2.1 to 5.2 mm). So better joint tracking did not bring the tool closer to the crack. Each run plans its trace again, so the camera number includes the plan. The cause is not verified; the candidates are the plan's plane fit, the plate having been re-placed, and the camera calibration.",
         where: "hardware",
         source: {
           label: "Session record",
@@ -60,7 +60,7 @@ export const projects: Project[] = [
         label: "Full inspection runs that traced along the crack, 15 to 18 Nov",
         value: "7 of 9",
         detail:
-          "A full run searches for the crack, scans it, plans and traces, from scratch. After I re-estimated the camera's pose from data, 7 of the 9 full runs finished their trace. In those seven the camera measured a median offset from the crack of 1.0 to 7.2 mm. In one of them the first five camera frames read 20 to 33 mm off, while the tool was still on its way to the start of the crack; after that the largest reading was 7.8 mm. One plate in one position, traced from a hover with no contact. These are counts, not a success rate for cracks in general.",
+          "A full run searches for the crack, scans it, plans and traces, from scratch. After I re-estimated the camera's pose from data, 7 of the 9 full runs finished their trace. Of the other two, one found no crack in its search and the runner refused one before sending the trace. In the seven the camera measured a median offset from the crack of 1.0 to 7.2 mm. In one of them the first five camera frames read 20 to 33 mm off, while the tool was still on its way to the start of the crack; after that the largest reading was 7.8 mm. One plate in one position, traced from a hover with no contact. These are counts, not a success rate for cracks in general.",
         where: "hardware",
         source: {
           label: "Session record, 15 Nov",
@@ -86,7 +86,7 @@ export const projects: Project[] = [
         label: "Host-loop period at 200 Hz",
         value: "5.000 ms median",
         detail:
-          "The loop runs on the workstation and streams setpoints, gains and feed-forward torque; the position loop itself runs in each motor's driver. In the 11 Nov runs without a chain of segments, the period had a median of 5.000 ms and a 99th percentile of 5.1 to 5.4 ms, with worst cycles of 13 to 17 ms. Chained runs have longer gaps: up to 40.6 ms on 11 Nov, during holds while a background thread checked the next segment, and a largest gap of 24 to 35 ms in each 21 Nov crack-trace run.",
+          "The loop runs on the workstation and streams setpoints, gains and feed-forward torque; the position loop itself runs in each motor's driver. In the 11 Nov runs without a chain of segments, the period had a median of 5.000 ms and a 99th percentile of 5.1 to 5.4 ms, with worst cycles of 13 to 17 ms. Chained runs have longer gaps: up to 40.6 ms on 11 Nov (in a run with the on-screen viewer on), during holds while a background thread checked the next segment, and a largest gap of 24 to 35 ms in each 21 Nov crack-trace run. The raw 200 Hz logs are in my private working repository; the linked analysis is the public record of them.",
         where: "hardware",
         source: {
           label: "Log analysis",
@@ -116,12 +116,20 @@ export const projects: Project[] = [
         source: { label: "Tuning write-up", href: `${ARM}/blob/main/docs/motion/CONTROLLER_TUNING.md` },
       },
       {
-        label: "Gravity and friction model fit",
-        value: "16 runs",
+        label: "Gravity and friction model: the data it was fit to",
+        value: "16 logged runs",
         detail:
-          "Least squares on 16 logged runs, 223,000 samples per joint, scored leave-one-run-out. The model has gravity (point masses per link), friction with a constant part and a part that grows with the gravity load, a viscous term and inertia.",
+          "Least squares on 16 logged runs from 11 and 15 Nov, 223,000 samples per joint, scored leave-one-run-out. The model has gravity (point masses per link), friction with a constant part and a part that grows with the gravity load, a viscous term and inertia.",
         where: "hardware",
         source: { label: "Friction study", href: `${ARM}/blob/main/docs/motion/CONTROL_RESEARCH_2026-11-17.md` },
+      },
+      {
+        label: "Share of the remaining tracking error that repeats from run to run (offline analysis)",
+        value: "77 to 88%",
+        detail:
+          "Same 21 Nov session, two test curves, 10 runs each with the friction model (2.35 and 2.51 mm rms). 77 to 88% of the remaining mean-squared error repeated from run to run: error that a better model or a learned correction could, in principle, remove. This is an offline analysis of the logs and a ceiling for a repeated path, not something a controller achieved. No learned controller has run on the arm. The analysis code is in my private working repository.",
+        where: "hardware",
+        source: { label: "Per-run table, 21 Nov", href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-20/analysis/block_tables.md` },
       },
       {
         label: "Depth noise of a 15-frame average, relative to one frame",
@@ -136,7 +144,7 @@ export const projects: Project[] = [
       "Brought up all seven motors over CAN, through a USB-to-CAN bridge, and built the 200 Hz loop on the host that streams each motor its setpoint, gains and feed-forward torque.",
       "Built the arm's Jacobian, damped-least-squares inverse kinematics and a minimum-jerk trajectory planner. New motion scripts and safety checks are rehearsed in simulation before hardware runs.",
       "Measured the elbow's gravity load on the arm, then cut holding error with gravity and friction feed-forward and retuned gains.",
-      "Audited my first traces. Measured against a camera pose I fitted to the same views, the planned paths lay 6 to 9 cm beside the crack: the camera's mounting model was wrong. Other model errors had cancelled most of that, so those traces had looked accurate. I then re-estimated the camera's pose from data.",
+      "Audited my first traces. Measured against a camera pose I fitted to the same views, the planned paths lay 6 to 9 cm beside the crack: the camera's mounting model was wrong. Other model errors had canceled most of that, so those traces had looked accurate. I then re-estimated the camera's pose from data.",
       "Fit gravity and friction models by least squares to logged runs and tested the friction model in repeated runs on the arm.",
       "Built a per-axis Kalman filter with a chi-square innovation gate that fuses the camera with the joint encoders to estimate the tool's offset from the crack. The encoders give the part of the offset that comes from joint tracking; the filter estimates the rest from the camera and rejects outlier readings. It has run live in shadow mode only: its estimates are logged, and nothing is fed back to the control loop.",
     ],
@@ -167,6 +175,7 @@ export const projects: Project[] = [
       {
         kind: "video",
         src: "/media/arm-inspection-run.mp4",
+        seconds: 50,
         poster: "/media/arm-inspection-run-poster.webp",
         width: 1280,
         height: 720,
@@ -188,6 +197,7 @@ export const projects: Project[] = [
       {
         kind: "video",
         src: "/media/arm-over-plate.mp4",
+        seconds: 19,
         poster: "/media/arm-over-plate-poster.webp",
         width: 512,
         height: 288,
@@ -209,6 +219,7 @@ export const projects: Project[] = [
       {
         kind: "video",
         src: "/media/rebot-trajectory-live.mp4",
+        seconds: 39,
         poster: "/media/rebot-trajectory-live-poster.webp",
         width: 1280,
         height: 720,
@@ -219,6 +230,7 @@ export const projects: Project[] = [
       {
         kind: "video",
         src: "/media/rebot-kinematics-live.mp4",
+        seconds: 102,
         poster: "/media/rebot-kinematics-live-poster.webp",
         width: 540,
         height: 960,
@@ -259,81 +271,85 @@ export const projects: Project[] = [
     where: ["hardware", "simulation"],
     dateLabel: "May to Aug 2026",
     summary:
-      "I ran the pretrained NaVILA vision-language model live on a real Booster K1 from natural-language commands, at about 350 ms per inference with zero teleoperation, on Booster's built-in walker. I also trained a reinforcement-learning walking policy for the K1 (PPO, Isaac Lab). In simulation, fixes and retraining raised benchmark success from under 1% to 18.3% of 1,077 episodes.",
+      "I ran the pretrained NaVILA vision-language model live on a real Booster K1 humanoid, at about 350 ms per inference with zero teleoperation, on Booster's built-in walker. In simulation I trained a reinforcement-learning walking policy for the K1 (PPO, Isaac Lab), which has not yet worked outside simulation, and ran it under NaVILA on a 1,077-episode navigation benchmark: 18.3% success, against a published 24.4% for the H1 humanoid with a blind (proprioception-only) walking policy.",
     lead: [
-      "Full-time summer research at Fort Lewis College with Dr. Yiyan Li, as a solo project. I built a two-tier navigation stack for a Booster K1 humanoid. The pretrained NaVILA model, an 8-billion-parameter vision-language navigation model, issues commands at about 1 Hz. Under it runs a 50 Hz reinforcement-learning walking policy that I trained in Isaac Lab with PPO.",
+      "Full-time summer research at Fort Lewis College with Dr. Yiyan Li, as a solo project. I built a two-tier navigation stack for a Booster K1 humanoid. The top tier is NaVILA, a pretrained 8-billion-parameter vision-language navigation model, which reads the camera image and an instruction and issues commands at about 1 Hz. The bottom tier, in simulation, is a 50 Hz reinforcement-learning walking policy that I trained in Isaac Lab with PPO.",
       "My trained walking policy has not yet worked outside simulation. Every run on the real K1 described here used Booster's built-in walker.",
     ],
     results: [
       {
-        label: "Pretrained NaVILA model live on the real K1: time per inference",
-        value: "about 350 ms",
+        label: "Pretrained NaVILA model live on the real K1, zero teleoperation (a demonstration, not scored)",
+        value: "2 episodes",
         detail:
-          "My relay passed the robot's camera frames to the model on an RTX 5090, which answered in about 350 ms, and sent Booster SDK velocity commands back to the robot. Two natural-language episodes in May 2026 with zero teleoperation, both on Booster's built-in walker. One is on video; the second was not filmed and is documented in the project record. No navigation score is claimed for them.",
+          "The relay is a program I built: it passed the robot's camera frames to the model on an RTX 5090, which answered in about 350 ms, and sent Booster SDK velocity commands back. Two natural-language episodes in May 2026, both on Booster's built-in walker. One is on video; the second was not filmed and is documented in the project record. No navigation score is claimed.",
         where: "hardware",
         source: { label: "Live-episode receipt", href: `${K1}/blob/main/receipts/media/LIVE_EPISODE_RECEIPT.md` },
       },
       {
-        label: "Cart-seek stack on the real K1",
+        label: "My trained walking policy outside simulation (one hardware attempt, aborted)",
+        value: "not yet",
+        detail:
+          "A 50 Hz policy I trained with PPO in Isaac Lab. It walks without vision: the camera feeds only the NaVILA model. I re-ran it in a second simulator, MuJoCo, as a sim-to-sim check. It has not yet worked outside simulation. In simulation it stalls whenever it touches a wall, and I traced the benchmark's bottleneck to it. I have not yet diagnosed the stall.",
+        where: "simulation",
+        source: { label: "Policy and run description", href: `${K1}/blob/main/FINAL_RESULTS_full1077.md` },
+        source2: {
+          label: "Evidence ledger, item 20",
+          href: `${K1}/blob/main/EVIDENCE.md#20-walking-policy-stalls-on-wall-contact-june-2026`,
+        },
+      },
+      {
+        label: "Simulated benchmark success, 197 of 1,077 episodes, against the published result for a blind H1 humanoid",
+        value: "18.3% vs 24.4%",
+        detail:
+          "VLN-CE-Isaac is the simulated navigation benchmark published with NaVILA; I added the K1 and ran my walking policy under the pretrained model. Success means stopping within the dataset's 3.0 m goal radius (95% Wilson interval 16.1 to 20.7%, episode-level; the episodes share 11 scenes). 69.7% of episodes never came within the radius, and 12.0% reached it but did not stop. The baseline is the paper's H1 with a blind (proprioception-only) walking policy, like mine. The K1 is a different robot with a lower camera, and whether that causes the gap is unresolved. Success weighted by path length (SPL) was 10.9% against a published 21.0%. The model ran with 8-bit weights, and 27 episodes that first timed out were scored on a retry with the time limit doubled.",
+        where: "simulation",
+        source: { label: "Full results", href: `${K1}/blob/main/FINAL_RESULTS_full1077.md` },
+        source2: { label: "Metric output", href: `${K1}/blob/main/receipts/final_metrics_output.txt` },
+      },
+      {
+        label: "Early episodes cut short by a limit in my own evaluation config",
+        value: "about 61%",
+        detail:
+          "Before my first full run, the evaluation config I wrote ended an episode at 0.8 rad of tilt, while training let the policy recover from steeper tilts, and that cut about 61% of early episodes short. Raising the limit to 1.3 rad, plus a camera warm-up fix, more than doubled mean distance walked per episode, 0.81 m to 1.95 m (early partial runs; success was 0% in both, and their raw logs were not kept). My first full pipeline then scored under 1%, a recorded figure whose raw run was not kept. Further pipeline fixes and a retrained policy brought it to 18.3%.",
+        where: "simulation",
+        source: {
+          label: "Evidence ledger, item 19",
+          href: `${K1}/blob/main/EVIDENCE.md#19-tilt-limit-termination-and-image-buffer-warm-up-fix-2026-05-16`,
+        },
+      },
+      {
+        label: "Preregistered ablation, 2,400 episodes: success rate against image transform and camera height",
+        value: "no difference found",
+        detail:
+          "Four conditions of 300 episodes used different image transforms on the camera frame before it reaches the model (stretch, run twice, crop and pad); six of 200 set the camera height between 0.60 and 1.50 m. No difference in success rate was significant after Holm correction, and success showed no monotone trend with camera height (p = 0.41). The design could reliably detect only differences above about nine points at 300 episodes, and about eleven at 200. A fixed 900 s wall-clock limit also cut conditions off unequally: 2.0% of episodes timed out in one and 12.3% in another. A 10-episode pilot had suggested that with a cropped image the robot reached goals but did not stop; at 300 episodes the effect ran the other way (p = 0.008, exploratory), so I withdrew that explanation.",
+        where: "simulation",
+        source: { label: "Ablation analysis", href: `${K1}/blob/main/receipts/analysis/ANALYSIS.md` },
+        source2: { label: "Robustness notes", href: `${K1}/blob/main/receipts/analysis/ROBUSTNESS.md` },
+      },
+      {
+        label: "Episodes where two identically configured runs disagreed",
+        value: "11.0%",
+        detail:
+          "Within the ablation, two identically configured 300-episode runs agreed in aggregate (15.0% vs 16.0%) but disagreed on 11.0% of episodes; only 48% of the successes seen in either run occurred in both (Cohen's kappa 0.58). The same 300 episodes scored 17.7% in the original benchmark run, which used a different graphics driver. So the rate repeats to within a few points here, and a single episode's outcome does not. The ablation was preregistered; this repeatability analysis was not, and is exploratory.",
+        where: "simulation",
+        source: { label: "Repeatability analysis", href: `${K1}/blob/main/receipts/analysis/ROBUSTNESS.md` },
+        source2: { label: "Ablation analysis", href: `${K1}/blob/main/receipts/analysis/ANALYSIS.md` },
+      },
+      {
+        label: "Cart-seek stack on the real K1, operator-supervised (no success rate claimed)",
         value: "about 25 live runs",
         detail:
           "A ROS 2 stack with YOLO-World detection walks the K1 to a cart, stops about 1 m away, then circles the cart to read a QR code. The orbit worked on the real robot. Booster's walker again. Operator-supervised runs; no success rate is claimed.",
         where: "hardware",
-        source: { label: "k1_checkout_validator", href: CART },
-      },
-      {
-        label: "Benchmark success, 197 of 1,077 episodes",
-        value: "18.3%",
-        detail:
-          "VLN-CE-Isaac benchmark with the K1 added (95% Wilson interval 16.1 to 20.7%). The interval is episode-level: it ignores that the episodes share 11 scenes. My first full pipeline scored under 1%. After I fixed its bugs, one of them my own evaluation limit (next row), and retrained the walking policy, it scored 18.3%. The under-1% figure is a recorded value, and its raw run was not kept. 69.7% of episodes never came within the goal radius, and 12.0% reached it but did not stop.",
-        where: "simulation",
-        source: { label: "Full results", href: `${K1}/blob/main/FINAL_RESULTS_full1077.md` },
-        source2: { label: "Robustness notes", href: `${K1}/blob/main/receipts/analysis/ROBUSTNESS.md` },
-      },
-      {
-        label: "Early episodes cut short by my own evaluation limit",
-        value: "about 61%",
-        detail:
-          "With an early policy, about 61% of episodes ended in under 2 s. The evaluation config I wrote ended an episode at 0.8 rad of tilt. Training had no such limit, so the policy could recover from steeper tilts than the evaluation allowed. Raising the limit to 1.3 rad, plus a camera warm-up fix, more than doubled mean distance walked per episode, 0.81 m to 1.95 m. Both figures come from early partial runs of different lengths (the first 199 and the first 140 episodes); success was 0% in both, and their raw logs were not kept.",
-        where: "simulation",
-        source: { label: "Evidence ledger", href: `${K1}/blob/main/EVIDENCE.md` },
-      },
-      {
-        label: "Against the published baseline",
-        value: "18.3% vs 24.4%",
-        detail:
-          "Below the published NaVILA results for the Go2 and H1 robots. My policy, like the benchmark's blind H1 baseline (24.4%), walked without vision. The K1 is a different robot with a lower camera (0.78 m against about 1.5 m on the H1); whether that causes the gap is unresolved.",
-        where: "simulation",
-        source: { label: "Full results", href: `${K1}/blob/main/FINAL_RESULTS_full1077.md` },
-      },
-      {
-        label: "Episodes where two identical runs disagreed",
-        value: "11.0%",
-        detail:
-          "In a 2,400-episode ablation, two identically configured 300-episode runs agreed in aggregate (15.0% vs 16.0%) but disagreed on 11.0% of episodes. Only 48% of the successes seen in either run occurred in both. Cohen's kappa 0.58. The ablation was preregistered; this repeatability analysis was not, and is exploratory.",
-        where: "simulation",
-        source: { label: "Repeatability analysis", href: `${K1}/blob/main/receipts/analysis/ROBUSTNESS.md` },
-      },
-      {
-        label: "What the ablation could detect",
-        value: "about nine points",
-        detail:
-          "At 300 episodes per condition, only differences above about nine points were reliably detectable (alpha 0.05, power 0.80). A fixed time limit also cut off conditions unequally (2.0% vs 12.3% of episodes).",
-        where: "simulation",
-        source: { label: "Ablation analysis", href: `${K1}/blob/main/receipts/analysis/ANALYSIS.md` },
-      },
-      {
-        label: "Training compute",
-        value: "~270 GPU-h",
-        detail: "22 training runs, ~270 training GPU-h. Training only; the evaluation sweep used more GPU time on top of this.",
-        where: "simulation",
+        source: { label: "Stack README", href: `${CART}/blob/main/README.md` },
       },
     ],
     did: [
       "Deployed the pretrained NaVILA model on the real K1 through a relay I built between the robot and the GPU workstation: camera frames in, Booster SDK velocity commands out.",
-      "Trained the 50 Hz walking policy in Isaac Lab (PPO), with a sim-to-sim check in MuJoCo.",
+      "Trained the 50 Hz walking policy in Isaac Lab (PPO) and re-ran it in a second simulator, MuJoCo, as a sim-to-sim check.",
+      "Training: 22 training runs, ~270 training GPU-h. The policy that scored 18.3% came from the June lineage of about ten runs.",
       "Added the K1 to the VLN-CE-Isaac benchmark, ran all 1,077 episodes, and broke down where they fail.",
-      "Preregistered the ablation before launch. An early probe showed episodes diverging under byte-identical settings, so I switched from a paired test to an unpaired two-proportion test. I committed that change on 27 July, after the first condition finished and before comparing any, and added it to the preregistration as Amendment 1 on 22 August.",
+      "Preregistered the ablation before launch and reported its null result. An early probe showed episodes diverging under byte-identical settings, so I switched from a paired test to an unpaired two-proportion test. I committed that change on 27 July, after the first condition finished and before comparing any, and added it to the preregistration as Amendment 1 on 22 August.",
       "Built the cart-seek stack in ROS 2: detection, approach, stop at a standoff, and orbit.",
     ],
     limits: [
@@ -352,23 +368,25 @@ export const projects: Project[] = [
       {
         kind: "video",
         src: "/media/k1-relay-live.mp4",
+        seconds: 7,
         poster: "/media/k1-relay-live-poster.webp",
         width: 1074,
         height: 1038,
         alt: "Screen recording of the relay window: the instruction text, the model's next-action text, the robot's head-camera view of the lab as it walks, and the velocity command and inference time.",
         caption:
-          "Seven seconds of the screen recording of my relay during a live episode on the real K1. The instruction is \"walk to the volley ball and turn 90 degrees\". The window shows the robot's head-camera view, the pretrained NaVILA model's next action, the velocity command sent to Booster's built-in walker, and inference times of about 352 ms.",
+          "Seven seconds of the screen recording of my relay during a live episode on the real K1. The instruction is \"walk to the volley ball and turn 90 degrees\". The window shows the robot's head-camera view, the pretrained NaVILA model's next action, the velocity command sent to Booster's built-in walker, and inference times of about 350 ms.",
         where: "hardware",
       },
       {
         kind: "video",
         src: "/media/k1-walk-to-volleyball.mp4",
+        seconds: 10,
         poster: "/media/k1-walk-to-volleyball-poster.webp",
         width: 1280,
         height: 720,
         alt: "A small humanoid robot on a tether walks into view in a lab toward a volleyball on the floor.",
         caption:
-          "The real K1 walking toward the volleyball in the lab, on a tether. The walking is Booster's built-in walker, not my trained policy.",
+          "The real K1 walking toward the volleyball in the lab during the live episode, on a tether, with no teleoperation. The pretrained NaVILA model sets the velocity commands and Booster's built-in walker does the walking, not my trained policy.",
         where: "hardware",
       },
       {
@@ -395,7 +413,7 @@ export const projects: Project[] = [
     links: [
       { label: "Code and records: k1-navila-research", href: K1 },
       { label: "Full benchmark results", href: `${K1}/blob/main/FINAL_RESULTS_full1077.md` },
-      { label: "Preregistration", href: `${K1}/blob/main/PRE_REGISTRATION.md` },
+      { label: "Preregistration", href: `${K1}/blob/main/receipts/PRE_REGISTRATION.md` },
       { label: "Cart-seek stack: k1_checkout_validator", href: CART },
     ],
     cardImage: {
@@ -405,7 +423,7 @@ export const projects: Project[] = [
       alt: "The Booster K1 humanoid standing in a hallway.",
     },
     seoDescription:
-      "The pretrained NaVILA model run live on a real Booster K1 humanoid through a relay I built, a walking policy trained with PPO in Isaac Lab, a 1,077-episode simulation benchmark and a 2,400-episode ablation.",
+      "The pretrained NaVILA model run live on a real Booster K1 humanoid through a relay I built. In simulation: a PPO walking policy that has not yet worked outside it, 18.3% success on a 1,077-episode benchmark and a 2,400-episode ablation.",
     sortOrder: 2,
   },
 
@@ -419,7 +437,7 @@ export const projects: Project[] = [
     summary:
       "I led a four-person team that built an autonomous hexapod for the Colorado Robotics Challenge. I designed its electrical system, extended its C firmware, and built its coupled-oscillator gait generator, tested in simulation and then run on the robot.",
     lead: [
-      "I led a four-person team at Fort Lewis College that built an autonomous 18-DoF hexapod for the Colorado Robotics Challenge, presented by NASA's Colorado Space Grant Consortium. The 2026 event was held on 11 April at Great Sand Dunes National Park. Our advisor was Dr. Charles Hakes.",
+      "The Colorado Robotics Challenge is presented by NASA's Colorado Space Grant Consortium. The 2026 event was held on 11 April at Great Sand Dunes National Park. Ours was a four-person team at Fort Lewis College, advised by Dr. Charles Hakes.",
       "I designed the robot's electrical system and extended its firmware. I also built its gait generator: a Kuramoto coupled-oscillator network, six phase oscillators that lock into tripod, wave and ripple gaits from one system. I tested the gaits in simulation first, and then they ran on the robot, including at the competition.",
     ],
     results: [
@@ -432,12 +450,13 @@ export const projects: Project[] = [
         source: { label: "Firmware", href: `${HEX}/tree/main/firmware` },
       },
       {
-        label: "Gait model",
+        label: "Gait model in simulation",
         value: "3 gaits",
         detail:
           "Tripod, wave and ripple from one coupled-oscillator network, in an open-source Python simulator with 34 tests run in CI. The target phase offsets are designed; the coupling makes the legs lock onto them from random starting phases.",
         where: "simulation",
-        source: { label: "hexapod-cpg", href: HEX },
+        source: { label: "Oscillator model", href: `${HEX}/blob/main/sim/hexapod_cpg/cpg.py` },
+        source2: { label: "Tests", href: `${HEX}/tree/main/sim/tests` },
       },
     ],
     did: [
@@ -502,6 +521,7 @@ export const projects: Project[] = [
       {
         kind: "video",
         src: "/media/hexapod-dance.mp4",
+        seconds: 25,
         poster: "/media/hexapod-dance-poster.webp",
         width: 640,
         height: 360,
@@ -535,13 +555,13 @@ export const projects: Project[] = [
 
   {
     slug: "legacy-robot-restoration-inspection",
-    title: "Reviving a Sawyer and a Baxter",
+    title: "A hotspot detector trained on synthetic data, and two revived Rethink arms",
     shortTitle: "Sawyer and Baxter",
     group: "robots",
     where: ["hardware"],
     dateLabel: "May to Sep 2025",
     summary:
-      "I trained a YOLOv8 thermal hotspot detector for solar panels on synthetic data from a Blender pipeline I built, and checked it with a Baxter arm holding the thermal camera. To get there I got two dead Rethink Robotics arms running again with no vendor support.",
+      "I trained a YOLOv8 thermal hotspot detector for solar panels on synthetic data from a Blender pipeline I built, and ran a qualitative end-to-end check with a Baxter arm holding the thermal camera. To get there I got two dead Rethink Robotics arms running again with no vendor support.",
     lead: [
       "Summer research at Fort Lewis College with Dr. Kevin Wedeward, as a solo project. Two Rethink Robotics arms, a Sawyer and a Baxter, were not working, and there was no vendor support: Rethink went bankrupt, and the company that acquired it dropped support.",
       "I revived both. I then built a Blender pipeline that renders synthetic thermal images, trained a YOLOv8 hotspot detector for solar panels on them, and used Baxter to hold the camera for an end-to-end check.",
@@ -561,12 +581,6 @@ export const projects: Project[] = [
           "The dead battery had reset the BIOS into an incompatible Secure Boot setting. I got the Intera software update I needed through outreach to other universities.",
         where: "hardware",
       },
-      {
-        label: "FLC Physics & Engineering Symposium, 2025",
-        value: "2nd place",
-        detail: "The highest-placing solo project. First place went to a multi-person team.",
-        where: "hardware",
-      },
     ],
     did: [
       "Built a Blender pipeline that renders synthetic thermal training images, and trained a YOLOv8 hotspot detector on them.",
@@ -577,10 +591,12 @@ export const projects: Project[] = [
     ],
     limits: [
       "The detector result is qualitative. It is one induced hotspot on saved frames, not a validated detector.",
+      "I withdrew an earlier validation score for the detector because its validation set reused training images.",
       "MoveIt and Gazebo were set up; this page does not show them in use on a task.",
     ],
     credit: [
       "Paid undergraduate research at Fort Lewis College, advised by Dr. Kevin Wedeward. A solo project.",
+      "2nd place at the Fort Lewis College Physics & Engineering Symposium, 2025: the highest-placing solo project. First place went to a multi-person team.",
       "Sawyer and Baxter are Rethink Robotics products.",
     ],
     media: [
@@ -644,7 +660,7 @@ export const projects: Project[] = [
       alt: "Baxter powered on in the lab.",
     },
     seoDescription:
-      "A YOLOv8 thermal hotspot detector for solar panels, trained on synthetic data and checked with a Baxter arm holding the camera, and two Rethink Robotics arms revived with no vendor support.",
+      "A YOLOv8 thermal hotspot detector for solar panels, trained on synthetic data, with a qualitative end-to-end check on a Baxter arm, and two Rethink Robotics arms revived with no vendor support.",
     sortOrder: 4,
   },
 
@@ -694,6 +710,7 @@ export const projects: Project[] = [
           {
             kind: "video",
             src: "/media/fpga-xadc-bridge.mp4",
+            seconds: 29,
             poster: "/media/fpga-xadc-bridge-poster.webp",
             width: 720,
             height: 406,
@@ -715,6 +732,7 @@ export const projects: Project[] = [
           {
             kind: "video",
             src: "/media/fpga-oled-xadc.mp4",
+            seconds: 18,
             poster: "/media/fpga-oled-xadc-poster.webp",
             width: 720,
             height: 406,
@@ -763,12 +781,13 @@ export const projects: Project[] = [
           {
             kind: "video",
             src: "/media/atmega-board-speaker.mp4",
+            seconds: 12,
             poster: "/media/atmega-board-speaker-poster.webp",
             width: 720,
             height: 1280,
             alt: "A green microcontroller board on a desk with a small round speaker wired to it and a hand resting at its edge.",
             caption:
-              "The course's ATmega2560 board with a speaker attached, from the lab that plays notes from timer interrupts. The clip has no sound.",
+              "The course's ATmega2560 board with a speaker attached, from the lab that plays notes from timer interrupts.",
             where: "hardware",
           },
         ],
@@ -790,6 +809,7 @@ export const projects: Project[] = [
         limits: [
           "No demo of the board or of the balancing robot is claimed.",
           "I do not have a photo of the assembled board yet, and the repository has no test record of it.",
+          "The schematic, board file and Gerbers in the repository are not all from the same revision. The board file there has parts placed but no routed copper; the routed copper is in the Gerbers.",
         ],
         links: [
           { label: "Board design files", href: `${MEGA}/tree/main/custom-mega-pcb` },
@@ -822,31 +842,21 @@ export const projects: Project[] = [
     where: ["simulation"],
     dateLabel: "2026",
     summary:
-      "A simulation benchmark for language-conditioned manipulation on a Franka Panda arm and a Unitree G1 upper body. 6,550 evaluation episodes. Transfer between bodies is not yet measurable.",
+      "A simulation benchmark for language-conditioned manipulation on a Franka Panda arm and a Unitree G1 upper body, with behavior-cloning baselines I trained. 6,550 evaluation episodes. Transfer between bodies is not yet measurable.",
     lead: [
       "xembench asks whether one policy interface can drive two different robot bodies on matched tasks: a Franka Panda arm and the upper body of a Unitree G1 humanoid, both in ManiSkill3. Both bodies share a canonical 21-dimensional action space.",
-      "The main result is negative. Every transfer cell scored 0%, and in every transfer pair at least one task also scores 0% natively, so the benchmark cannot yet separate a transfer failure from a baseline failure.",
+      "A transfer pair is two matched tasks, one per body: pick_cube on the Panda with apple_bowl on the G1, and stack_cube on the Panda with transport_box on the G1. A transfer cell trains a policy on one task of a pair and tests it on the other body's task.",
+      "The main result is negative. Every transfer cell scored 0%, and in every transfer pair at least one task also scores 0% on its own body, so the benchmark cannot yet separate a transfer failure from a baseline failure.",
     ],
     results: [
       {
         label: "Evaluation matrix",
         value: "6,550 episodes",
-        detail: "73 cells of behavior-cloning baselines. 750 of the episodes are cross-embodiment transfer.",
+        detail:
+          "5,400 episodes with behavior-cloning (BC) policies and 1,150 with BC policies fine-tuned with PPO. The fine-tuned policies scored 0% in every row of the summary table. 750 of the episodes are cross-embodiment transfer. The campaign report counts 73 evaluation cells; the summary table groups them into 33 rows.",
         where: "simulation",
         source: { label: "Summary table", href: `${XEM}/blob/master/reports/summary.md` },
         source2: { label: "Campaign report", href: `${XEM}/blob/master/reports/phase_b_campaign_report.md` },
-      },
-      {
-        label: "Push-T task, trained and tested on the Panda arm with a stick tool",
-        value: "45%",
-        detail: "300 episodes, canonical instructions (95% interval 39 to 51%).",
-        where: "simulation",
-      },
-      {
-        label: "Box transport, trained and tested on the G1",
-        value: "17%",
-        detail: "300 episodes, canonical instructions (95% interval 13 to 21%).",
-        where: "simulation",
       },
       {
         label: "Cross-embodiment transfer, every cell",
@@ -856,6 +866,30 @@ export const projects: Project[] = [
         where: "simulation",
         source: { label: "Transfer matrix", href: `${XEM}/blob/master/reports/transfer_matrix.md` },
       },
+      {
+        label: "Box transport, trained and tested on the G1",
+        value: "17%",
+        detail:
+          "300 episodes with the instruction wording used in training (95% interval 13 to 21%); 21% (17 to 26%) with held-out wording. The demonstrations came from a PPO expert I trained. The campaign report lists three training seeds per task; the interval pools them, so it does not show seed-to-seed spread.",
+        where: "simulation",
+        source: { label: "Summary table", href: `${XEM}/blob/master/reports/summary.md` },
+      },
+      {
+        label: "Pick, stack and apple-in-bowl, each trained and tested on its own body",
+        value: "0%",
+        detail:
+          "Behavior cloning scored 0% in every one of these rows, with the training wording and with held-out wording: every episode ran out of time. I generated the pick and stack demonstrations with motion planning, and the apple-in-bowl demonstrations with a PPO expert I trained. Tool pull, from ManiSkill's published demonstrations, scored 2% (1 to 5%) with the training wording and 0% (0 to 2%) with held-out wording.",
+        where: "simulation",
+        source: { label: "Summary table", href: `${XEM}/blob/master/reports/summary.md` },
+      },
+      {
+        label: "Push-T (push a T-shaped block onto its target) on the Panda arm with a stick tool, from ManiSkill's published demonstrations",
+        value: "45%",
+        detail:
+          "Trained on ManiSkill's published Push-T demonstrations, not on demonstrations I generated. 300 episodes with the instruction wording used in training (95% interval 39 to 51%); 46% (41 to 52%) with held-out wording. Three training seeds, pooled, as above.",
+        where: "simulation",
+        source: { label: "Summary table", href: `${XEM}/blob/master/reports/summary.md` },
+      },
     ],
     did: [
       "Designed the canonical action interface and the adapters for each body.",
@@ -864,7 +898,7 @@ export const projects: Project[] = [
     ],
     limits: [
       "Simulation only. No real robot.",
-      "The baselines are weak on grasping tasks, which is why transfer is not yet measurable.",
+      "The baselines score 0% on the pick, stack and apple-in-bowl tasks, which is why transfer is not yet measurable. Fine-tuning with PPO did not change that.",
       "Code, configs, tests and aggregated result tables are in the repository. Per-episode data, demonstrations and checkpoints are not.",
     ],
     credit: [
@@ -893,7 +927,7 @@ export const projects: Project[] = [
       alt: "Simulated tabletop manipulation tasks.",
     },
     seoDescription:
-      "xembench: a ManiSkill3 benchmark for language-conditioned manipulation across a Panda arm and a Unitree G1, with 6,550 evaluation episodes. Transfer between bodies is not yet measurable.",
+      "xembench: a ManiSkill3 benchmark for language-conditioned manipulation across a Panda arm and a Unitree G1, with behavior-cloning baselines and 6,550 evaluation episodes. Transfer between bodies is not yet measurable.",
     sortOrder: 6,
   },
 
@@ -905,7 +939,7 @@ export const projects: Project[] = [
     where: ["software"],
     dateLabel: "Spring 2026",
     summary:
-      "Forward and inverse kinematics, Jacobian, singularity checks and trajectories for a KUKA KR 6 R900 sixx, written from the geometry and checked against the KUKA data sheet and a generated URDF. 39 tests.",
+      "Forward and inverse kinematics, Jacobian, singularity checks and trajectories for a KUKA KR 6 R900 sixx, built from the geometry and checked against the KUKA data sheet and a generated URDF. 39 tests.",
     lead: [
       "This began as my final project for Intro to Robotics at Fort Lewis College (grade A). I later cleaned it up into a small Python package with tests.",
       "The package derives the robot's kinematics from its geometry: forward kinematics from DH parameters, a closed-form inverse position solution, the geometric Jacobian, and quintic and trapezoidal-velocity trajectories. No physical robot was involved.",
@@ -923,7 +957,7 @@ export const projects: Project[] = [
         value: "within 5 mm",
         detail: "At the zero pose, against the data-sheet reach of 0.901 m.",
         where: "software",
-        source: { label: "Checks", href: `${KUKA}#readme` },
+        source: { label: "Reach test", href: `${KUKA}/blob/main/tests/test_dh.py` },
       },
       {
         label: "URDF cross-check",
@@ -931,17 +965,19 @@ export const projects: Project[] = [
         detail:
           "A URDF generated from the same parameters must agree with the DH model's end-effector position at the ready pose. 50 µm is the test tolerance; the measured difference is about 2 µm. The URDF comes from my own parameters, so this checks the frame conventions and the export, not the geometry.",
         where: "software",
+        source: { label: "URDF test", href: `${KUKA}/blob/main/tests/test_urdf.py` },
       },
       {
         label: "Jacobian: analytic vs finite differences",
         value: "tested",
         detail: "The analytic Jacobian is tested against central finite differences at random configurations.",
         where: "software",
+        source: { label: "Jacobian test", href: `${KUKA}/blob/main/tests/test_jacobian.py` },
       },
     ],
     did: [
       "Derived the DH model and the closed-form inverse kinematics with a spherical-wrist decoupling.",
-      "Wrote the Jacobian and a wrist-singularity sweep.",
+      "Built the Jacobian and a wrist-singularity sweep.",
       "Generated a URDF from the same parameters to check the frame conventions and the export.",
     ],
     limits: [
@@ -1010,11 +1046,12 @@ export const projects: Project[] = [
         value: "10 frames",
         detail: "320 × 240 time-of-flight captures of a rotating rectangle, included in the repository.",
         where: "software",
+        source: { label: "Sample frames", href: `${LIDAR}/tree/main/data/sample` },
       },
     ],
     did: [
-      "Wrote the dimension, orientation and rotation-rate estimators.",
-      "Wrote the converter from the vendor's binary format to standard point-cloud files.",
+      "Built the dimension, orientation and rotation-rate estimators.",
+      "Built the converter from the vendor's binary format to standard point-cloud files.",
     ],
     limits: [
       "The pipeline has not been checked against independent ground truth on real captures. No accuracy figure is claimed.",

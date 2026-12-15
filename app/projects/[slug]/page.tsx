@@ -136,6 +136,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const prev = allProjects[i - 1];
   const next = allProjects[i + 1];
   const [hero, ...restMedia] = project.media;
+  // The first three results, repeated above the fold. The table below has their conditions.
+  // Pages with fewer than three results state them in the summary instead.
+  const keyFigures = project.results.length >= 3 ? project.results.slice(0, 3) : [];
   let n = 0;
   const num = () => `0${++n}`;
 
@@ -160,6 +163,26 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {project.title}
         </h1>
         <p className="mt-4 max-w-[64ch] text-lg leading-relaxed text-fg">{project.summary}</p>
+        {keyFigures.length ? (
+          <dl className="mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
+            {keyFigures.map((r) => (
+              <div key={r.label} className="flex flex-col-reverse justify-end bg-card px-5 py-4">
+                <dt className="mt-1.5 text-sm leading-snug text-muted">{r.label}</dt>
+                <dd className="flex flex-col items-start gap-2">
+                  <WhereTag where={r.where} />
+                  <span className="num text-xl font-medium text-fg">{r.value}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+        {keyFigures.length ? (
+          <p className="mt-3 text-sm text-muted">
+            <a href="#results-h" className="link">
+              Conditions and records for each figure
+            </a>
+          </p>
+        ) : null}
       </header>
 
       <div className={`mt-8 grid items-start gap-8 ${hero ? "lg:grid-cols-[1fr_1.1fr]" : ""}`}>
@@ -188,7 +211,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <SectionHead index={num()} id="results-h" title="Results" />
           <ResultsTable rows={project.results} caption={`${project.title}: results`} />
           {project.slug === "rebot-crack-inspection" ? (
-            <div className="mt-8 max-w-xl">
+            <div className="mt-8">
               <TraceErrorPlot />
             </div>
           ) : null}

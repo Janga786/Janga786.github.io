@@ -33,6 +33,8 @@ export interface MediaItem {
   srcSmall?: string;
   /** Poster frame (videos). */
   poster?: string;
+  /** Clip length in seconds, read from the file (videos). */
+  seconds?: number;
   width: number;
   height: number;
   alt: string;

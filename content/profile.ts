@@ -12,13 +12,16 @@ export const profile = {
   who: "Computer engineering senior at Fort Lewis College. Incoming MSE in Robotics student at the University of Pennsylvania, starting Fall 2027.",
   /** First screen: what. */
   what: "I work on robot learning and control for real robots, and on the embedded and hardware layer under them.",
+  /** What has and has not left simulation. Shown with `what` on the first screen. */
+  whatSoFar:
+    "So far, my control and embedded work has run on a real arm and hexapod, and a pretrained model I deployed has run on a real humanoid. The policies I have trained have not yet worked outside simulation.",
   /** First screen: availability. */
   availability: "Looking for a Summer 2027 internship. Available from May 6, 2027.",
 
   bio: [
     "I am a computer engineering senior at Fort Lewis College in Durango, Colorado, with minors in mathematics and business administration. I graduate in May 2027 and start the MSE in Robotics at the University of Pennsylvania that fall.",
     "My senior design project is a robot arm that finds a 3D-printed crack with its wrist depth camera, maps it in 3D and traces it. I brought up its seven motors over CAN, built its 200 Hz control loop, and fit gravity and friction models to its logs. With the friction model, encoder-based tracking error on the crack trace averaged 2.0 mm rms over nine traces, against 4.8 mm over three with the earlier feed-forward.",
-    "Before that I spent a summer of full-time research on a Booster K1 humanoid. I ran the pretrained NaVILA navigation model live on the real robot through a relay I built, trained a reinforcement-learning walking policy for it in simulation (PPO, Isaac Lab), and measured how far one benchmark success rate can be trusted. My trained policy has not yet worked outside simulation.",
+    "Before that I spent a summer of full-time research on a Booster K1 humanoid. I ran the pretrained NaVILA navigation model live on the real robot through a relay I built, trained a reinforcement-learning walking policy for it in simulation (PPO, Isaac Lab), and measured how well one simulated benchmark result repeats from run to run. My trained policy has not yet worked outside simulation.",
     "Under the robots is the hardware layer: FPGA logic in Verilog, CMOS design in SPICE, register-level C on an ATmega2560, and a board of my own that I designed, assembled and programmed.",
   ],
 
@@ -67,13 +70,13 @@ export const headlineResults: HeadlineResult[] = [
   },
   {
     value: "200 Hz",
-    text: "Host loop I built for the same arm. A program on an Ubuntu workstation streams each of the seven motors its setpoint, gains and feed-forward torque over CAN, and each motor's driver closes the position loop. Median period 5.000 ms; worst cycles 13 to 17 ms in single-segment runs and up to 40.6 ms in chained runs.",
+    text: "Host loop I built for the same arm: it streams each of the seven motors its setpoint, gains and feed-forward torque over CAN, and each motor's driver closes the position loop. Median period 5.000 ms. Worst cycles: 13 to 17 ms in runs without a chain of segments, up to 40.6 ms in chained runs.",
     where: "hardware",
     href: "/projects/rebot-crack-inspection/",
   },
   {
     value: "18.3%",
-    text: "Simulated benchmark success for a Booster K1 humanoid: 197 of 1,077 episodes (95% CI 16.1 to 20.7%), up from under 1% after my pipeline fixes and policy retraining.",
+    text: "Simulated navigation benchmark on a Booster K1 humanoid: the pretrained NaVILA vision-language model steering a walking policy I trained. 197 of 1,077 episodes succeeded (95% CI 16.1 to 20.7%). The published result for the H1 humanoid, also with a blind (proprioception-only) walking policy, is 24.4%.",
     where: "simulation",
     href: "/projects/k1-navila-research/",
   },
@@ -93,7 +96,7 @@ export const experience: ExperienceItem[] = [
     organization: "Fort Lewis College. Advisor: Dr. Yiyan Li. Full-time, solo project.",
     dateLabel: "May to Aug 2026",
     summary:
-      "Deployed the pretrained NaVILA model on a Booster K1 humanoid: my relay drove Booster's built-in walker from natural-language commands with zero teleoperation. Trained a 50 Hz reinforcement-learning walking policy in simulation (PPO, Isaac Lab), which has not yet worked outside simulation. Raised benchmark success from under 1% to 18.3% of 1,077 simulated episodes and ran a 2,400-episode ablation.",
+      "Deployed the pretrained NaVILA model on a Booster K1 humanoid: my relay drove Booster's built-in walker from natural-language commands with zero teleoperation. Trained a 50 Hz reinforcement-learning walking policy in simulation (PPO, Isaac Lab), which has not yet worked outside simulation. Fixed errors in my evaluation pipeline and retrained the policy, which took benchmark success from under 1% to 18.3% of 1,077 simulated episodes, and ran a preregistered 2,400-episode ablation.",
     href: "/projects/k1-navila-research/",
   },
   {

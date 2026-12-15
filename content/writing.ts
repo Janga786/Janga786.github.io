@@ -9,7 +9,7 @@ export const writing: WritingItem[] = [
     title: "Inspection arm: session records",
     typeLabel: "Run records",
     summary:
-      "Session records, per-run tables and analysis for the arm's hardware sessions, including the 21 Nov 2026 session behind the 2.0 mm and 4.8 mm figures. The raw 200 Hz logs are kept privately and are available on request.",
+      "Session records, per-run tables and analysis for the arm's hardware sessions, including the 21 Nov 2026 session behind the 2.0 mm and 4.8 mm figures. The raw 200 Hz logs are kept privately.",
     status: "Public records",
     link: `${GH}/rebot-crack-vision/tree/main/evidence/operator`,
     dateLabel: "2026",
@@ -22,6 +22,36 @@ export const writing: WritingItem[] = [
       "The simulation result with its full denominator, navigation metrics, a breakdown of failures and notes on where each number comes from.",
     status: "Public report",
     link: `${GH}/k1-navila-research/blob/main/FINAL_RESULTS_full1077.md`,
+    dateLabel: "2026",
+  },
+  {
+    slug: "k1-ablation-preregistration",
+    title: "K1 navigation: ablation preregistration",
+    typeLabel: "Preregistration",
+    summary:
+      "The analysis plan for the 2,400-episode ablation, committed before launch, with the amendment that replaced the paired test.",
+    status: "Public record",
+    link: `${GH}/k1-navila-research/blob/main/receipts/PRE_REGISTRATION.md`,
+    dateLabel: "2026",
+  },
+  {
+    slug: "k1-ablation-analysis",
+    title: "K1 navigation: ablation analysis",
+    typeLabel: "Analysis",
+    summary:
+      "Generated from the per-episode records: every contrast with its interval, the smallest difference the design could detect, and the camera-height trend test.",
+    status: "Public analysis",
+    link: `${GH}/k1-navila-research/blob/main/receipts/analysis/ANALYSIS.md`,
+    dateLabel: "2026",
+  },
+  {
+    slug: "k1-robustness-notes",
+    title: "K1 navigation: robustness notes",
+    typeLabel: "Analysis",
+    summary:
+      "How far two identically configured runs agree, the unequal time-outs between conditions, and reaching the goal against stopping at it.",
+    status: "Public analysis",
+    link: `${GH}/k1-navila-research/blob/main/receipts/analysis/ROBUSTNESS.md`,
     dateLabel: "2026",
   },
   {
