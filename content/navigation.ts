@@ -1,13 +1,16 @@
 import type { NavItem } from "@/lib/types";
-import { siteConfig } from "./site-config";
 
 export const primaryNav: NavItem[] = [
-  { label: "Research", href: "/#research" },
-  { label: "Systems", href: "/#systems" },
-  ...(siteConfig.enableWritingPage
-    ? [{ label: "Outputs", href: "/writing/" }]
-    : []),
-  { label: "About", href: "/about" },
+  { label: "Work", href: "/projects/" },
+  { label: "Hardware", href: "/projects/embedded-hardware-systems/" },
+  { label: "About", href: "/about/" },
+  { label: "Resume", href: "/resume/" },
 ];
 
-export const headerCta: NavItem = { label: "CV", href: "/resume.pdf" };
+export const footerNav: NavItem[] = [
+  { label: "Work", href: "/projects/" },
+  { label: "Hardware", href: "/projects/embedded-hardware-systems/" },
+  { label: "Reports", href: "/writing/" },
+  { label: "About", href: "/about/" },
+  { label: "Resume", href: "/resume/" },
+];

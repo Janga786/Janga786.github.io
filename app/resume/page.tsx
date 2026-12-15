@@ -1,235 +1,91 @@
-import Link from "next/link";
-import { ArrowUpRight, Download } from "lucide-react";
+import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
+import { experience, profile, skills } from "@/content/profile";
 import { siteConfig } from "@/content/site-config";
-import { profile } from "@/content/profile";
-import { featuredProjects } from "@/content/projects";
-import { SectionShell } from "@/components/shared/SectionShell";
-import { Chip } from "@/components/shared/Chip";
-import { MotionReveal } from "@/components/shared/MotionReveal";
+import { SectionHead } from "@/components/SectionHead";
 
-export const metadata = pageMetadata({
-  title: "CV",
-  description:
-    "CV of Jangara Bliss — robot learning, autonomous systems, and computer engineering.",
-  path: "/resume/",
-});
+const description =
+  "Resume of Jangara Bliss: computer engineering senior at Fort Lewis College, incoming MSE in Robotics student at the University of Pennsylvania. One-page PDF and a summary.";
 
-/** Content strings starting with "[" are owner-facing fill-in prompts. */
-const isEditorNote = (s: string) => s.trim().startsWith("[");
-
-function NoteAwareText({ text }: { text: string }) {
-  if (!isEditorNote(text)) return <>{text}</>;
-  return (
-    <span className="inline-flex flex-wrap items-baseline gap-2">
-      <span className="italic text-faint">{text}</span>
-      <span className="rounded-full border border-line px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
-        to fill
-      </span>
-    </span>
-  );
-}
-
-function ResumeSection({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <MotionReveal>
-      <section className="mt-12">
-        <h2 className="meta-label">{label}</h2>
-        <div className="mt-4">{children}</div>
-      </section>
-    </MotionReveal>
-  );
-}
+export const metadata: Metadata = {
+  title: "Resume",
+  description,
+  ...pageMetadata({ path: "/resume/", title: "Resume | Jangara Bliss", description }),
+};
 
 export default function ResumePage() {
-  if (!siteConfig.showResumePage) {
-    return (
-      <SectionShell>
-        <div className="panel mx-auto max-w-md p-6 text-center">
-          <h1 className="text-lg font-semibold tracking-tight text-foreground">
-            Resume unavailable
-          </h1>
-          <p className="mt-2 text-sm text-muted">
-            This page is currently disabled.
-          </p>
-        </div>
-      </SectionShell>
-    );
-  }
-
-  const productEthos = profile.builderEthos.find((line) =>
-    line.startsWith("Product judgment"),
-  );
-
   return (
-    <SectionShell className="glow-top">
-      <div className="mx-auto max-w-3xl">
-        <MotionReveal>
-          <p className="meta-label">{profile.eyebrow}</p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Curriculum vitae
-          </h1>
-          <p className="mt-4 text-pretty leading-relaxed text-muted">
-            {profile.shortBio}
-          </p>
-        </MotionReveal>
+    <div className="wrap pt-10 sm:pt-14">
+      <h1 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">Resume</h1>
+      <p className="mt-4 max-w-[52ch] text-lg leading-snug text-fg sm:text-xl">{profile.who}</p>
+      <p className="mt-3 max-w-[58ch] leading-relaxed text-muted">{profile.availability}</p>
+      <p className="mt-6">
+        <a href={siteConfig.resumePdfPath} className="btn btn-primary">
+          Download the one-page resume (PDF)
+        </a>
+      </p>
 
-        {/* Education */}
-        <ResumeSection label="Education">
-          <div className="panel p-6">
-            <h3 className="text-base font-semibold tracking-tight text-foreground">
-              {profile.school}
-            </h3>
-            <dl className="mt-4 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
-              <div>
-                <dt className="meta-label">Major</dt>
-                <dd className="mt-1 text-foreground">{profile.major}</dd>
-              </div>
-              {profile.minor ? (
-                <div>
-                  <dt className="meta-label">Minors</dt>
-                  <dd className="mt-1 text-foreground">{profile.minor}</dd>
-                </div>
-              ) : null}
-              <div>
-                <dt className="meta-label">Graduation</dt>
-                <dd className="mt-1 text-foreground">{profile.graduation}</dd>
-              </div>
-              <div>
-                <dt className="meta-label">GPA</dt>
-                <dd className="mt-1 text-foreground">
-                  {profile.gpa}{" "}
-                  <span className="text-muted">({profile.gpaNote})</span> ·
-                  upper-division {profile.upperDivisionGpa}
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </ResumeSection>
+      <section aria-labelledby="education-h" className="pt-14 sm:pt-16">
+        <SectionHead index="01" id="education-h" title="Education" />
+        <dl className="divide-y divide-line border-y border-line">
+          {profile.education.map((e) => (
+            <div key={e.school} className="grid gap-1 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
+              <dt className="font-semibold text-fg">{e.school}</dt>
+              <dd className="leading-relaxed text-muted">{e.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
-        {/* Focus areas */}
-        <ResumeSection label="Focus areas">
-          <ul className="flex flex-wrap gap-2">
-            {profile.interests.map((interest) => (
-              <li key={interest}>
-                <Chip>{interest}</Chip>
-              </li>
-            ))}
-          </ul>
-        </ResumeSection>
-
-        {/* Capability summary */}
-        <ResumeSection label="Skills">
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {profile.capabilities.map((capability) => (
-              <li key={capability.title} className="panel p-5">
-                <h3 className="text-sm font-semibold tracking-tight text-foreground">
-                  {capability.title}
+      <section aria-labelledby="experience-h" className="pt-14 sm:pt-16">
+        <SectionHead index="02" id="experience-h" title="Experience" />
+        <ol className="divide-y divide-line border-y border-line">
+          {experience.map((x) => (
+            <li key={x.title} className="grid gap-1 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
+              <p className="label pt-1">{x.dateLabel}</p>
+              <div>
+                <h3 className="font-semibold tracking-tight text-fg">
+                  {x.href ? (
+                    <Link href={x.href} className="tap hover:text-accent">
+                      {x.title}
+                    </Link>
+                  ) : (
+                    x.title
+                  )}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                  {capability.description}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </ResumeSection>
-
-        {/* Selected work */}
-        <ResumeSection label="Selected work">
-          <ul className="space-y-3">
-            {featuredProjects.map((project) => (
-              <li key={project.slug}>
-                <Link
-                  href={`/projects/${project.slug}/`}
-                  className="panel panel-hover group flex items-start justify-between gap-4 p-5"
-                >
-                  <span>
-                    <span className="block text-sm font-semibold tracking-tight text-foreground">
-                      {project.shortTitle ?? project.title}
-                    </span>
-                    <span className="mt-1.5 block text-sm leading-relaxed text-muted">
-                      <NoteAwareText text={project.oneLiner} />
-                    </span>
-                  </span>
-                  <ArrowUpRight
-                    size={16}
-                    aria-hidden="true"
-                    className="mt-1 shrink-0 text-faint transition-colors group-hover:text-accent"
-                  />
+                <p className="mt-1.5 max-w-[70ch] text-sm leading-relaxed text-muted">{x.summary}</p>
+              </div>
+            </li>
+          ))}
+          <li className="grid gap-1 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
+            <p className="label pt-1">2025 to 2026</p>
+            <div>
+              <h3 className="font-semibold tracking-tight text-fg">
+                <Link href="/projects/embedded-hardware-systems/" className="tap hover:text-accent">
+                  Hardware and embedded projects
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </ResumeSection>
-
-        {/* Leadership & service */}
-        <ResumeSection label="Leadership & service">
-          <ul className="space-y-3">
-            {profile.leadership.map((role) => (
-              <li
-                key={role}
-                className="flex items-start gap-3 text-sm leading-relaxed text-muted"
-              >
-                <span
-                  aria-hidden="true"
-                  className="mt-2 h-px w-4 shrink-0 bg-line-strong"
-                />
-                <NoteAwareText text={role} />
-              </li>
-            ))}
-          </ul>
-          {productEthos ? (
-            <p className="mt-5 text-sm italic leading-relaxed text-faint">
-              {productEthos}
-            </p>
-          ) : null}
-        </ResumeSection>
-
-        {/* Honors & awards */}
-        <ResumeSection label="Honors & awards">
-          <ul className="space-y-3">
-            {profile.honors.map((honor) => (
-              <li
-                key={honor}
-                className="flex items-start gap-3 text-sm leading-relaxed text-muted"
-              >
-                <span
-                  aria-hidden="true"
-                  className="mt-2 h-px w-4 shrink-0 bg-accent/60"
-                />
-                <NoteAwareText text={honor} />
-              </li>
-            ))}
-          </ul>
-        </ResumeSection>
-
-        {/* Download */}
-        <MotionReveal>
-          <div className="mt-14 border-t border-line pt-8">
-            {siteConfig.resumePdfPath ? (
-              <a
-                href={siteConfig.resumePdfPath}
-                download
-                className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-accent/85"
-              >
-                <Download size={16} aria-hidden="true" />
-                Download PDF
-              </a>
-            ) : (
-              <p className="font-mono text-xs italic text-faint">
-                PDF version — drop resume.pdf into /public and set
-                resumePdfPath in content/site-config.ts
+              </h3>
+              <p className="mt-1.5 max-w-[70ch] text-sm leading-relaxed text-muted">
+                FPGA digital logic in Verilog on a Basys 3, CMOS VLSI design in SPICE, register-level C on an
+                ATmega2560, and a custom ATmega2560 board designed in Autodesk EAGLE, then assembled and programmed.
               </p>
-            )}
-          </div>
-        </MotionReveal>
-      </div>
-    </SectionShell>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="skills-h" className="pt-14 sm:pt-16">
+        <SectionHead index="03" id="skills-h" title="Skills" />
+        <dl className="divide-y divide-line border-y border-line">
+          {skills.map((g) => (
+            <div key={g.title} className="grid gap-1 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
+              <dt className="font-semibold text-fg">{g.title}</dt>
+              <dd className="leading-relaxed text-muted">{g.items}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
   );
 }

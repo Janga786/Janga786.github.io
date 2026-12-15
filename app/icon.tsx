@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// Required for `output: "export"` — the icon is generated at build time.
+// Required for `output: "export"`: the icon is generated at build time.
 export const dynamic = "force-static";
 
 export const size = { width: 32, height: 32 };

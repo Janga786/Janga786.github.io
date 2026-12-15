@@ -1,53 +1,50 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/content/site-config";
 import { profile } from "@/content/profile";
-import { socials } from "@/content/socials";
-import { absoluteUrl } from "@/lib/seo";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { PointerFX } from "@/components/shared/PointerFX";
-import { ScrollProgress } from "@/components/shared/ScrollProgress";
+import { email, socials } from "@/content/socials";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 
-const inter = Inter({
-  variable: "--font-inter",
+// Fonts are downloaded at build time and served from this site.
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const jbMono = JetBrains_Mono({
-  variable: "--font-jbmono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${profile.name} — Robot Learning & Autonomy`,
+    default: siteConfig.homeTitle,
     template: siteConfig.titleTemplate,
   },
   description: siteConfig.description,
-  openGraph: {
-    type: "website",
-    siteName: siteConfig.title,
-    url: siteConfig.siteUrl,
-    title: `${profile.name} — Robot Learning & Autonomy`,
-    description: siteConfig.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${profile.name} — Robot Learning & Autonomy`,
-    description: siteConfig.description,
-  },
+  authors: [{ name: profile.name, url: siteConfig.siteUrl }],
+  ...pageMetadata({ path: "/", title: siteConfig.homeTitle, description: siteConfig.description }),
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0d12",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0b0e13" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
+  ],
+  colorScheme: "dark light",
 };
+
+/** Applies a saved theme before first paint, so the page never flashes. */
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 function personJsonLd() {
   return {
@@ -55,33 +52,27 @@ function personJsonLd() {
     "@type": "Person",
     name: profile.name,
     url: absoluteUrl("/"),
-    email: `mailto:${profile.contact.email}`,
-    affiliation: {
-      "@type": "CollegeOrUniversity",
-      name: profile.school,
-    },
-    description: profile.shortBio,
-    knowsAbout: profile.interests,
-    sameAs: socials
-      .filter((s) => s.href && s.kind !== "email")
-      .map((s) => s.href),
+    email: `mailto:${email}`,
+    description: siteConfig.description,
+    affiliation: { "@type": "CollegeOrUniversity", name: "Fort Lewis College" },
+    sameAs: socials.filter((s) => s.kind !== "email").map((s) => s.href),
   };
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jbMono.variable} h-full antialiased`}
+      className={`${plexSans.variable} ${plexMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-background text-foreground">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="flex min-h-full flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:text-foreground"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:text-fg"
         >
           Skip to content
         </a>
@@ -89,10 +80,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
         />
-        <PointerFX />
         <SiteHeader />
-        <ScrollProgress />
-        <main id="main" className="flex-1">
+        <main id="main" tabIndex={-1} className="flex-1">
           {children}
         </main>
         <SiteFooter />
