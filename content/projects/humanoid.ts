@@ -96,7 +96,6 @@ export const humanoid: Project = {
       ],
       links: [
         { label: "Repeatability analysis", href: `${K1}/blob/main/receipts/analysis/ROBUSTNESS.md` },
-        { label: "The plan and its amendment", href: `${K1}/blob/main/receipts/PRE_REGISTRATION.md` },
       ],
     },
     {
@@ -108,10 +107,6 @@ export const humanoid: Project = {
       ],
       links: [
         { label: "Ablation analysis", href: `${K1}/blob/main/receipts/analysis/ANALYSIS.md` },
-        {
-          label: "The fix, in the analysis script",
-          href: `${K1}/blob/9f134348a22edee4a931dcd6cc5204e547b25596/receipts/analysis/analyze_sweep.py#L67-L69`,
-        },
       ],
     },
     {

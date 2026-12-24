@@ -23,15 +23,6 @@ export const writing: WritingItem[] = [
     dateLabel: "2026",
   },
   {
-    slug: "k1-ablation-preregistration",
-    title: "K1 navigation: ablation preregistration",
-    typeLabel: "Preregistration",
-    summary:
-      "The analysis plan for the 2,400-episode ablation, committed before launch. The amendment that replaced the paired test was added to the file after the runs had finished.",
-    link: `${GH}/k1-navila-research/blob/main/receipts/PRE_REGISTRATION.md`,
-    dateLabel: "2026",
-  },
-  {
     slug: "k1-ablation-analysis",
     title: "K1 navigation: ablation analysis",
     typeLabel: "Analysis",

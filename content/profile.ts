@@ -1,13 +1,16 @@
 import type { ExperienceItem, SkillGroup } from "@/lib/types";
 
 /** The one place for the season I am looking for. Every page and link preview reads it from here. */
-export const internship = { season: "Summer 2027", from: "May 6, 2027" } as const;
-export const availability = `Looking for a ${internship.season} internship. Available from ${internship.from}.`;
+export const internship = {
+  role: "Summer 2027 software engineering internship",
+  dates: "Available May 6 to August 2027",
+} as const;
+export const availability = `Looking for a ${internship.role}. ${internship.dates}.`;
 
 /** Who I am, in the wording of my resume. */
 export const profile = {
   name: "Jangara Bliss",
-  line: "Software engineer and computer engineering senior. I build software that runs on real machines: control loops, robot autonomy, and the firmware underneath.",
+  line: "Software engineer and computer engineering senior. I build software that runs on real machines: control loops, robot autonomy, and firmware.",
 
   bio: [
     "I'm a computer engineering senior at Fort Lewis College in Durango, Colorado. I graduate in May 2027 and start the MSE in Robotics at the University of Pennsylvania that fall.",
@@ -70,7 +73,7 @@ export const experience: ExperienceItem[] = [
     dateLabel: "Oct 2025 to Apr 2026",
     short: "Firmware and electrical system of a six-legged robot.",
     summary:
-      "Led a four-person team building an autonomous six-legged robot with 18 servos. Designed its electrical system and extended its open-source Arduino firmware with a state machine, heading hold and bump avoidance. Built a Python simulator for its gaits, open source with 34 tests in CI.",
+      "Led a four-person team building an autonomous six-legged robot with 18 servos. Designed its electrical system and extended its open-source Arduino firmware with a state machine, heading hold and bump avoidance. Built a separate gait simulator in Python, open source with 34 tests in CI. It has not driven the robot.",
     href: "/projects/hexapod-nasa-challenge/",
   },
   {

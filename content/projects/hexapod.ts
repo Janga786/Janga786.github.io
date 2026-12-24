@@ -8,7 +8,7 @@ export const hexapod: Project = {
   role: "Team lead, four people, paid. Advised by Dr. Charles Hakes at Fort Lewis College.",
   stack: "Arduino C on an ATmega2560; Python for the simulator.",
   summary:
-    "One loop on a microcontroller reads the sensors, takes commands and drives 18 servos. I extended the firmware, designed the electrical system and built a simulator for the robot's gaits.",
+    "One loop on a microcontroller reads the sensors, takes commands and drives 18 servos. I extended the firmware, designed the electrical system and built a separate gait simulator in Python.",
   code: [
     { label: "Repository", href: HEX },
     {
@@ -107,7 +107,7 @@ export const hexapod: Project = {
       id: "simulator",
       heading: "The gait simulator",
       body: [
-        "The gaits come from six coupled oscillators, one per leg, that lock into step from random starting positions. I tested them in a Python simulator first, and then they ran on the robot, including at the competition.",
+        "This is a separate Python program. Six coupled oscillators, one per leg, lock into step from random starting positions and produce wave, ripple and tripod gaits (a central pattern generator, or CPG). It runs in simulation only and has never driven the robot. The robot walks under the Arduino firmware above.",
         "The simulator has 34 tests that run in CI. They check that the legs lock into step, recover after a disturbance, and that the leg math agrees with itself in both directions. They do not cover the robot's firmware.",
       ],
       links: [
@@ -129,7 +129,7 @@ export const hexapod: Project = {
       label: "Gait model in simulation",
       value: "3 gaits",
       detail:
-        "Tripod, wave and ripple from one coupled-oscillator network, in an open-source Python simulator with 34 tests run in CI. The target phase offsets are designed; the coupling makes the legs lock onto them from random starting phases.",
+        "Tripod, wave and ripple from one coupled-oscillator network, in an open-source Python simulator with 34 tests run in CI. The target phase offsets are designed; the coupling makes the legs lock onto them from random starting phases. It has not run on the robot.",
       where: "simulation",
       source: { label: "Oscillator model", href: `${HEX}/blob/main/sim/hexapod_cpg/cpg.py` },
       source2: { label: "Tests", href: `${HEX}/tree/main/sim/tests` },
@@ -137,7 +137,7 @@ export const hexapod: Project = {
   ],
   limits: [
     "No competition result is claimed.",
-    "How the oscillator gaits were implemented on the Arduino is not documented. The main firmware in the public repository walks a tripod gait and has no oscillator code. The original gamepad firmware, kept there unchanged, has tripod, wave, ripple and tetrapod gaits as fixed step sequences. The Python model is a kinematic simulation with no dynamics or contact.",
+    "The robot's firmware walks a tripod gait and has no oscillator code. The original gamepad firmware, kept in the repository unchanged, has tripod, wave, ripple and tetrapod gaits as fixed step sequences. The Python model is a kinematic simulation with no dynamics or contact.",
     "The firmware has no automated tests, and no field logs are kept in the repository.",
     "The simulator's figures and animations are simulation output, not robot footage.",
   ],

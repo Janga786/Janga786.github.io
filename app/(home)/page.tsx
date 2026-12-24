@@ -30,7 +30,7 @@ function Identity() {
         <div>
           <dt>Looking for</dt>
           <dd>
-            A {internship.season} internship. Available from {internship.from}.
+            A {internship.role}. {internship.dates}.
           </dd>
         </div>
         <div>

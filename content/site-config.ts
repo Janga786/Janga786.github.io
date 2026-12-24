@@ -8,7 +8,7 @@ export const siteConfig = {
   /** Browser title and link-preview title for the home page. */
   homeTitle: "Jangara Bliss, software engineer",
   titleTemplate: "%s | Jangara Bliss",
-  description: `Software engineer and computer engineering senior building software that runs on real machines. ${availability}`,
+  description: `Computer engineering senior building software that runs on real machines. ${availability}`,
   /** Served byte for byte from /public. */
   resumePdfPath: "/resume.pdf",
 } as const;

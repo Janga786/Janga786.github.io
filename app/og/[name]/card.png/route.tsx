@@ -20,7 +20,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ nam
         <OgCard
           title="Jangara Bliss"
           lines={[
-            "Software that runs on real machines: control loops, robot autonomy, and the firmware underneath.",
+            "Software that runs on real machines: control loops, robot autonomy, and firmware.",
             "Computer engineering senior. MSE in Robotics at Penn from Fall 2027.",
           ]}
           photo={photo}

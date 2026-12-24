@@ -61,7 +61,7 @@ export const mainProjects: ProjectRow[] = [
     name: "Six-legged robot firmware",
     page: "/projects/hexapod-nasa-challenge/",
     stack: "Arduino C, Python. 2025 to 2026. Led a team of four",
-    does: "I extended an open-source firmware: one loop reads the sensors, takes commands and drives 18 servos. A Python simulator tests the gaits.",
+    does: "I extended an open-source firmware: one loop reads the sensors, takes commands and drives 18 servos. A separate gait simulator in Python has not driven the robot.",
     results: [["34 tests", "of the simulator, run in CI"]],
     code: { label: "GitHub", href: HEX },
   },
