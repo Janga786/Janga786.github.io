@@ -17,7 +17,7 @@ const labs = "/projects/embedded-hardware-systems/";
 
 export const mainProjects: ProjectRow[] = [
   {
-    name: "Robot arm runtime",
+    name: "Control software for a robot arm",
     page: "/projects/rebot-crack-inspection/",
     stack: "Python, CAN bus. 2026",
     does: "One program plans, another commands seven motors 200 times a second and checks every command first. Finds a 3D-printed crack with a wrist camera, maps it and traces it.",
@@ -61,7 +61,7 @@ export const mainProjects: ProjectRow[] = [
     name: "Six-legged robot firmware",
     page: "/projects/hexapod-nasa-challenge/",
     stack: "Arduino C, Python. 2025 to 2026. Led a team of four",
-    does: "One loop reads the sensors, takes commands and drives 18 servos. A Python simulator tests the gaits.",
+    does: "I extended an open-source firmware: one loop reads the sensors, takes commands and drives 18 servos. A Python simulator tests the gaits.",
     results: [["34 tests", "of the simulator, run in CI"]],
     code: { label: "GitHub", href: HEX },
   },
@@ -97,17 +97,14 @@ export const smallerProjects: ProjectRow[] = [
     stack: "C++. Coursework, 2025",
     does: "Seven small programs: union-find, Kruskal and Prim, topological sort, radix sort, Huffman coding, an optimal search tree and a maze.",
     results: [],
-    code: {
-      label: "Kruskal and Prim",
-      href: `${CPP}/blob/912200514dd3d0eb0be9bf78461cd04ad84d8a19/kruskal-mst/kruskal_mst.cpp`,
-    },
+    code: { label: "GitHub", href: CPP },
   },
   {
     name: "Kinematics library",
     page: "/projects/kuka-kr6-kinematics/",
     stack: "Python. Course final, 2026",
-    does: "Forward and inverse kinematics for an industrial arm, each formula checked against a second method.",
-    results: [["39 tests", "in CI on Linux and macOS"]],
+    does: "Forward and inverse kinematics for an industrial arm, each formula checked against a second method. 39 tests run in CI.",
+    results: [],
     code: { label: "GitHub", href: KUKA },
   },
   {
@@ -121,8 +118,8 @@ export const smallerProjects: ProjectRow[] = [
     name: "xembench",
     page: "/projects/xembench/",
     stack: "Python, PyTorch, ManiSkill3. 2026",
-    does: "A simulation benchmark for one control interface on two robot bodies. The baselines are too weak to answer its question yet.",
-    results: [["6,550", "evaluation episodes"]],
+    does: "A simulation benchmark for one control interface on two robot bodies. 6,550 evaluation episodes so far; every transfer test scored 0%, and the baselines are too weak to say why.",
+    results: [],
     code: { label: "GitHub", href: XEM },
   },
   {

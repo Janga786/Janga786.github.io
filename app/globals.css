@@ -110,6 +110,7 @@ video {
 }
 table {
   border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
 th {
   font-weight: 400;
@@ -245,7 +246,7 @@ figcaption {
 .who {
   align-self: start;
 }
-@media (min-height: 760px) {
+@media (min-height: 860px) {
   .who {
     position: sticky;
     top: 40px;
@@ -421,6 +422,24 @@ figcaption {
   display: block;
   font-weight: 400;
 }
+.no-results th:nth-child(1) {
+  width: 32%;
+}
+.no-results th:nth-child(3) {
+  width: 14%;
+}
+.more {
+  margin-top: 24px;
+}
+.more summary {
+  width: fit-content;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.more .grid-table {
+  margin-top: 16px;
+}
 .results th:nth-child(1) {
   width: 30%;
 }
@@ -574,7 +593,6 @@ figcaption {
 .flow {
   display: flex;
   align-items: stretch;
-  max-width: 1000px;
 }
 .flow .box {
   flex: 1 1 0;
@@ -605,7 +623,7 @@ figcaption {
   color: var(--fg);
 }
 .story figure.flow-fig {
-  max-width: 1000px;
+  max-width: none;
 }
 
 /* ── Loop chart ───────────────────────────────────────────────────── */
@@ -700,6 +718,13 @@ figcaption {
   .short a {
     padding: 9px 0;
     display: inline-block;
+  }
+  .who .site a,
+  .foot a {
+    padding: 10px 0;
+  }
+  .more summary {
+    padding: 9px 0;
   }
   .who .rows {
     margin-top: 6px;

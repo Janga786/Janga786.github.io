@@ -48,7 +48,7 @@ export const kinematics: Project = {
       heading: "What it does and how it is checked",
       body: [
         "The package has forward kinematics, a closed-form inverse solution, the Jacobian (how joint speeds become tool speeds) and two kinds of trajectories, all from one table of the robot's published dimensions.",
-        "The formulas are easy to get subtly wrong, so the tests compare each one with something else. The Jacobian is compared with finite differences at random poses. The inverse solution is run forward again to see if it lands on the target. The model file it writes is loaded by another library and compared.",
+        "The tests check each formula against a second method. The Jacobian is compared with finite differences at random poses. The inverse solution is run forward again to see if it lands on the target. The model file it writes is loaded by another library and compared.",
         "Those checks share one table of dimensions, so a wrong length would pass most of them. The outside check is the reach on KUKA's data sheet, 0.901 m, matched within 5 mm.",
       ],
     },
@@ -163,7 +163,7 @@ export const rethinkArms: Project = {
       id: "revival",
       heading: "Bringing the arms back",
       body: [
-        "Rethink Robotics went bankrupt, and the company that acquired it dropped support. Neither arm worked, and there was nobody to call.",
+        "Rethink Robotics went bankrupt, and the company that acquired it dropped support. Neither arm worked, and nobody supported them any more.",
         "Sawyer would not boot. I traced it through the BIOS settings to a dead CMOS battery, which had reset the BIOS into an incompatible Secure Boot setting. I got the software update it needed by writing to other universities. The fixes from this work are in a public guide, except the battery one.",
       ],
     },
@@ -240,7 +240,7 @@ export const xembench: Project = {
       list: [
         "Designed the canonical action interface and the adapters for each body.",
         "Built the demonstration, training and evaluation pipeline and ran the baseline campaign.",
-        "Reported confidence intervals and failure counts for every cell, including the zeros.",
+        "Reported a confidence interval and the failure counts for every cell.",
       ],
     },
   ],
@@ -417,16 +417,9 @@ export const musicDatabase: Project = {
       ],
     },
   ],
-  results: [
-    {
-      label: "Designed for",
-      value: "60+ daily users",
-      detail: "A design target. I do not have a current user count.",
-      where: "software",
-    },
-  ],
+  results: [],
   limits: [
-    "Handed off before deployment. The deployed system is the station's, on another platform.",
+    "Handed off before deployment. The version in use is the station's, on another platform. I do not have a user count; 60+ daily users was the design target.",
     "The matching and agent work are prototypes.",
   ],
   credit: [],

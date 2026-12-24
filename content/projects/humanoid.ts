@@ -89,7 +89,7 @@ export const humanoid: Project = {
     },
     {
       id: "repeat",
-      heading: "Two identical runs, different episodes",
+      heading: "Do the results repeat?",
       body: [
         "I ran one setup of 300 episodes twice with the same settings. The totals agreed: 15.0% and 16.0%. But 33 of the 300 episodes, 11.0%, changed outcome. So the rate repeats to within a few points, and a single episode does not.",
         "That mattered for the statistics. My plan used a paired test. An early probe showed that the same episode can end differently under identical settings, so I switched to an unpaired test, which is more cautious and can miss smaller effects. The amendment is dated 27 July, but I only added it to the plan file on 22 August, after the runs had finished.",
@@ -101,10 +101,10 @@ export const humanoid: Project = {
     },
     {
       id: "runner",
-      heading: "2,400 episodes, 2,400 records",
+      heading: "Running a 2,400-episode study",
       body: [
         "For a later study I ran 2,400 episodes, each in its own process and one at a time on one GPU. The runner resumes by checking which result files exist. It kills an episode after 900 seconds, and if a process dies without writing a result, it writes a failure record for it. Every episode has a record; 151 of them are timeouts.",
-        "Checking the analysis found one more mistake of mine. Episode numbers have gaps, so taking \"numbers below 300\" picked 195 episodes instead of 300 and gave a baseline of 10.0% instead of 17.7%. The set is now built from the data and checked on every run.",
+        "The analysis had a bug too. Episode numbers have gaps, so taking \"numbers below 300\" picked 195 episodes instead of 300 and gave a baseline of 10.0% instead of 17.7%. The set is now built from the data and checked on every run.",
       ],
       links: [
         { label: "Ablation analysis", href: `${K1}/blob/main/receipts/analysis/ANALYSIS.md` },

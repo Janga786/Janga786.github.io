@@ -42,7 +42,7 @@ const rows: { name: string; note: string; color: string; traces: Trace[] }[] = [
 const MAX_MM = 6;
 const W = 420;
 const H = 104;
-const PAD = 12;
+const PAD = 20;
 const R = 6;
 const GAP = 2 * R + 2;
 

@@ -3,10 +3,10 @@ import { GH, ARM } from "@/content/repos";
 
 export const arm: Project = {
   slug: "rebot-crack-inspection",
-  title: "Robot arm runtime",
+  title: "Control software for a robot arm",
   dateLabel: "September 2026 to present",
   role:
-    "Senior design at Fort Lewis College. All the work on this arm is mine; a teammate is building a second one.",
+    "Senior design at Fort Lewis College. I am the only one working on this arm; a teammate is building a second one.",
   stack: "Python, CAN bus, Linux. A pretrained vision model on the GPU.",
   summary:
     "The Python software that drives a seven-motor robot arm. One program plans, another commands the motors 200 times a second and checks every command first. Together they find a 3D-printed crack with a wrist camera, map it and trace it. 7 of 9 full runs finished.",
@@ -109,7 +109,7 @@ export const arm: Project = {
     },
     {
       id: "processes",
-      heading: "Two programs with a file between them",
+      heading: "Planner and motor program",
       body: [
         "Planning and motor control run as separate processes. The planner takes camera frames, runs the crack model on the GPU and writes the next piece of motion to a file. It writes to a temporary file and then renames it, so the runner never reads half a file. The runner checks the piece and answers accepted or refused. If the vision code stalls or crashes, the motor loop keeps running.",
         "The runner also refuses to start if the motor library is the wrong version, the guard is not loaded, the port is busy or the arm is not in its folded rest position.",
@@ -129,7 +129,7 @@ export const arm: Project = {
     },
     {
       id: "timing",
-      heading: "How steady the loop is",
+      heading: "Loop timing",
       body: [
         "The loop sleeps until the next 5 ms mark, so a median of 5.0 ms says little. The slow cycles matter more. In October's public logs, 346 of 200,630 cycles took between 12.1 and 16.6 ms, about one every three seconds, and none fell between 8.1 and 12.1. The cycle after a slow one was never short, so the time is lost in the cycle's own work and not in a late wake-up. I have not timed the steps separately, so I don't know which one it is. Most of these runs were test motions, before the crack runs.",
         "The longest gaps came later. In November the arm began checking its next piece of motion while it held still, and on 11 November gaps in those holds reached 27.8 ms, and 40.6 ms in a run with the on-screen viewer on. The check runs in a background thread of the same Python process, and both need Python's interpreter lock. That is the likely cause; the logs don't prove it. Holds with nothing to check stayed under 9 ms, even while the planner was running the vision model. I made the check pause regularly and shortened the interval at which Python switches threads. The longest gap in each crack trace on 21 November was still 24 to 35 ms. A separate process would be the clean fix, and I have not built it.",
@@ -153,10 +153,10 @@ export const arm: Project = {
     },
     {
       id: "guard",
-      heading: "A check in front of every command",
+      heading: "The command guard",
       body: [
-        "Every motor command goes through a small package, arm_guard, before it reaches the bus. It rejects numbers that are not finite, then checks joint limits, step size, stopping distance, gains and torque, keep-out zones, and how old the last feedback is. A target that breaks a rule is not sent. The guard sends a hold instead and waits for me.",
-        "The rules are pure functions: they touch no clock and no bus, so they are easy to test. The tests throw 60,000 random commands at them three times over with different seeds, and replay 34 logged runs from the real arm. The first kind fails if an unsafe command gets through. The second fails if safe motion is refused. The guard costs about 0.55 ms per seven-motor cycle.",
+        "Every command my programs send goes through a small package, arm_guard, before it reaches the bus. It rejects numbers that are not finite, then checks joint limits, step size, stopping distance, gains and torque, keep-out zones, and how old the last feedback is. A target that breaks a rule is not sent. The guard sends a hold instead and waits for me.",
+        "The rules are pure functions: they touch no clock and no bus, so they are easy to test. One test throws 60,000 random commands at them, three times over with different seeds, and fails if an unsafe one gets through. Another drives a simulated arm from a deliberately broken planner and fails if the arm leaves its limits or enters a keep-out zone by more than 10 mm. A third replays 34 logged runs from the real arm, most of them single-joint moves: 33 must be accepted, and one that went past a joint limit must be refused. The guard costs about 0.55 ms per seven-motor cycle.",
         "What happens after a fault depends on what still works. If the arm can still be controlled, it parks slowly. If the guard tripped, it holds until I say so. If a motor stops answering, the program holds for half a second and switches everything off.",
       ],
       links: [
@@ -176,7 +176,7 @@ export const arm: Project = {
     },
     {
       id: "audit",
-      heading: "A 7 cm planning error that looked fine",
+      heading: "A 7 cm error in the camera pose",
       body: [
         "On 11 November the tool passed a median 3.2 and 4.2 mm from the crack in two runs, which looked good. In a third run, planned from higher up, it was 13.9 mm off. I rebuilt each plan from the logs and measured it against the crack's position on the plate. The planned paths were 64 to 87 mm to the side.",
         "The model of how the camera is mounted was about 70 mm wrong. A wrong tool point and a tilted approach pushed the other way, so the errors mostly canceled, and from higher up they did not.",
@@ -192,7 +192,7 @@ export const arm: Project = {
     },
     {
       id: "friction",
-      heading: "Following the path more closely",
+      heading: "Gravity and friction model",
       body: [
         "The gripper lagged behind its planned path because the motors were fighting gravity and friction. I fit a model of both to 16 logged runs and added its torque to each command. On 21 November, nine traces with it averaged 2.0 mm rms, against 4.8 mm over three traces with my earlier version.",
         "That is the distance between where the gripper should be and where the joint encoders put it. It is not the distance to the crack. The camera read that at about 6 mm with the new model and 3.7 mm with the earlier one, and I have not verified why.",
@@ -201,7 +201,7 @@ export const arm: Project = {
     },
     {
       id: "filter",
-      heading: "A filter that only watches",
+      heading: "Kalman filter, logging only",
       body: [
         "A small Kalman filter combines the camera with the joint encoders to estimate how far the tool is from the crack, and rejects outlier readings. It has run live, but its estimates are only logged. Nothing it computes moves the arm.",
       ],
@@ -238,7 +238,7 @@ export const arm: Project = {
       label: "Period of the control loop, October 2026: every seven-motor run log in the public repository",
       value: "5.1 ms at p99, 16.6 ms worst",
       detail:
-        "13 runs from 17 to 30 October, 200,630 cycles. Median 5.0 ms, p99.9 12.9 ms. 346 cycles took more than 10 ms; the cause is not found. Computed from the time column of the logs, which is exact to 0.1 ms.",
+        "13 runs from 17 to 30 October, 200,630 cycles, mostly test motions. Median 5.0 ms, p99.9 12.9 ms. Computed from the time column of the logs, which is exact to 0.1 ms.",
       where: "hardware",
       source: {
         label: "Run logs",
@@ -249,7 +249,7 @@ export const arm: Project = {
       label: "Longest gaps of the control loop, November 2026",
       value: "up to 40.6 ms",
       detail:
-        "On 11 November, runs without a chain of motion pieces had a p99 of 5.1 to 5.4 ms and worst cycles of 13 to 17 ms. Chained runs had longer gaps while holding still: 27.8 ms, and 40.6 ms in a run with the on-screen viewer on. On 21 November the longest gap in each crack-trace run was 24 to 35 ms. The raw November logs are in my private working repository; the linked records are public.",
+        "On 11 November, runs that were not split into pieces had a p99 of 5.1 to 5.4 ms and worst cycles of 13 to 17 ms. The long gaps came in runs sent in pieces, while the arm held still. The raw November logs are in my private working repository; the linked records are public.",
       where: "hardware",
       source: {
         label: "Log analysis",

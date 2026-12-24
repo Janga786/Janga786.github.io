@@ -12,15 +12,15 @@ export const metadata: Metadata = {
   ...pageMetadata({ path: "/projects/", title: "Projects | Jangara Bliss", description }),
 };
 
-function Table({ rows, caption }: { rows: ProjectRow[]; caption: string }) {
+function Table({ rows, caption, results }: { rows: ProjectRow[]; caption: string; results?: boolean }) {
   return (
-    <table className="grid-table work-table">
+    <table className={results ? "grid-table work-table" : "grid-table work-table no-results"}>
       <caption className="vh">{caption}</caption>
       <thead>
         <tr>
           <th scope="col">Project</th>
           <th scope="col">What it does</th>
-          <th scope="col">Result</th>
+          {results ? <th scope="col">Result</th> : null}
           <th scope="col">Code</th>
         </tr>
       </thead>
@@ -32,14 +32,16 @@ function Table({ rows, caption }: { rows: ProjectRow[]; caption: string }) {
               <span className="small">{row.stack}</span>
             </th>
             <td>{row.does}</td>
-            <td>
-              {row.results.map(([value, what]) => [
-                <strong key={value}>{value}</strong>,
-                <div key={what} className="small">
-                  {what}
-                </div>,
-              ])}
-            </td>
+            {results ? (
+              <td>
+                {row.results.map(([value, what]) => [
+                  <strong key={value}>{value}</strong>,
+                  <div key={what} className="small">
+                    {what}
+                  </div>,
+                ])}
+              </td>
+            ) : null}
             <td>{row.code ? <a href={row.code.href}>{row.code.label}</a> : null}</td>
           </tr>
         ))}
@@ -53,14 +55,13 @@ export default function ProjectsPage() {
     <>
       <h1>Projects</h1>
       <p className="lead intro">
-        Each page says what I built, how it was measured, and what it can&apos;t do. The Result column has measured or
-        counted outcomes only.
+        The main projects, with what I measured, and then smaller projects and coursework.
       </p>
       <section className="block" aria-labelledby="main-h">
         <h2 id="main-h" className="vh">
           Main projects
         </h2>
-        <Table rows={mainProjects} caption="Main projects" />
+        <Table rows={mainProjects} caption="Main projects" results />
       </section>
       <section className="block" aria-labelledby="smaller-h">
         <h2 id="smaller-h">Smaller projects and coursework</h2>

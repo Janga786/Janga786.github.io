@@ -66,13 +66,11 @@ export default function Home() {
         <Identity />
         <main id="main" tabIndex={-1} className="work">
           <p className="lead">
-            This year I built the 200 Hz control loop that drives a seven-motor robot arm, and the relay that let a
-            vision-language model steer a walking humanoid. I also ran a robot benchmark of 1,077 episodes and
-            found bugs in my own evaluator.
+            This year I built the program that commands a robot arm&apos;s seven motors 200 times a second, and the relay that let an AI model on a GPU steer a walking humanoid. I also ran a robot benchmark of 1,077 simulated episodes and found bugs in my own evaluator.
           </p>
 
           <section aria-labelledby="arm">
-            <h2 id="arm">Robot arm runtime</h2>
+            <h2 id="arm">Control software for a robot arm</h2>
             <div className="pair">
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -94,7 +92,7 @@ export default function Home() {
                 wide={[436, 242]}
                 caption={
                   <>
-                    {`All ${timing.cycles.toLocaleString("en-US")} cycles in ${timing.runs.length} run logs from October 2026. p99.9 is ${timing.p999} ms. Mostly test motions, before the crack runs. The cause of the slow group is not found.`}
+                    {`All ${timing.cycles.toLocaleString("en-US")} cycles in the ${timing.runs.length} public run logs from October 2026. p99.9 is ${timing.p999} ms. Mostly test motions, before the crack runs. The cause of the slow group is not found.`}
                   </>
                 }
               />
@@ -116,7 +114,7 @@ export default function Home() {
                 program refused one plan before moving.
               </p>
             </div>
-            <p className="meta">Python, CAN bus. Senior design, since September 2026. All the work on this arm is mine.</p>
+            <p className="meta">Python, CAN bus. Senior design, since September 2026. I am the only one working on this arm.</p>
             <p className="links meta-links">
               <Link href={armPage}>Write-up</Link>
               <a href={ARM}>Code</a>
@@ -152,7 +150,7 @@ export default function Home() {
           </section>
 
           <section aria-labelledby="relay">
-            <h2 id="relay">Relay between a robot and a GPU</h2>
+            <h2 id="relay">Network relay between a robot and a GPU</h2>
             <div className="beside">
               <div className="text">
                 <p>
@@ -209,7 +207,7 @@ export default function Home() {
                   assembled and programmed a board of my own.
                 </p>
                 <p>
-                  For a six-legged robot I led a team of four and extended its Arduino firmware. One loop reads the
+                  For a six-legged robot I led a team of four and extended its open-source Arduino firmware. One loop reads the
                   sensors, takes commands and drives 18 servos. If the motion sensor is missing at startup, the robot
                   reports it and walks without heading correction.
                 </p>
@@ -244,22 +242,21 @@ export default function Home() {
             <h2 id="smaller">Smaller projects</h2>
             <ul className="short">
               <li>
-                <Link href="/projects/legacy-robot-restoration-inspection/">Two dead robot arms</Link> brought back with
-                no vendor support. One had a flat BIOS battery.
+                <a href={CPP}>
+                  C++17 algorithms
+                </a>{" "}
+                from coursework: union-find, minimum spanning trees, topological sort, radix sort, Huffman coding.
               </li>
               <li>
                 <Link href="/projects/kuka-kr6-kinematics/">Kinematics library</Link> for an industrial arm, in Python,
                 with 39 tests in CI.
               </li>
               <li>
-                <a href={`${CPP}/blob/912200514dd3d0eb0be9bf78461cd04ad84d8a19/kruskal-mst/kruskal_mst.cpp`}>
-                  C++17 algorithms
-                </a>{" "}
-                from coursework: union-find, Kruskal, Prim, topological sort, radix sort, Huffman.
+                <Link href="/projects/embedded-hardware-systems/#fpga">FPGA labs</Link> in Verilog, from coursework, including a serial link I checked on an oscilloscope.
               </li>
               <li>
-                <Link href="/projects/embedded-hardware-systems/#fpga">FPGA labs</Link> in Verilog, including a serial
-                link I checked on an oscilloscope.
+                <Link href="/projects/legacy-robot-restoration-inspection/">Two dead robot arms</Link> brought back with
+                no vendor support. One had a flat BIOS battery.
               </li>
             </ul>
           </section>

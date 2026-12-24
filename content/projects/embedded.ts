@@ -5,10 +5,10 @@ export const embedded: Project = {
   slug: "embedded-hardware-systems",
   title: "Firmware, FPGA and chip design",
   dateLabel: "2025 to 2026",
-  role: "Course labs and course projects at Fort Lewis College, plus one board of my own.",
+  role: "Course labs and course projects at Fort Lewis College, including one board of my own design.",
   stack: "C on an ATmega2560, Verilog on a Basys 3, SPICE.",
   summary:
-    "Register-level C with interrupts, an infrared serial link with checksums, a microcontroller board I designed, and digital logic on an FPGA. Coursework, and labeled as such.",
+    "Register-level C with interrupts, an infrared serial link with checksums, a microcontroller board I designed, and digital logic on an FPGA. All of it is from courses.",
   code: [
     { label: "Microcontroller labs", href: MEGA },
     {
@@ -26,7 +26,7 @@ export const embedded: Project = {
       context: "CE 351 Microcontrollers, grade A. ATmega2560.",
       body: [
         "I soldered and brought up the course's ATmega2560 board and wrote GPIO, PWM, ADC, UART and SPI drivers for it in register-level C, with timer interrupts.",
-        "The sampler is the piece I would show first. A timer interrupt fires every 25 µs and starts a conversion. The ADC interrupt waits for a trigger and then fills a 256-byte buffer. One flag says who owns the buffer: the interrupt writes only while it is set, and the main loop reads only after it clears. The timer is set for 40,000 samples a second; I have not measured its jitter.",
+        "In the sampler, a timer interrupt fires every 25 µs and starts a conversion. The ADC interrupt waits for a trigger and then fills a 256-byte buffer. One flag says who owns the buffer: the interrupt writes only while it is set, and the main loop reads only after it clears. The timer is set for 40,000 samples a second; I have not measured its jitter.",
         "The infrared link started from a lab template. It sends messages between two boards, one bit per timer tick on a 38 kHz carrier. Each message has a source and a destination address, the text, an end marker and a checksum. A receiver rejects a message whose checksum doesn't match. There is no acknowledgement or retry.",
       ],
       figure: "sampler-flow",
@@ -138,7 +138,7 @@ export const embedded: Project = {
         "On the robot arm I brought up seven motors over CAN and built the loop that commands them. On the six-legged robot I designed the electrical system (Arduino Mega, 9-axis IMU, bump sensors, LiPo battery with a separate servo supply) and extended the firmware.",
       ],
       links: [
-        { label: "Robot arm runtime", href: "/projects/rebot-crack-inspection/" },
+        { label: "Control software for a robot arm", href: "/projects/rebot-crack-inspection/" },
         { label: "Six-legged robot", href: "/projects/hexapod-nasa-challenge/" },
       ],
     },

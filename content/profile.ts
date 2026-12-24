@@ -11,7 +11,7 @@ export const profile = {
 
   bio: [
     "I'm a computer engineering senior at Fort Lewis College in Durango, Colorado. I graduate in May 2027 and start the MSE in Robotics at the University of Pennsylvania that fall.",
-    "I build software, and most of it ends up moving something. My senior design project is the software for a robot arm: a Python loop that commands seven motors 200 times a second, a guard that checks every command, and a planner that finds a 3D-printed crack with a wrist camera and traces it.",
+    "Most of the software I build runs on robots. My senior design project is the software for a robot arm: a Python loop that commands seven motors 200 times a second, a guard that checks every command, and a planner that finds a 3D-printed crack with a wrist camera and traces it.",
     "In summer 2026 I worked full-time on a humanoid robot. I built the relay that let a pretrained vision-language model steer it from a GPU workstation, and the pipeline that ran the same model through 1,077 simulated episodes. I also trained a walking policy in simulation. It has not yet worked outside simulation.",
     "Below that I have worked in register-level C on an ATmega2560 and in Verilog on an FPGA, and I designed, assembled and programmed a microcontroller board of my own.",
   ],
@@ -50,9 +50,9 @@ export const experience: ExperienceItem[] = [
     title: "Senior design, robot arm",
     organization: "Fort Lewis College, advised by Dr. Yiyan Li",
     dateLabel: "Sep 2026 to present",
-    short: "All the software and hardware work on one arm.",
+    short: "Control software, motor bring-up and all testing for one arm.",
     summary:
-      "Brought up seven motors over CAN and built the 200 Hz Python loop that commands them. Built the arm's inverse kinematics and motion generator. The arm finds, maps and traces a 3D-printed crack with a wrist depth camera in 7 of 9 full runs. A friction model I fit held encoder-based tracking error at 2.0 mm rms over nine traces, against 4.8 mm over three with the earlier feed-forward.",
+      "Brought up seven motors over CAN and built the 200 Hz Python loop that commands them. Built the arm's inverse kinematics and motion generator. The arm finds, maps and traces a 3D-printed crack with a wrist depth camera in 7 of 9 full runs. Every command passes a guard that I test with random commands and with replays of logged runs.",
     href: "/projects/rebot-crack-inspection/",
   },
   {
@@ -70,7 +70,7 @@ export const experience: ExperienceItem[] = [
     dateLabel: "Oct 2025 to Apr 2026",
     short: "Firmware and electrical system of a six-legged robot.",
     summary:
-      "Led four people building an autonomous six-legged robot with 18 servos. Designed its electrical system and extended its Arduino firmware with a state machine, heading hold and bump avoidance. Built a Python simulator for its gaits, open source with 34 tests in CI.",
+      "Led four people building an autonomous six-legged robot with 18 servos. Designed its electrical system and extended its open-source Arduino firmware with a state machine, heading hold and bump avoidance. Built a Python simulator for its gaits, open source with 34 tests in CI.",
     href: "/projects/hexapod-nasa-challenge/",
   },
   {

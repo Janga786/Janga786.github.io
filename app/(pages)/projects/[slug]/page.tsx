@@ -220,26 +220,20 @@ export default async function ProjectPage({ params }: Props) {
 
       {project.results.length ? (
         <section className="block" aria-labelledby="results-h">
-          <h2 id="results-h">Results, with their conditions</h2>
+          <h2 id="results-h">Results</h2>
           <ResultsTable rows={project.results} caption={`${project.title}: results`} />
         </section>
       ) : null}
       {project.supporting?.length ? (
-        <section className="block" aria-labelledby="supporting-h">
-          <h2 id="supporting-h">Supporting measurements</h2>
+        <details className="more">
+          <summary>{project.supporting.length} supporting measurements</summary>
           <ResultsTable rows={project.supporting} caption={`${project.title}: supporting measurements`} />
-        </section>
+        </details>
       ) : null}
       {project.limits.length ? (
         <section className="block" aria-labelledby="limits-h">
           <h2 id="limits-h">Limits</h2>
           <Bullets items={project.limits} />
-        </section>
-      ) : null}
-      {media.length ? (
-        <section className="block" aria-labelledby="media-h">
-          <h2 id="media-h">More photos and video</h2>
-          <Media items={media} />
         </section>
       ) : null}
       {project.credit.length ? (
@@ -250,6 +244,12 @@ export default async function ProjectPage({ params }: Props) {
               <p key={c}>{c}</p>
             ))}
           </div>
+        </section>
+      ) : null}
+      {media.length ? (
+        <section className="block" aria-labelledby="media-h">
+          <h2 id="media-h">More photos and video</h2>
+          <Media items={media} />
         </section>
       ) : null}
 

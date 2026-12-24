@@ -7,6 +7,8 @@
  "max": 16.6,
  "atMost6ms": 200113,
  "over10ms": 346,
+ "secondsPerSlowCycle": 2.9,
+ "shortestAfterSlow": 5.0,
  "bins": [
   [
    4.0,

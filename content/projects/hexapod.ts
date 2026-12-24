@@ -88,7 +88,7 @@ export const hexapod: Project = {
     },
     {
       id: "loop",
-      heading: "One loop, no waiting",
+      heading: "The main loop",
       body: [
         "After startup the firmware never calls delay(). Each frame it reads the motion sensor (IMU), the command pins and two bump switches, computes the joint angles for six legs and writes 18 servos.",
         "Three pins carry a 3-bit command and a fourth confirms it. A state machine then runs one of eight behaviors. In the walk, a new press on a bump switch makes the robot back up, turn, walk on and steer back to its original heading. Bumps during that move are ignored.",
