@@ -27,7 +27,7 @@ export const humanoid: Project = {
       height: 720,
       alt: "A small humanoid robot on a tether walks into view in a lab toward a volleyball on the floor.",
       caption:
-        "The real K1 walking toward the volleyball in the lab during the live episode, on a tether, with no teleoperation. The pretrained NaVILA model sets the velocity commands and Booster's built-in walker does the walking, not my trained policy.",
+        "The real K1 walking toward the volleyball in the lab during the live episode, on a tether, with no teleoperation. The pretrained NaVILA model sets the velocity commands and Booster's built-in walker does the walking.",
     },
     {
       kind: "video",
@@ -66,8 +66,8 @@ export const humanoid: Project = {
       id: "model",
       heading: "The model and the robot",
       body: [
-        "NaVILA is a pretrained 8-billion-parameter model. It reads camera images and an instruction such as \"walk to the volley ball\" and answers with the next move. I deployed it; I did not train it.",
-        "In simulation it steered a walking policy that I trained. On the real robot, a Booster K1, it steered the walker that Booster ships. My walking policy has not yet worked outside simulation.",
+        "NaVILA is a pretrained 8-billion-parameter model. It reads camera images and an instruction such as \"walk to the volley ball\" and answers with the next move. I deployed it.",
+        "In simulation it steered a walking policy that I trained, which has not yet worked outside simulation. On the real robot, a Booster K1, it steered the walker that Booster ships.",
       ],
     },
     {
@@ -76,7 +76,7 @@ export const humanoid: Project = {
       body: [
         "I added the K1 to a published navigation benchmark and ran the model on it. About 61% of the early episodes were cut short.",
         "The cause was in my own setup. My evaluation config ended an episode when the robot tilted past 0.8 rad, but in training it had been allowed to tilt further and recover. A second bug was in the first model call: it saw one real camera frame and seven black ones.",
-        "I raised the limit to 1.3 rad and filled the buffer with real frames before the first call. The mean distance walked went from 0.81 m to 1.95 m. Both fixes went in together, so I can't say how much each one did. Success was still 0%. The first full run then scored under 1%, and more pipeline fixes and a retrained walking policy brought it to 18.3%.",
+        "I raised the limit to 1.3 rad and filled the buffer with real frames before the first call. The mean distance walked went from 0.81 m to 1.95 m. Both fixes went in together, so I can't say how much each one did, and the raw logs of those early runs were not kept. Success was still 0%. The first full run then scored under 1%, and more pipeline fixes and a retrained walking policy brought it to 18.3%.",
       ],
       figure: "benchmark-runs",
       links: [
@@ -104,11 +104,10 @@ export const humanoid: Project = {
       heading: "Running a 2,400-episode study",
       body: [
         "For a later study I ran 2,400 episodes, each in its own process and one at a time on one GPU. The runner resumes by checking which result files exist. It kills an episode after 900 seconds, and if a process dies without writing a result, it writes a failure record for it. Every episode has a record; 151 of them are timeouts.",
-        "The analysis had a bug too. Episode numbers have gaps, so taking \"numbers below 300\" picked 195 episodes instead of 300 and gave a baseline of 10.0% instead of 17.7%. The set is now built from the data and checked on every run.",
+        "The analysis had a bug too. Episode numbers have gaps, so taking \"numbers below 300\" picked 195 episodes instead of 300 and counted the other 105 as failures. That gave a baseline of 10.0% instead of 17.7%. The set is now built from the data and checked on every run.",
       ],
       links: [
         { label: "Ablation analysis", href: `${K1}/blob/main/receipts/analysis/ANALYSIS.md` },
-        { label: "Known gaps", href: `${K1}/blob/main/receipts/KNOWN_GAPS.md` },
       ],
     },
     {
@@ -117,8 +116,8 @@ export const humanoid: Project = {
       body: [
         "The model needs a big GPU, and the robot does not have one. The relay sends the robot's camera frames to a workstation with an RTX 5090 and turns each answer into a velocity command for the robot's walker. Messages are length-prefixed JSON plus a JPEG over one TCP connection. If a new frame arrives while the last one is still waiting, it replaces it, so the model gets the newest picture.",
         "One model call takes about 350 ms. That is the call alone. I did not measure the whole path from camera to robot.",
-        "The laptop clips every velocity before it sends it. It sends zero if the server has not answered for 1.5 seconds, or if the camera has given no new frame for 3 seconds.",
-        "In May 2026 it ran two episodes on the real robot with nobody driving. One is on video. It was a demonstration and I did not score it. This section describes the code as it is now; the May runs used an earlier version.",
+        "The laptop clips every velocity before it sends it. It sends zero if the server has not answered for 1.5 seconds, or if it could not fetch a recent camera frame for 3 seconds. It does not notice a camera that keeps sending the same picture.",
+        "In May 2026 it ran two episodes on the real robot with nobody driving. One is on video. This section describes the code as it is now; the May runs used an earlier version.",
       ],
       figure: "relay-flow",
       links: [
@@ -141,7 +140,7 @@ export const humanoid: Project = {
       heading: "Finding a cart and reading its code",
       body: [
         "A separate ROS 2 program walks the same robot to a cart, stops about 1 m away and circles it to read a QR code. I ran it live about 25 times, supervised.",
-        "In one run the robot lost sight of the cart up close and walked off toward an old position. The camera reported 10 frames a second, but its picture changed only about 0.4 times a second. The controller now stops after 2 seconds without a detection, and also when it keeps turning without getting closer.",
+        "In one run the robot lost sight of the cart up close and walked off toward an old position. The camera reported 10 frames a second, but while the robot stood still its picture changed only about 0.4 times a second. The controller now stops after 2 seconds without a detection, and also when it keeps turning without getting closer.",
       ],
       links: [
         {
@@ -150,7 +149,7 @@ export const humanoid: Project = {
             `${CART}/blob/f0363aa1dd1a6a79d71bb161d5268da6f811d9b3/src/k1_qr_nav/k1_qr_nav/cart_track.py#L173-L237`,
         },
         {
-          label: "Its regression test",
+          label: "Regression test of the same logic",
           href: `${CART}/blob/f0363aa1dd1a6a79d71bb161d5268da6f811d9b3/src/k1_qr_nav/test/test_cart_track.py`,
         },
       ],
@@ -168,21 +167,10 @@ export const humanoid: Project = {
       source2: { label: "Metric output", href: `${K1}/blob/main/receipts/final_metrics_output.txt` },
     },
     {
-      label: "Early episodes cut short by a limit in my own evaluation config",
-      value: "about 61%",
-      detail:
-        "Before my first full run, the evaluation config I wrote ended an episode at 0.8 rad of tilt, while training let the policy recover from steeper tilts, and that cut about 61% of early episodes short. Raising the limit to 1.3 rad, plus a camera warm-up fix, more than doubled mean distance walked per episode, 0.81 m to 1.95 m (early partial runs; success was 0% in both, and their raw logs were not kept). My first full pipeline then scored under 1%, a recorded figure whose raw run was not kept. Further pipeline fixes and a retrained policy brought it to 18.3%.",
-      where: "simulation",
-      source: {
-        label: "Evidence ledger, item 19",
-        href: `${K1}/blob/main/EVIDENCE.md#19-tilt-limit-termination-and-image-buffer-warm-up-fix-2026-05-16`,
-      },
-    },
-    {
       label: "Episodes where two identically configured runs disagreed",
       value: "11.0%",
       detail:
-        "Within the ablation, two identically configured 300-episode runs agreed in aggregate (15.0% vs 16.0%) but disagreed on 11.0% of episodes; only 48% of the successes seen in either run occurred in both (Cohen's kappa 0.58). The same 300 episodes scored 17.7% in the original benchmark run, which used a different graphics driver. So the rate repeats to within a few points here, and a single episode's outcome does not. The ablation was preregistered; this repeatability analysis was not, and is exploratory.",
+        "Two 300-episode runs, 15.0% and 16.0%. Only 48% of the successes seen in either run occurred in both (Cohen's kappa 0.58). The same 300 episodes scored 17.7% in the original benchmark run, which used a different graphics driver. The ablation was preregistered; this repeatability analysis was not, and is exploratory.",
       where: "simulation",
       source: { label: "Repeatability analysis", href: `${K1}/blob/main/receipts/analysis/ROBUSTNESS.md` },
       source2: { label: "Ablation analysis", href: `${K1}/blob/main/receipts/analysis/ANALYSIS.md` },
@@ -200,7 +188,7 @@ export const humanoid: Project = {
       label: "Pretrained NaVILA model live on the real K1, zero teleoperation (a demonstration, not scored)",
       value: "2 episodes",
       detail:
-        "The relay is a program I built: it passed the robot's camera frames to the model on an RTX 5090, which answered in about 350 ms, and sent Booster SDK velocity commands back. Two natural-language episodes in May 2026, both on Booster's built-in walker. One is on video; the second was not filmed and is documented in the project record. No navigation score is claimed.",
+        "May 2026, both on Booster's built-in walker. One is on video; the second was not filmed and is documented in the project record. No navigation score is claimed.",
       where: "hardware",
       source: { label: "Live-episode receipt", href: `${K1}/blob/main/receipts/media/LIVE_EPISODE_RECEIPT.md` },
     },
@@ -208,7 +196,7 @@ export const humanoid: Project = {
       label: "Cart-seek stack on the real K1, operator-supervised (no success rate claimed)",
       value: "about 25 live runs",
       detail:
-        "A ROS 2 stack with YOLO-World detection walks the K1 to a cart, stops about 1 m away, then circles the cart to read a QR code. The orbit worked on the real robot. Booster's walker again. Operator-supervised runs; no success rate is claimed.",
+        "YOLO-World finds the cart, and Booster's walker does the walking. The orbit worked on the real robot. The run logs, the video and the QR decoder used are not in the public repository.",
       where: "hardware",
       source: { label: "Stack README", href: `${CART}/blob/main/README.md` },
     },
@@ -216,7 +204,7 @@ export const humanoid: Project = {
       label: "My trained walking policy outside simulation (one hardware attempt, aborted)",
       value: "not yet",
       detail:
-        "A 50 Hz policy I trained with PPO in Isaac Lab. It walks without vision: the camera feeds only the NaVILA model. I re-ran it in a second simulator, MuJoCo, as a sim-to-sim check. It has not yet worked outside simulation. In simulation it stalls whenever it touches a wall. I have not yet diagnosed the stall.",
+        "A 50 Hz policy I trained with PPO in Isaac Lab. It walks without vision: the camera feeds only the NaVILA model. I re-ran it in a second simulator, MuJoCo, as a sim-to-sim check. In simulation it stalls when it touches a wall, and I have not yet diagnosed why.",
       where: "simulation",
       source: { label: "Policy and run description", href: `${K1}/blob/main/FINAL_RESULTS_full1077.md` },
       source2: {
@@ -229,14 +217,12 @@ export const humanoid: Project = {
     "My trained walking policy has not yet worked outside simulation. One hardware attempt was aborted. In a simulated wall test it marched in place when jammed against the wall; the raw output of that test was not kept.",
     "NaVILA is a pretrained model. I deployed it; I did not train it.",
     "The relay does not detect a hung model. The server would go on answering with its last command until a person or a time limit stopped the run.",
-    "The two live episodes are a demonstration, not an evaluation. The second one was not filmed.",
-    "Cart-seek run logs and video are not in the public repository, and neither is the QR decoder used in those runs.",
     "18.3% is a simulation result and sits below the published baselines for other robots.",
     "A rendering defect found after the benchmark run can put the robot's own head and arm in its camera view. Its effect on the 18.3% is not measured.",
   ],
   credit: [
     "NaVILA and the VLN-CE-Isaac benchmark are other groups' published work. The K1 and its built-in walker are Booster Robotics products.",
-    "Training my walking policy took 22 runs and about 270 GPU-hours. The policy behind the 18.3% came from the June series of about ten runs.",
+    "Across the project I made 22 training runs, about 270 GPU-hours. The policy behind the 18.3% came from the June series of about ten runs.",
   ],
   seoDescription:
     "A 1,077-episode simulated benchmark and the bugs I found in my own evaluator, plus a relay that let a pretrained vision-language model steer a real humanoid robot from a GPU workstation.",

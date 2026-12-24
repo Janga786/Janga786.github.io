@@ -6,9 +6,9 @@ export const kinematics: Project = {
   title: "Kinematics library for an industrial arm",
   dateLabel: "Spring 2026",
   role: "Final project for Intro to Robotics at Fort Lewis College, grade A. Later cleaned up into a package.",
-  stack: "Python, NumPy, pytest in CI.",
+  stack: "Python, NumPy, tests in CI.",
   summary:
-    "A small Python package that works out where a KUKA KR 6 arm ends up for given joint angles, and which angles reach a given point. 39 tests, most of which check one method against another.",
+    "A small Python package that works out where a KUKA KR 6 arm ends up for given joint angles, and which angles reach a given point. 39 tests, the main ones checking one method against another.",
   code: [
     { label: "Repository", href: KUKA },
     {
@@ -48,7 +48,7 @@ export const kinematics: Project = {
       heading: "What it does and how it is checked",
       body: [
         "The package has forward kinematics, a closed-form inverse solution, the Jacobian (how joint speeds become tool speeds) and two kinds of trajectories, all from one table of the robot's published dimensions.",
-        "The tests check each formula against a second method. The Jacobian is compared with finite differences at random poses. The inverse solution is run forward again to see if it lands on the target. The model file it writes is loaded by another library and compared.",
+        "The main formulas are checked against a second method. The Jacobian is compared with finite differences at random poses. The inverse solution is run forward again to see if it lands on the target. The model file it writes is loaded by another library and compared.",
         "Those checks share one table of dimensions, so a wrong length would pass most of them. The outside check is the reach on KUKA's data sheet, 0.901 m, matched within 5 mm.",
       ],
     },
@@ -298,7 +298,7 @@ export const xembench: Project = {
     "The Push-T and PullCubeTool demonstrations are ManiSkill's published demos. I generated the pick and stack demonstrations with motion planning and trained the PPO experts for the two G1 tasks.",
   ],
   seoDescription:
-    "xembench: a ManiSkill3 benchmark for language-conditioned manipulation across a Panda arm and a Unitree G1, with behavior-cloning baselines and 6,550 evaluation episodes. Transfer between bodies is not yet measurable.",
+    "xembench: a ManiSkill3 benchmark for language-conditioned manipulation across a Panda arm and a Unitree G1, with behavior-cloning baselines and 6,550 evaluation episodes.",
 };
 
 export const pointClouds: Project = {

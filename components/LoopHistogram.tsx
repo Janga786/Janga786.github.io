@@ -18,7 +18,7 @@ function Plot({ w, h, className }: { w: number; h: number; className?: string })
   const x = (ms: number) => left + (ms / MAX_MS) * (w - left - right);
   const y = (n: number) => h - bottom - ((Math.log10(n) + 0.35) / 5.85) * (h - top - bottom);
   // On a phone the limit label drops below the median label so they do not meet.
-  const limitY = top + (w < 400 ? 34 : 10);
+  const limitY = top + (w < 400 ? 52 : 10);
   const barWidth = Math.max(3, x(0.5) - x(0) - 0.6);
 
   return (
@@ -72,7 +72,7 @@ const share = ((100 * timing.atMost6ms) / timing.cycles).toFixed(1);
 export function LoopHistogram({ wide, caption }: { wide: [number, number]; caption: React.ReactNode }) {
   return (
     <figure>
-      <p className="fig-title">200 Hz in Python: {share}% of loop periods were 6 ms or less</p>
+      <p className="fig-title">Loop periods in October: {share}% were 6 ms or less</p>
       <div
         role="img"
         aria-label={`Histogram of ${count(timing.cycles)} control-loop periods. The median is ${timing.median} ms and the 99th percentile ${timing.p99} ms. ${timing.over10ms} cycles took between 12 and ${timing.max} ms. The limit is 50 ms.`}

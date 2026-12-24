@@ -1,4 +1,4 @@
-import { ARM, CART, CPP, FPGA, HEX, K1, KUKA, LIDAR, MEGA, RELAY, XEM } from "@/content/repos";
+import { ARM, CART, CPP, FPGA, GH, HEX, K1, KUKA, LIDAR, MEGA, RELAY, XEM } from "@/content/repos";
 import type { NavItem } from "@/lib/types";
 
 export interface ProjectRow {
@@ -23,7 +23,7 @@ export const mainProjects: ProjectRow[] = [
     does: "One program plans, another commands seven motors 200 times a second and checks every command first. Finds a 3D-printed crack with a wrist camera, maps it and traces it.",
     results: [
       ["7 of 9", "full find, map and trace runs"],
-      ["5.1 ms at p99", "loop period over 200,630 cycles in October; worst 16.6 ms, and up to 40.6 ms in November"],
+      ["5.1 ms at p99", "loop period in October's runs. In November's crack runs it held while moving and slowed to about 10 ms a cycle in long holds"],
     ],
     code: { label: "GitHub", href: ARM },
   },
@@ -88,7 +88,7 @@ export const smallerProjects: ProjectRow[] = [
     name: "FPGA and chip design labs",
     page: `${labs}#fpga`,
     stack: "Verilog, SPICE. Coursework, 2025 to 2026",
-    does: "An LCD driver, state machines and a serial link checked on an oscilloscope, on a Basys 3. An 8-bit ALU in SPICE.",
+    does: "An LCD driver, state machines and a serial link checked on an oscilloscope, on a Basys 3. An 8-bit ALU in SPICE (files not public).",
     results: [],
     code: { label: "GitHub", href: FPGA },
   },
@@ -103,7 +103,7 @@ export const smallerProjects: ProjectRow[] = [
     name: "Kinematics library",
     page: "/projects/kuka-kr6-kinematics/",
     stack: "Python. Course final, 2026",
-    does: "Forward and inverse kinematics for an industrial arm, each formula checked against a second method. 39 tests run in CI.",
+    does: "Forward and inverse kinematics for an industrial arm, the main formulas checked against a second method. 39 tests run in CI.",
     results: [],
     code: { label: "GitHub", href: KUKA },
   },
@@ -113,6 +113,7 @@ export const smallerProjects: ProjectRow[] = [
     stack: "Linux, ROS, Blender, YOLOv8. 2025",
     does: "Brought back two arms with no vendor support, one from a flat BIOS battery. Trained a thermal detector on rendered images; the check on real frames was qualitative.",
     results: [],
+    code: { label: "Repair guide", href: `${GH}/Baxter-Troubleshooting` },
   },
   {
     name: "xembench",

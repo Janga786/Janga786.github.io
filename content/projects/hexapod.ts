@@ -144,6 +144,7 @@ export const hexapod: Project = {
   credit: [
     "A four-person team; I was the team lead, and the role was paid. Advisor: Dr. Charles Hakes.",
     "The 3D-printed chassis design and the original gamepad firmware are Mark W's open-source hexapod. The firmware I extended starts from his.",
+    "Field photos courtesy of Fort Lewis College, used with permission.",
   ],
   seoDescription:
     "Arduino firmware for an 18-servo six-legged robot: one loop for sensing, commands and motion, a state machine with bump avoidance, and a Python gait simulator with 34 tests in CI.",

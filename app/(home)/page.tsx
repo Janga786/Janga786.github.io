@@ -66,7 +66,7 @@ export default function Home() {
         <Identity />
         <main id="main" tabIndex={-1} className="work">
           <p className="lead">
-            This year I built the program that commands a robot arm&apos;s seven motors 200 times a second, and the relay that let an AI model on a GPU steer a walking humanoid. I also ran a robot benchmark of 1,077 simulated episodes and found bugs in my own evaluator.
+            In 2026 I built the program that commands a robot arm&apos;s seven motors 200 times a second, and the relay that let a pretrained AI model on a GPU steer a walking humanoid. I also ran a robot benchmark of 1,077 simulated episodes and found bugs in my own evaluator.
           </p>
 
           <section aria-labelledby="arm">
@@ -92,7 +92,7 @@ export default function Home() {
                 wide={[436, 242]}
                 caption={
                   <>
-                    {`All ${timing.cycles.toLocaleString("en-US")} cycles in the ${timing.runs.length} public run logs from October 2026. p99.9 is ${timing.p999} ms. Mostly test motions, before the crack runs. The cause of the slow group is not found.`}
+                    {`All ${timing.cycles.toLocaleString("en-US")} cycles in the ${timing.runs.length} public logs of whole-arm runs from October 2026. p99.9 is ${timing.p999} ms. Mostly test motions, before the crack runs. The cause of the slow group is not found.`}
                   </>
                 }
               />
@@ -107,14 +107,13 @@ export default function Home() {
                 torque and keep-out zones. If it breaks a rule, the arm holds still and waits for me. I test the guard with 180,000 random commands, with a simulated arm driven by a deliberately broken planner, and by replaying 34 logged runs.
               </p>
               <p>
-                In November the motor program began checking its next move in a background thread, and gaps in the loop grew to as much as 40.6 ms. The likely cause is that the check and the loop share one Python process.
+                In November&apos;s crack runs the loop kept its 5 ms while the arm moved. In long holds, while a background thread checked the next move, it slowed to about 10 ms a cycle, with gaps of up to 40.6 ms. The likely cause is that the check and the loop share one Python process.
               </p>
               <p>
-                In 7 of 9 full runs the arm found, mapped and traced the crack. One search found nothing, and the
-                program refused one plan before moving.
+                In 7 of 9 full runs the arm found, mapped and traced the crack. One search found nothing, and once the planner would not send the trace because the plate was too far out.
               </p>
             </div>
-            <p className="meta">Python, CAN bus. Senior design, since September 2026. I am the only one working on this arm.</p>
+            <p className="meta">Python, CAN bus. Senior design, since September 2026. I am the only one working on this arm; my teammate is building a second one.</p>
             <p className="links meta-links">
               <Link href={armPage}>Write-up</Link>
               <a href={ARM}>Code</a>

@@ -8,6 +8,7 @@ const description = "This page does not exist on Jangara Bliss's site.";
 export const metadata: Metadata = {
   title: "Page not found",
   description,
+  alternates: {},
   openGraph: { title: "Page not found | Jangara Bliss", description },
   robots: { index: false, follow: true },
 };

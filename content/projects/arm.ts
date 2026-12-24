@@ -121,7 +121,7 @@ export const arm: Project = {
           href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/src/crackvision/smooth_run.py#L462-L471`,
         },
         {
-          label: "The motor loop",
+          label: "One cycle of the motor loop",
           href:
             `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/evidence/operator/lab-session-2026-11-20/runner_snapshot/demo_move.py#L2088-L2139`,
         },
@@ -131,9 +131,10 @@ export const arm: Project = {
       id: "timing",
       heading: "Loop timing",
       body: [
-        "The loop sleeps until the next 5 ms mark, so a median of 5.0 ms says little. The slow cycles matter more. In October's public logs, 346 of 200,630 cycles took between 12.1 and 16.6 ms, about one every three seconds, and none fell between 8.1 and 12.1. The cycle after a slow one was never short, so the time is lost in the cycle's own work and not in a late wake-up. I have not timed the steps separately, so I don't know which one it is. Most of these runs were test motions, before the crack runs.",
-        "The longest gaps came later. In November the arm began checking its next piece of motion while it held still, and on 11 November gaps in those holds reached 27.8 ms, and 40.6 ms in a run with the on-screen viewer on. The check runs in a background thread of the same Python process, and both need Python's interpreter lock. That is the likely cause; the logs don't prove it. Holds with nothing to check stayed under 9 ms, even while the planner was running the vision model. I made the check pause regularly and shortened the interval at which Python switches threads. The longest gap in each crack trace on 21 November was still 24 to 35 ms. A separate process would be the clean fix, and I have not built it.",
-        "If a gap passes 50 ms, the runner stops the task and parks the arm. This is an ordinary Ubuntu workstation, not a real-time system. A late cycle costs little while the arm holds still, because each motor keeps its last position.",
+        "The loop sleeps until the next 5 ms mark, so a median of 5.0 ms says little. The slow cycles matter more. In October's logs, 346 of 200,630 cycles took between 12.1 and 16.6 ms, about one every three seconds, and none fell between 8.1 and 12.1. The cycle after a slow one was never short, so the time is lost while the cycle does its work, not because it woke up late. The operating system interrupting that work would look the same. I have not timed the steps separately, so I don't know the cause.",
+        "The crack runs in November were slower in one phase. In the full runs of 15 November the loop kept its 5 ms while the arm moved, with a p99 of 5.1 to 5.2 ms. In long holds, while the program prepared the next piece of motion, the average cycle was 10 to 11 ms and the p99 21 to 22 ms. Over whole runs on 18 November the p99 was 17 to 18 ms.",
+        "In those holds a background thread checks the next piece. It runs in the same Python process as the loop, and both need Python's interpreter lock. That is the likely cause; the logs don't prove it. In one 9-second hold on 11 November, no gap passed 10 ms for the first 4.7 seconds, with the planner already running the vision model. The long gaps began when the next piece arrived to be checked. I made the check pause regularly and shortened the interval at which Python switches threads. The longest gap in each crack-trace run on 21 November was still 24 to 35 ms. The longest in these logs, 40.6 ms, was in a run with the on-screen viewer on. A separate process would be the clean fix, and I have not built it.",
+        "If a gap passes 50 ms, the runner stops the task and parks the arm. This is an ordinary Ubuntu workstation, not a real-time system. A late cycle costs little while the arm holds still, because each motor keeps its last position. About a third of October's slow cycles came while the arm was following a path, and I have not measured what they cost there.",
       ],
       figure: "loop",
       links: [
@@ -156,7 +157,7 @@ export const arm: Project = {
       heading: "The command guard",
       body: [
         "Every command my programs send goes through a small package, arm_guard, before it reaches the bus. It rejects numbers that are not finite, then checks joint limits, step size, stopping distance, gains and torque, keep-out zones, and how old the last feedback is. A target that breaks a rule is not sent. The guard sends a hold instead and waits for me.",
-        "The rules are pure functions: they touch no clock and no bus, so they are easy to test. One test throws 60,000 random commands at them, three times over with different seeds, and fails if an unsafe one gets through. Another drives a simulated arm from a deliberately broken planner and fails if the arm leaves its limits or enters a keep-out zone by more than 10 mm. A third replays 34 logged runs from the real arm, most of them single-joint moves: 33 must be accepted, and one that went past a joint limit must be refused. The guard costs about 0.55 ms per seven-motor cycle.",
+        "The rules are pure functions: they touch no clock and no bus, so they are easy to test. One test throws 60,000 random commands at the per-joint limits, three times over with different seeds, and fails if an unsafe one gets through. Another drives a simulated arm from a deliberately broken planner and fails if the arm leaves its limits or enters a keep-out zone by more than 10 mm. A third replays 34 logged runs from the real arm, most of them single-joint moves: 33 must be accepted, and one that went past a joint limit must be refused. I measured its cost once, at about 0.55 ms per seven-motor cycle.",
         "What happens after a fault depends on what still works. If the arm can still be controlled, it parks slowly. If the guard tripped, it holds until I say so. If a motor stops answering, the program holds for half a second and switches everything off.",
       ],
       links: [
@@ -178,9 +179,9 @@ export const arm: Project = {
       id: "audit",
       heading: "A 7 cm error in the camera pose",
       body: [
-        "On 11 November the tool passed a median 3.2 and 4.2 mm from the crack in two runs, which looked good. In a third run, planned from higher up, it was 13.9 mm off. I rebuilt each plan from the logs and measured it against the crack's position on the plate. The planned paths were 64 to 87 mm to the side.",
+        "On 11 November the tool passed a median 3.2 and 4.2 mm from the crack in two runs, which looked good. In another run, planned from higher up, it was 13.9 mm off. I rebuilt each plan from the logs and measured it against the crack's position on the plate. The planned paths were 64 to 87 mm to the side.",
         "The model of how the camera is mounted was about 70 mm wrong. A wrong tool point and a tilted approach pushed the other way, so the errors mostly canceled, and from higher up they did not.",
-        "I estimated the camera's pose again from data and added a check that uses only the camera. In the nine full runs after that, seven traced the crack, with a camera-measured median offset of 1.0 to 7.2 mm. In the other two, one search found no crack and the runner refused one plan before moving. The crack's true position here comes from a camera pose I fitted to the same views, so this is a consistency check, not an independent one.",
+        "I estimated the camera's pose again from data and added a check that uses only the camera. In the nine full runs after that, seven traced the crack, with a camera-measured median offset of 1.0 to 7.2 mm. In the other two, one search found no crack, and the planner held back one trace because the plate was too far out. The crack's true position here comes from a camera pose I fitted to the same views, so this is a consistency check, not an independent one.",
       ],
       links: [
         {
@@ -212,7 +213,7 @@ export const arm: Project = {
       label: "Full inspection runs that traced along the crack, 15 to 18 Nov",
       value: "7 of 9",
       detail:
-        "A full run searches for the crack, scans it, plans and traces, from scratch. After I re-estimated the camera's pose from data, 7 of the 9 full runs finished their trace. Of the other two, one found no crack in its search and the runner refused one before sending the trace. In the seven the camera measured a median offset from the crack of 1.0 to 7.2 mm. In one of them the first five camera frames read 20 to 33 mm off, while the tool was still on its way to the start of the crack; after that the largest reading was 7.8 mm. One plate in one position, traced from a hover with no contact. These are counts, not a success rate for cracks in general.",
+        "A full run searches for the crack, scans it, plans and traces, from scratch. After I re-estimated the camera's pose from data, 7 of the 9 full runs finished their trace. Of the other two, one found no crack in its search, and in one the planner did not send the trace, because the plate was too far out for the arm's torque limit. In the seven the camera measured a median offset from the crack of 1.0 to 7.2 mm. In all seven, the first three to five camera frames read 13 to 33 mm off, while the tool was still on its way to the start of the crack. After that the largest reading in a run was 4 to 12 mm. One plate, moved by a few centimeters between some runs, traced from a hover with no contact. These are counts, not a success rate for cracks in general.",
       where: "hardware",
       source: {
         label: "Session record, 15 Nov",
@@ -227,7 +228,7 @@ export const arm: Project = {
       label: "Crack-trace runs that executed their trace, 21 Nov",
       value: "27 of 29",
       detail:
-        "A separate count from the 21 Nov session. The runner refused the other two runs when its 30-second pre-trace check did not finish. Same plate, same position, traced from a hover with no contact.",
+        "A separate count from the 21 Nov session. The runner refused the other two runs when its 30-second pre-trace check did not finish. The same plate, taped in one place for the session, traced from a hover with no contact.",
       where: "hardware",
       source: {
         label: "Session record, 21 Nov",
@@ -235,10 +236,10 @@ export const arm: Project = {
       },
     },
     {
-      label: "Period of the control loop, October 2026: every seven-motor run log in the public repository",
+      label: "Period of the control loop, October 2026: the 13 whole-arm run logs in the public repository",
       value: "5.1 ms at p99, 16.6 ms worst",
       detail:
-        "13 runs from 17 to 30 October, 200,630 cycles, mostly test motions. Median 5.0 ms, p99.9 12.9 ms. Computed from the time column of the logs, which is exact to 0.1 ms.",
+        "Runs from 17 to 30 October, 200,630 cycles, mostly test motions; single-joint tests are left out. Median 5.0 ms, p99.9 12.9 ms. Computed from the time column of the logs, which is exact to 0.1 ms.",
       where: "hardware",
       source: {
         label: "Run logs",
@@ -246,18 +247,18 @@ export const arm: Project = {
       },
     },
     {
-      label: "Longest gaps of the control loop, November 2026",
-      value: "up to 40.6 ms",
+      label: "Period of the control loop in the full crack runs, November 2026",
+      value: "5.2 ms at p99 moving, 22 ms in long holds",
       detail:
-        "On 11 November, runs that were not split into pieces had a p99 of 5.1 to 5.4 ms and worst cycles of 13 to 17 ms. The long gaps came in runs sent in pieces, while the arm held still. The raw November logs are in my private working repository; the linked records are public.",
+        "Runs of 15 November. Moving: mean 5.02 ms, p99 5.1 to 5.2 ms, worst 15 to 20 ms. Holding for more than 1.5 seconds: mean 10.1 to 11.3 ms, p99 21 to 22 ms, worst 24 to 32 ms. Over whole runs on 18 November the p99 was 16.9 to 18.2 ms. The longest gap in the November logs was 40.6 ms, on 11 November with the on-screen viewer on. The raw November logs are in my private working repository; the linked records are public.",
       where: "hardware",
       source: {
-        label: "Log analysis",
-        href: `${ARM}/blob/main/evidence/operator/smooth-run-2026-11-11/log_analysis_2026-11-12/README.md`,
+        label: "Timing by phase",
+        href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/docs/motion/CONTROL_RESEARCH_2026-11-17.md#L136-L147`,
       },
       source2: {
-        label: "Session record, 21 Nov",
-        href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-20/README.md`,
+        label: "18 Nov, per run",
+        href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/evidence/operator/lab-session-2026-11-18/analysis/after_all.txt`,
       },
     },
     {
@@ -314,7 +315,7 @@ export const arm: Project = {
       label: "Share of the remaining tracking error that repeats from run to run (offline analysis)",
       value: "77 to 88%",
       detail:
-        "Same 21 Nov session, two test curves, 10 runs each with the friction model (2.35 and 2.51 mm rms). 77 to 88% of the remaining mean-squared error repeated from run to run: error that a better model or a learned correction could, in principle, remove. This is an offline analysis of the logs and a ceiling for a repeated path, not something a controller achieved. No learned controller has run on the arm. The analysis code is in my private working repository.",
+        "Same 21 Nov session, two test curves, 10 runs each with the friction model (2.35 and 2.51 mm rms). 77 to 88% of the remaining mean-squared error repeated from run to run: error that a better model or a learned correction could, in principle, remove. This is an offline analysis of the logs and a ceiling for a repeated path, not something a controller achieved. No learned controller has run on the arm. The analysis and its result are in my private working repository.",
       where: "hardware",
       source: {
         label: "Per-run table, 21 Nov",
@@ -333,7 +334,7 @@ export const arm: Project = {
   limits: [
     "One 3D-printed plate on a bench. No concrete and no bridge. The tool hovers above the plate and does not touch it.",
     "If the program dies, the motors keep following their last command until someone cuts the power. They have no timeout set, and the guard runs in the same process.",
-    "Code that calls the motor maker's C library directly would go around the guard.",
+    "Code that calls the motor library's C interface directly would go around the guard.",
     "Every tracking number here is encoder-based. None of them is distance from the crack.",
     "The camera read the tool about 6 mm to the side of the crack's centerline on 21 Nov with the friction model, and 3.7 mm with the earlier feed-forward. The cause is not verified.",
     "The nine friction-model traces and the three earlier-feed-forward traces ran in separate blocks of the 21 Nov session, in random order within each block. They were not interleaved. The motors also warmed up during the session (rotors at 23 to 36 °C through run 21, up to 44 °C in the later trace and path runs), and the three earlier-feed-forward traces came late, so the two sets differ in temperature too.",
@@ -344,7 +345,7 @@ export const arm: Project = {
   credit: [
     "Senior design at Fort Lewis College, advised by Dr. Yiyan Li. I work in a two-person team inside a larger senior-design group. My teammate is building a second arm from scratch. I am the only person working on this arm.",
     "The arm (Seeed Studio reBot B601-DM), its Damiao motors and the Intel RealSense D405 camera are commercial products. The crack-segmentation weights are the public OpenCrack nnU-Net, used as released; I did not train them.",
-    "The motor maker's library sends the CAN messages, through a USB-to-CAN adapter. I built what decides and checks each command.",
+    "The open-source motorbridge library sends the CAN messages, through a USB-to-CAN adapter. I built what decides and checks each command.",
   ],
   seoDescription:
     "Python software for a seven-motor robot arm: a 200 Hz control loop with its timing distribution, a guard that checks every command, and a planner that finds, maps and traces a 3D-printed crack.",

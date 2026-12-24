@@ -51,7 +51,7 @@ function LoopTiming() {
     <>
       <LoopHistogram
         wide={[824, 280]}
-        caption="Every seven-motor run log from October 2026 in the public repository. The bars are 0.5 ms wide."
+        caption="The 13 whole-arm runs from October 2026 in the public repository; single-joint tests are left out. Two runs are from before the guard was added, and sending motion in pieces came in November. The bars are 0.5 ms wide."
       />
       <table className="data percentiles">
         <caption className="vh">Loop period, October 2026</caption>
@@ -92,7 +92,7 @@ const figures: Record<FigureName, React.ReactNode> = {
   ),
   "relay-flow": (
     <Flow
-      caption="One round trip. The laptop asks for a new answer every 0.4 seconds."
+      caption="One round trip. The laptop sends a frame and reads the latest command every 0.4 seconds. The model picks a new move when the last one is done."
       steps={[
         { title: "Robot", text: "Serves its newest camera frame.", passes: "JPEG" },
         { title: "Laptop", text: "Keeps only the latest frame and the latest command.", passes: "TCP, JPEG and JSON" },

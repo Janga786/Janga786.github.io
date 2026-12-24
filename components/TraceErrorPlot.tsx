@@ -107,7 +107,7 @@ export function TraceErrorPlot() {
           </svg>
         </div>
       ))}
-      <svg viewBox={`0 0 ${W} 18`} className="chart" aria-hidden="true">
+      <svg viewBox={`0 0 ${W} 18`} className="chart ticks" aria-hidden="true">
         {ticks.map((t) => (
           <text key={t} x={x(t)} y="13" textAnchor="middle" className="tick">
             {t === MAX_MM ? `${t} mm` : t}
@@ -117,7 +117,7 @@ export function TraceErrorPlot() {
       <figcaption>
         On the arm, 21 Nov 2026, rms per trace, computed from the joint encoders. Dashed line: mean of the row. The nine
         friction-model traces (runs 12 to 32) and the three earlier ones (runs 36, 37 and 46) ran in separate blocks of
-        one session. Five more friction-model traces spread through the session read 1.80 to 2.59 mm.{" "}
+        one session. Five reference runs spread through the session read 1.80 to 2.59 mm.{" "}
         <a href={SOURCE}>Per-run table</a>.
       </figcaption>
     </figure>

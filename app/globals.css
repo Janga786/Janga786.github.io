@@ -126,6 +126,7 @@ figcaption,
   color: var(--muted);
 }
 figcaption {
+  max-width: 600px;
   margin-top: 8px;
 }
 .fig-title {
@@ -193,6 +194,7 @@ figcaption {
   color: var(--muted);
 }
 .toggle {
+  flex: none;
   width: 32px;
   height: 32px;
   display: inline-flex;
@@ -641,6 +643,9 @@ figcaption {
   fill: var(--muted);
   font-size: 12px;
 }
+.chart.ticks .tick {
+  font-size: 10px;
+}
 .chart .gridline {
   stroke: var(--rule);
 }
@@ -806,8 +811,11 @@ figcaption {
   .grid-table td:empty {
     display: none;
   }
+}
+@media (max-width: 1000px) {
   .flow {
     flex-direction: column;
+    max-width: 440px;
   }
   .flow .arrow {
     flex: none;
@@ -821,11 +829,23 @@ figcaption {
   display: none;
 }
 @media (max-width: 600px) {
+  .chart.ticks .tick {
+    font-size: 14.5px;
+  }
   .wide-only {
     display: none;
   }
   .narrow-only {
     display: block;
+  }
+}
+@media (max-width: 359px) {
+  .top .wrap,
+  .top ul {
+    gap: 10px;
+  }
+  .top .wrap {
+    font-size: 14px;
   }
 }
 @media print {
