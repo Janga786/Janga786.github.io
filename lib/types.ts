@@ -1,13 +1,7 @@
-/**
- * Shared content types. Everything rendered on the site comes from /content
- * through these types.
- */
+/** Content types. Everything on the site comes from /content through these. */
 
-/** Where a result ran. Shown as a tag next to every result and figure. */
+/** Where a result was obtained. Shown under every value in a results table. */
 export type Where = "hardware" | "simulation" | "coursework" | "software";
-
-/** Home and index grouping, in display order. */
-export type ProjectGroup = "robots" | "hardware" | "simulation" | "more";
 
 export interface SourceLink {
   label: string;
@@ -40,48 +34,44 @@ export interface MediaItem {
   alt: string;
   /** States exactly what is shown, with the same caveats as the text. */
   caption: string;
-  where?: Where;
 }
 
-/** A titled block inside a project page (used by the hardware page). */
-export interface ProjectSection {
+/** Charts and diagrams that a story section can show. */
+export type FigureName = "arm-flow" | "loop" | "trace-error" | "benchmark-runs" | "relay-flow" | "sampler-flow";
+
+/** One titled part of a project page. */
+export interface StorySection {
+  /** Anchor. Some are linked from older pages, so keep them stable. */
   id: string;
   heading: string;
-  where: Where[];
-  /** Course or context line under the heading. */
+  /** Course or context, under the heading. */
   context?: string;
   body: string[];
-  results?: ResultRow[];
+  list?: string[];
+  figure?: FigureName;
   media?: MediaItem[];
-  limits?: string[];
   links?: SourceLink[];
 }
 
 export interface Project {
   slug: string;
   title: string;
-  shortTitle: string;
-  group: ProjectGroup;
-  where: Where[];
   dateLabel: string;
-  /** One or two sentences: what it is and the result. Used on cards. */
+  role: string;
+  stack: string;
+  /** One or two sentences under the title. */
   summary: string;
-  /** Opening paragraphs on the project page. */
-  lead: string[];
+  code: SourceLink[];
+  /** The first media item is shown under the header. */
+  media: MediaItem[];
+  story: StorySection[];
   results: ResultRow[];
   /** Measurements behind the main results, shown in a second table. */
   supporting?: ResultRow[];
-  did: string[];
   limits: string[];
-  /** Team, advisor, upstream systems. */
+  /** Team, advisor, other people's work. */
   credit: string[];
-  media: MediaItem[];
-  sections?: ProjectSection[];
-  links: SourceLink[];
-  /** Card image (falls back to the first media item's image or poster). */
-  cardImage?: { src: string; width: number; height: number; alt: string };
   seoDescription: string;
-  sortOrder: number;
 }
 
 export interface WritingItem {
@@ -89,7 +79,6 @@ export interface WritingItem {
   title: string;
   typeLabel: string;
   summary: string;
-  status: string;
   link: string;
   dateLabel: string;
 }
@@ -99,30 +88,17 @@ export interface NavItem {
   href: string;
 }
 
-export interface SocialLink {
-  label: string;
-  href: string;
-  kind: "github" | "linkedin" | "email";
-}
-
 export interface ExperienceItem {
   title: string;
   organization: string;
   dateLabel: string;
+  /** For the home page: one short line. */
+  short: string;
   summary: string;
-  href?: string;
+  href: string;
 }
 
 export interface SkillGroup {
   title: string;
   items: string;
-}
-
-export interface HeadlineResult {
-  value: string;
-  /** Small text before the value, e.g. "under 1% to". */
-  prefix?: string;
-  text: string;
-  where: Where;
-  href: string;
 }

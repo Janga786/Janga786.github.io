@@ -14,7 +14,7 @@ const rows: { name: string; note: string; color: string; traces: Trace[] }[] = [
   {
     name: "Fitted friction model",
     note: "9 traces, mean 2.0 mm rms",
-    color: "var(--series-1)",
+    color: "var(--mark)",
     traces: [
       { run: 12, mm: 2.19 },
       { run: 14, mm: 1.87 },
@@ -30,7 +30,7 @@ const rows: { name: string; note: string; color: string; traces: Trace[] }[] = [
   {
     name: "Earlier feed-forward",
     note: "3 traces, mean 4.8 mm rms",
-    color: "var(--series-2)",
+    color: "var(--mark-2)",
     traces: [
       { run: 36, mm: 4.52 },
       { run: 37, mm: 4.93 },
@@ -72,109 +72,53 @@ export function TraceErrorPlot() {
   const ticks = Array.from({ length: MAX_MM + 1 }, (_, i) => i);
 
   return (
-    <figure className="grid items-start gap-x-8 gap-y-3 lg:grid-cols-[minmax(0,36rem)_1fr]">
-      <div className="card p-5 sm:p-6">
-        <p className="font-medium text-fg">Tracking error on the crack trace, one dot per trace</p>
-        <p className="mt-1 text-sm text-muted">
-          Real arm, 21 Nov 2026. Millimeters rms, computed from the joint encoders. Lower is better.
-        </p>
-
-        <div className="mt-5 space-y-4">
-          {rows.map((row) => (
-            <div key={row.name}>
-              <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
-                <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" className="self-center">
-                  <circle cx="5" cy="5" r="5" fill={row.color} />
-                </svg>
-                <span className="font-medium text-fg">{row.name}</span>
-                <span className="text-muted">{row.note}</span>
-              </p>
-              <svg
-                viewBox={`0 0 ${W} ${H}`}
-                role="img"
-                aria-label={`${row.name}: ${row.traces.length} traces between ${Math.min(
-                  ...row.traces.map((t) => t.mm),
-                ).toFixed(2)} and ${Math.max(...row.traces.map((t) => t.mm)).toFixed(2)} mm rms.`}
-                className="mt-1 block h-auto w-full"
-              >
-                {ticks.map((t) => (
-                  <line key={t} x1={x(t)} x2={x(t)} y1="0" y2={H} stroke="var(--line)" strokeWidth="1" />
-                ))}
-                <line
-                  x1={x(mean(row.traces))}
-                  x2={x(mean(row.traces))}
-                  y1="6"
-                  y2={H - 6}
-                  stroke="var(--muted)"
-                  strokeWidth="1.5"
-                  strokeDasharray="3 3"
-                />
-                {swarm(row.traces).map(({ cx, cy, t }) => (
-                  <circle key={t.run} cx={cx} cy={cy} r={R} fill={row.color} stroke="var(--card)" strokeWidth="2">
-                    <title>{`Run ${t.run}: ${t.mm.toFixed(2)} mm rms`}</title>
-                  </circle>
-                ))}
-              </svg>
-            </div>
-          ))}
+    <figure style={{ maxWidth: 560 }}>
+      <p className="fig-title">Distance between planned and measured gripper position, one dot per trace</p>
+      {rows.map((row) => (
+        <div key={row.name}>
+          <p className="small" style={{ marginTop: 12 }}>
+            {row.name}: {row.note}
+          </p>
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            role="img"
+            className="chart"
+            aria-label={`${row.name}: ${row.traces.length} traces between ${Math.min(
+              ...row.traces.map((t) => t.mm),
+            ).toFixed(2)} and ${Math.max(...row.traces.map((t) => t.mm)).toFixed(2)} mm rms.`}
+          >
+            {ticks.map((t) => (
+              <line key={t} x1={x(t)} x2={x(t)} y1="0" y2={H} className="gridline" />
+            ))}
+            <line
+              x1={x(mean(row.traces))}
+              x2={x(mean(row.traces))}
+              y1="6"
+              y2={H - 6}
+              stroke="var(--muted)"
+              strokeWidth="1.5"
+              strokeDasharray="3 3"
+            />
+            {swarm(row.traces).map(({ cx, cy, t }) => (
+              <circle key={t.run} cx={cx} cy={cy} r={R} fill={row.color} stroke="var(--bg)" strokeWidth="2">
+                <title>{`Run ${t.run}: ${t.mm.toFixed(2)} mm rms`}</title>
+              </circle>
+            ))}
+          </svg>
         </div>
-
-        <div aria-hidden="true" className="num relative mt-1 h-5 text-xs text-faint">
-          {ticks.map((t) => (
-            <span
-              key={t}
-              className="absolute -translate-x-1/2"
-              style={{ left: `${(x(t) / W) * 100}%` }}
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-        <p className="mt-1 text-center text-xs text-faint">
-          gripper position error from the joint encoders, mm rms (dashed line: mean of the row)
-        </p>
-
-        <details className="mt-4 text-sm">
-          <summary className="link inline-block cursor-pointer py-1">Show the twelve values as a table</summary>
-          <div className="mt-3 overflow-x-auto">
-            <table className="num w-full min-w-[20rem] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-line text-muted">
-                  <th scope="col" className="py-1.5 pr-4 font-normal">
-                    Feed-forward
-                  </th>
-                  <th scope="col" className="py-1.5 pr-4 font-normal">
-                    Run
-                  </th>
-                  <th scope="col" className="py-1.5 font-normal">
-                    mm rms
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.flatMap((row) =>
-                  row.traces.map((t) => (
-                    <tr key={t.run} className="border-b border-line last:border-b-0">
-                      <td className="py-1.5 pr-4 text-muted">{row.name}</td>
-                      <td className="py-1.5 pr-4">{t.run}</td>
-                      <td className="py-1.5">{t.mm.toFixed(2)}</td>
-                    </tr>
-                  )),
-                )}
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </div>
-      <figcaption className="text-sm leading-relaxed text-muted lg:pt-1 lg:text-base lg:leading-relaxed">
-        Each dot is one trace of the same crack, detected and planned again on every run. The nine
-        friction-model traces (runs 12 to 32) and the three earlier-feed-forward traces (runs 36, 37 and 46)
-        ran in separate blocks of the 21 Nov session, in random order within each block. Five more
-        friction-model reference traces spread through the session read 1.80 to 2.59 mm. Dots are spread
-        vertically only so they do not overlap. This is joint tracking, not distance from the crack.{" "}
-        <a href={SOURCE} className="link">
-          Per-run table
-        </a>
+      ))}
+      <svg viewBox={`0 0 ${W} 18`} className="chart" aria-hidden="true">
+        {ticks.map((t) => (
+          <text key={t} x={x(t)} y="13" textAnchor="middle" className="tick">
+            {t === MAX_MM ? `${t} mm` : t}
+          </text>
+        ))}
+      </svg>
+      <figcaption>
+        On the arm, 21 Nov 2026, rms per trace, computed from the joint encoders. Dashed line: mean of the row. The nine
+        friction-model traces (runs 12 to 32) and the three earlier ones (runs 36, 37 and 46) ran in separate blocks of
+        one session. Five more friction-model traces spread through the session read 1.80 to 2.59 mm.{" "}
+        <a href={SOURCE}>Per-run table</a>.
       </figcaption>
     </figure>
   );

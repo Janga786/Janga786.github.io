@@ -1,0 +1,155 @@
+{
+ "commit": "32eda02df0a34044dbf669a5047dca457a55bc93",
+ "cycles": 200630,
+ "median": 5.0,
+ "p99": 5.1,
+ "p999": 12.9,
+ "max": 16.6,
+ "atMost6ms": 200113,
+ "over10ms": 346,
+ "bins": [
+  [
+   4.0,
+   1
+  ],
+  [
+   4.5,
+   1
+  ],
+  [
+   5.0,
+   199703
+  ],
+  [
+   5.5,
+   363
+  ],
+  [
+   6.0,
+   71
+  ],
+  [
+   6.5,
+   68
+  ],
+  [
+   7.0,
+   56
+  ],
+  [
+   7.5,
+   15
+  ],
+  [
+   8.0,
+   6
+  ],
+  [
+   12.0,
+   2
+  ],
+  [
+   12.5,
+   101
+  ],
+  [
+   13.0,
+   153
+  ],
+  [
+   13.5,
+   44
+  ],
+  [
+   14.0,
+   21
+  ],
+  [
+   14.5,
+   5
+  ],
+  [
+   15.0,
+   9
+  ],
+  [
+   15.5,
+   8
+  ],
+  [
+   16.0,
+   2
+  ],
+  [
+   16.5,
+   1
+  ]
+ ],
+ "runs": [
+  {
+   "log": "evidence/operator/controller-tuning-2026-10/runs/demo_show_20261017T195627Z.csv",
+   "cycles": 14952,
+   "max": 15.0
+  },
+  {
+   "log": "evidence/operator/controller-tuning-2026-10/runs/demo_wave_20261017T194533Z.csv",
+   "cycles": 12983,
+   "max": 15.3
+  },
+  {
+   "log": "evidence/operator/first-crack-run-2026-10-30/runner_runs/traj_scan_20261030T190026Z.csv",
+   "cycles": 3592,
+   "max": 14.2
+  },
+  {
+   "log": "evidence/operator/first-crack-run-2026-10-30/runner_runs/traj_search_20261030T185643Z.csv",
+   "cycles": 37066,
+   "max": 16.6
+  },
+  {
+   "log": "evidence/operator/first-guarded-run-2026-10-22/traj_smoke_raise_20261022T190924Z.csv",
+   "cycles": 15696,
+   "max": 15.3
+  },
+  {
+   "log": "evidence/operator/first-guarded-run-2026-10-22/traj_smoke_raise_20261022T192035Z.csv",
+   "cycles": 13634,
+   "max": 15.1
+  },
+  {
+   "log": "evidence/operator/powered-show-runs-2026-10-23_25/runs/traj_box_20261025T215102Z.csv.gz",
+   "cycles": 14714,
+   "max": 15.5
+  },
+  {
+   "log": "evidence/operator/powered-show-runs-2026-10-23_25/runs/traj_figure8_20261023T204705Z.csv.gz",
+   "cycles": 11518,
+   "max": 15.4
+  },
+  {
+   "log": "evidence/operator/powered-show-runs-2026-10-23_25/runs/traj_figure8_20261023T204854Z.csv.gz",
+   "cycles": 8277,
+   "max": 14.8
+  },
+  {
+   "log": "evidence/operator/powered-show-runs-2026-10-23_25/runs/traj_heart_20261023T205033Z.csv.gz",
+   "cycles": 11786,
+   "max": 13.9
+  },
+  {
+   "log": "evidence/operator/powered-show-runs-2026-10-23_25/runs/traj_heart_20261023T205318Z.csv.gz",
+   "cycles": 11430,
+   "max": 14.6
+  },
+  {
+   "log": "evidence/operator/powered-show-runs-2026-10-23_25/runs/traj_heart_20261025T214843Z.csv.gz",
+   "cycles": 12815,
+   "max": 16.1
+  },
+  {
+   "log": "evidence/operator/powered-show-runs-2026-10-23_25/runs/traj_showreel_20261025T213800Z.csv.gz",
+   "cycles": 32167,
+   "max": 15.5
+  }
+ ]
+}

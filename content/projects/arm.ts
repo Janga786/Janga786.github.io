@@ -1,0 +1,351 @@
+import type { Project } from "@/lib/types";
+import { GH, ARM } from "@/content/repos";
+
+export const arm: Project = {
+  slug: "rebot-crack-inspection",
+  title: "Robot arm runtime",
+  dateLabel: "September 2026 to present",
+  role:
+    "Senior design at Fort Lewis College. All the work on this arm is mine; a teammate is building a second one.",
+  stack: "Python, CAN bus, Linux. A pretrained vision model on the GPU.",
+  summary:
+    "The Python software that drives a seven-motor robot arm. One program plans, another commands the motors 200 times a second and checks every command first. Together they find a 3D-printed crack with a wrist camera, map it and trace it. 7 of 9 full runs finished.",
+  code: [
+    { label: "Repository", href: ARM },
+    {
+      label: "The guard",
+      href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/packages/arm_guard/src/arm_guard/core.py`,
+    },
+    {
+      label: "Its random tests",
+      href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/packages/arm_guard/tests/test_fuzz.py`,
+    },
+  ],
+  media: [
+    {
+      kind: "image",
+      src: "/media/arm-wrist-over-plate.webp",
+      srcSmall: "/media/arm-wrist-over-plate-800.webp",
+      width: 1280,
+      height: 720,
+      alt:
+        "Close view of the arm's wrist: a black camera housing and a green gripper hovering a few centimeters above a gray plate with a crack-shaped groove.",
+      caption: "The wrist camera and gripper over the 3D-printed crack plate.",
+    },
+    {
+      kind: "video",
+      src: "/media/arm-inspection-run.mp4",
+      seconds: 50,
+      poster: "/media/arm-inspection-run-poster.webp",
+      width: 1280,
+      height: 720,
+      alt:
+        "Replay of an inspection run: three wrist-camera views with the crack highlighted, a 3D view of the arm planning its path, the trace along the crack with distance readouts, and a results summary.",
+      caption:
+        "Replay of one full run on the real arm (15 Nov 2026), built from the arm's own camera frames and logs. The 3D arm is drawn from logged joint data; it is not footage. The on-screen numbers are from that single run, which used the earlier feed-forward. The 21 Nov session figures are in the table above.",
+    },
+    {
+      kind: "image",
+      src: "/media/arm-lab.webp",
+      srcSmall: "/media/arm-lab-800.webp",
+      width: 1600,
+      height: 900,
+      alt:
+        "A black and silver robot arm with green printed parts, raised on a lab bench, with a small depth camera mounted above its gripper.",
+      caption: "The arm in the lab, with the depth camera mounted on the wrist above the gripper.",
+    },
+    {
+      kind: "video",
+      src: "/media/arm-over-plate.mp4",
+      seconds: 19,
+      poster: "/media/arm-over-plate-poster.webp",
+      width: 512,
+      height: 288,
+      alt:
+        "Short phone clip of the arm holding its wrist camera over the crack plate from several angles, then folding back.",
+      caption:
+        "Phone clip of the arm at the crack plate: the wrist camera hovers over the plate, seen from a few angles, then the arm folds back to rest. Low resolution, with cuts.",
+    },
+    {
+      kind: "image",
+      src: "/media/arm-wrist-camera.webp",
+      srcSmall: "/media/arm-wrist-camera-800.webp",
+      width: 1600,
+      height: 1200,
+      alt:
+        "A small stereo depth camera in a black 3D-printed bracket on the arm's wrist, with a blue USB cable attached.",
+      caption: "The wrist depth camera (Intel RealSense D405) in its printed bracket.",
+    },
+    {
+      kind: "video",
+      src: "/media/rebot-trajectory-live.mp4",
+      seconds: 39,
+      poster: "/media/rebot-trajectory-live-poster.webp",
+      width: 1280,
+      height: 720,
+      alt: "The arm moving from a folded pose up through raised and tilted poses on the bench.",
+      caption: "The arm under commanded motion, October 2026. No crack plate in this clip.",
+    },
+    {
+      kind: "video",
+      src: "/media/rebot-kinematics-live.mp4",
+      seconds: 102,
+      poster: "/media/rebot-kinematics-live-poster.webp",
+      width: 540,
+      height: 960,
+      alt: "The arm rising from a folded pose and sweeping its wrist and gripper through a sequence of poses.",
+      caption:
+        "Kinematics check on the arm, October 2026: a sequence of commanded poses. No crack plate in this clip.",
+    },
+  ],
+  story: [
+    {
+      id: "job",
+      heading: "The job",
+      body: [
+        "The arm is a commercial one with six joints and a gripper. Each of its seven motors has its own driver, which holds the position it was last given. My program has to give every motor a new command every 5 ms: a position, a speed, two gains and a torque. A wrong command moves a real arm, and a missing one leaves the motors following the last.",
+        "On top of that is the task: find a crack in the wrist camera's image, turn it into a path in 3D, and follow that path from just above the plate.",
+      ],
+    },
+    {
+      id: "processes",
+      heading: "Two programs with a file between them",
+      body: [
+        "Planning and motor control run as separate processes. The planner takes camera frames, runs the crack model on the GPU and writes the next piece of motion to a file. It writes to a temporary file and then renames it, so the runner never reads half a file. The runner checks the piece and answers accepted or refused. If the vision code stalls or crashes, the motor loop keeps running.",
+        "The runner also refuses to start if the motor library is the wrong version, the guard is not loaded, the port is busy or the arm is not in its folded rest position.",
+      ],
+      figure: "arm-flow",
+      links: [
+        {
+          label: "The file hand-off in the planner",
+          href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/src/crackvision/smooth_run.py#L462-L471`,
+        },
+        {
+          label: "The motor loop",
+          href:
+            `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/evidence/operator/lab-session-2026-11-20/runner_snapshot/demo_move.py#L2088-L2139`,
+        },
+      ],
+    },
+    {
+      id: "timing",
+      heading: "How steady the loop is",
+      body: [
+        "The loop sleeps until the next 5 ms mark, so a median of 5.0 ms says little. The slow cycles matter more. In October's public logs, 346 of 200,630 cycles took between 12.1 and 16.6 ms, about one every three seconds, and none fell between 8.1 and 12.1. The cycle after a slow one was never short, so the time is lost in the cycle's own work and not in a late wake-up. I have not timed the steps separately, so I don't know which one it is. Most of these runs were test motions, before the crack runs.",
+        "The longest gaps came later. In November the arm began checking its next piece of motion while it held still, and on 11 November gaps in those holds reached 27.8 ms, and 40.6 ms in a run with the on-screen viewer on. The check runs in a background thread of the same Python process, and both need Python's interpreter lock. That is the likely cause; the logs don't prove it. Holds with nothing to check stayed under 9 ms, even while the planner was running the vision model. I made the check pause regularly and shortened the interval at which Python switches threads. The longest gap in each crack trace on 21 November was still 24 to 35 ms. A separate process would be the clean fix, and I have not built it.",
+        "If a gap passes 50 ms, the runner stops the task and parks the arm. This is an ordinary Ubuntu workstation, not a real-time system. A late cycle costs little while the arm holds still, because each motor keeps its last position.",
+      ],
+      figure: "loop",
+      links: [
+        {
+          label: "The run logs",
+          href: `${ARM}/tree/32eda02df0a34044dbf669a5047dca457a55bc93/evidence/operator`,
+        },
+        {
+          label: "The script behind this chart",
+          href: `${GH}/Janga786.github.io/blob/main/scripts/loop_timing.py`,
+        },
+        {
+          label: "November timing analysis",
+          href: `${ARM}/blob/main/evidence/operator/smooth-run-2026-11-11/log_analysis_2026-11-12/README.md`,
+        },
+      ],
+    },
+    {
+      id: "guard",
+      heading: "A check in front of every command",
+      body: [
+        "Every motor command goes through a small package, arm_guard, before it reaches the bus. It rejects numbers that are not finite, then checks joint limits, step size, stopping distance, gains and torque, keep-out zones, and how old the last feedback is. A target that breaks a rule is not sent. The guard sends a hold instead and waits for me.",
+        "The rules are pure functions: they touch no clock and no bus, so they are easy to test. The tests throw 60,000 random commands at them three times over with different seeds, and replay 34 logged runs from the real arm. The first kind fails if an unsafe command gets through. The second fails if safe motion is refused. The guard costs about 0.55 ms per seven-motor cycle.",
+        "What happens after a fault depends on what still works. If the arm can still be controlled, it parks slowly. If the guard tripped, it holds until I say so. If a motor stops answering, the program holds for half a second and switches everything off.",
+      ],
+      links: [
+        {
+          label: "The rules",
+          href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/packages/arm_guard/src/arm_guard/core.py`,
+        },
+        {
+          label: "Random tests",
+          href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/packages/arm_guard/tests/test_fuzz.py`,
+        },
+        {
+          label: "Replay tests",
+          href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/packages/arm_guard/tests/test_replay.py`,
+        },
+      ],
+    },
+    {
+      id: "audit",
+      heading: "A 7 cm planning error that looked fine",
+      body: [
+        "On 11 November the tool passed a median 3.2 and 4.2 mm from the crack in two runs, which looked good. In a third run, planned from higher up, it was 13.9 mm off. I rebuilt each plan from the logs and measured it against the crack's position on the plate. The planned paths were 64 to 87 mm to the side.",
+        "The model of how the camera is mounted was about 70 mm wrong. A wrong tool point and a tilted approach pushed the other way, so the errors mostly canceled, and from higher up they did not.",
+        "I estimated the camera's pose again from data and added a check that uses only the camera. In the nine full runs after that, seven traced the crack, with a camera-measured median offset of 1.0 to 7.2 mm. In the other two, one search found no crack and the runner refused one plan before moving. The crack's true position here comes from a camera pose I fitted to the same views, so this is a consistency check, not an independent one.",
+      ],
+      links: [
+        {
+          label: "The audit",
+          href:
+            `${ARM}/blob/main/evidence/operator/smooth-run-2026-11-11/trace_accuracy_audit_2026-11-12/README.md`,
+        },
+      ],
+    },
+    {
+      id: "friction",
+      heading: "Following the path more closely",
+      body: [
+        "The gripper lagged behind its planned path because the motors were fighting gravity and friction. I fit a model of both to 16 logged runs and added its torque to each command. On 21 November, nine traces with it averaged 2.0 mm rms, against 4.8 mm over three traces with my earlier version.",
+        "That is the distance between where the gripper should be and where the joint encoders put it. It is not the distance to the crack. The camera read that at about 6 mm with the new model and 3.7 mm with the earlier one, and I have not verified why.",
+      ],
+      figure: "trace-error",
+    },
+    {
+      id: "filter",
+      heading: "A filter that only watches",
+      body: [
+        "A small Kalman filter combines the camera with the joint encoders to estimate how far the tool is from the crack, and rejects outlier readings. It has run live, but its estimates are only logged. Nothing it computes moves the arm.",
+      ],
+    },
+  ],
+  results: [
+    {
+      label: "Full inspection runs that traced along the crack, 15 to 18 Nov",
+      value: "7 of 9",
+      detail:
+        "A full run searches for the crack, scans it, plans and traces, from scratch. After I re-estimated the camera's pose from data, 7 of the 9 full runs finished their trace. Of the other two, one found no crack in its search and the runner refused one before sending the trace. In the seven the camera measured a median offset from the crack of 1.0 to 7.2 mm. In one of them the first five camera frames read 20 to 33 mm off, while the tool was still on its way to the start of the crack; after that the largest reading was 7.8 mm. One plate in one position, traced from a hover with no contact. These are counts, not a success rate for cracks in general.",
+      where: "hardware",
+      source: {
+        label: "Session record, 15 Nov",
+        href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-15/README.md`,
+      },
+      source2: {
+        label: "Session record, 18 Nov",
+        href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-18/README.md`,
+      },
+    },
+    {
+      label: "Crack-trace runs that executed their trace, 21 Nov",
+      value: "27 of 29",
+      detail:
+        "A separate count from the 21 Nov session. The runner refused the other two runs when its 30-second pre-trace check did not finish. Same plate, same position, traced from a hover with no contact.",
+      where: "hardware",
+      source: {
+        label: "Session record, 21 Nov",
+        href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-20/README.md`,
+      },
+    },
+    {
+      label: "Period of the control loop, October 2026: every seven-motor run log in the public repository",
+      value: "5.1 ms at p99, 16.6 ms worst",
+      detail:
+        "13 runs from 17 to 30 October, 200,630 cycles. Median 5.0 ms, p99.9 12.9 ms. 346 cycles took more than 10 ms; the cause is not found. Computed from the time column of the logs, which is exact to 0.1 ms.",
+      where: "hardware",
+      source: {
+        label: "Run logs",
+        href: `${ARM}/tree/32eda02df0a34044dbf669a5047dca457a55bc93/evidence/operator`,
+      },
+    },
+    {
+      label: "Longest gaps of the control loop, November 2026",
+      value: "up to 40.6 ms",
+      detail:
+        "On 11 November, runs without a chain of motion pieces had a p99 of 5.1 to 5.4 ms and worst cycles of 13 to 17 ms. Chained runs had longer gaps while holding still: 27.8 ms, and 40.6 ms in a run with the on-screen viewer on. On 21 November the longest gap in each crack-trace run was 24 to 35 ms. The raw November logs are in my private working repository; the linked records are public.",
+      where: "hardware",
+      source: {
+        label: "Log analysis",
+        href: `${ARM}/blob/main/evidence/operator/smooth-run-2026-11-11/log_analysis_2026-11-12/README.md`,
+      },
+      source2: {
+        label: "Session record, 21 Nov",
+        href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-20/README.md`,
+      },
+    },
+    {
+      label:
+        "Encoder-based tracking error on the crack trace: fitted friction model (9 traces) against the earlier feed-forward (3)",
+      value: "2.0 vs 4.8 mm rms",
+      detail:
+        "In a 74-run session on 21 Nov 2026, nine repeated traces averaged 2.0 mm rms with the friction model, against 4.8 mm over three traces with the earlier feed-forward (my gravity model plus a flat friction term). Encoder-based: the error is the distance between the gripper position computed from the measured joint angles and the one computed from the commanded angles. It is joint tracking, not distance from the crack. The model was fit to runs logged on 11 and 15 Nov, so none of these traces is data it was fit to. Most of the difference is at joint 2: its error was 16.9 to 17.7 mrad rms with the earlier feed-forward and 3.4 to 6.4 mrad with the friction model.",
+      where: "hardware",
+      source: {
+        label: "Per-run table",
+        href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-20/analysis/block_tables.md`,
+      },
+    },
+    {
+      label:
+        "Wrist-camera check, same session: sideways offset of the tool from the crack, friction model (not yet explained)",
+      value: "about 6 mm",
+      detail:
+        "The 2.0 mm above is how closely the joints followed the plan. This is a different measurement: where the camera saw the tool relative to the crack. It read about 6 mm to the side of the centerline with the friction model (15 runs, 4.4 to 7.5 mm) and 3.7 mm with the earlier feed-forward (3 runs, 2.1 to 5.2 mm). So better joint tracking did not bring the tool closer to the crack. Each run plans its trace again, so the camera number includes the plan. The cause is not verified; the candidates are the plan's plane fit, the plate having been re-placed, and the camera calibration.",
+      where: "hardware",
+      source: {
+        label: "Session record",
+        href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-20/README.md`,
+      },
+    },
+  ],
+  supporting: [
+    {
+      label: "Elbow gravity load",
+      value: "6.6 vs 2.7 N·m",
+      detail:
+        "A slow up-and-down torque test on the arm put the elbow's gravity load at 6.6 N·m, the center of the band between the two directions, against the 2.7 N·m the URDF predicted.",
+      where: "hardware",
+      source: { label: "Tuning write-up", href: `${ARM}/blob/main/docs/motion/CONTROLLER_TUNING.md` },
+    },
+    {
+      label: "Loaded-joint holding error, single-joint holds",
+      value: "0.005 rad or less",
+      detail:
+        "After gravity and friction feed-forward and retuned gains, each joint held within 0.005 rad of its target after a 0.10 rad move. Before tuning, on 14 Oct, joints 1 to 4 were 0.04 to 0.05 rad off; joints 5 and 6 were already within 0.004 rad. The tuning campaign was 41 logged hardware runs, 28 completed.",
+      where: "hardware",
+      source: { label: "Tuning write-up", href: `${ARM}/blob/main/docs/motion/CONTROLLER_TUNING.md` },
+    },
+    {
+      label: "Gravity and friction model: the data it was fit to",
+      value: "16 logged runs",
+      detail:
+        "Least squares on 16 logged runs from 11 and 15 Nov, 223,000 samples per joint, scored leave-one-run-out. The model has gravity (point masses per link), friction with a constant part and a part that grows with the gravity load, a viscous term and inertia.",
+      where: "hardware",
+      source: { label: "Friction study", href: `${ARM}/blob/main/docs/motion/CONTROL_RESEARCH_2026-11-17.md` },
+    },
+    {
+      label: "Share of the remaining tracking error that repeats from run to run (offline analysis)",
+      value: "77 to 88%",
+      detail:
+        "Same 21 Nov session, two test curves, 10 runs each with the friction model (2.35 and 2.51 mm rms). 77 to 88% of the remaining mean-squared error repeated from run to run: error that a better model or a learned correction could, in principle, remove. This is an offline analysis of the logs and a ceiling for a repeated path, not something a controller achieved. No learned controller has run on the arm. The analysis code is in my private working repository.",
+      where: "hardware",
+      source: {
+        label: "Per-run table, 21 Nov",
+        href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-20/analysis/block_tables.md`,
+      },
+    },
+    {
+      label: "Depth noise of a 15-frame average, relative to one frame",
+      value: "0.27×",
+      detail:
+        "Measured on saved camera frames. The ideal for 15 frames is 0.26×. A fixed spatial pattern in the depth does not average out.",
+      where: "hardware",
+      source: { label: "Depth notes", href: `${ARM}/blob/main/docs/DEPTH_ACCURACY_2026-11-09.md` },
+    },
+  ],
+  limits: [
+    "One 3D-printed plate on a bench. No concrete and no bridge. The tool hovers above the plate and does not touch it.",
+    "If the program dies, the motors keep following their last command until someone cuts the power. They have no timeout set, and the guard runs in the same process.",
+    "Code that calls the motor maker's C library directly would go around the guard.",
+    "Every tracking number here is encoder-based. None of them is distance from the crack.",
+    "The camera read the tool about 6 mm to the side of the crack's centerline on 21 Nov with the friction model, and 3.7 mm with the earlier feed-forward. The cause is not verified.",
+    "The nine friction-model traces and the three earlier-feed-forward traces ran in separate blocks of the 21 Nov session, in random order within each block. They were not interleaved. The motors also warmed up during the session (rotors at 23 to 36 °C through run 21, up to 44 °C in the later trace and path runs), and the three earlier-feed-forward traces came late, so the two sets differ in temperature too.",
+    "I do not claim a calibrated camera-to-arm transform. The camera pose I use is re-estimated from data. I have not yet measured joint 1's rotation against its encoder, and an error there would not show in the encoder-based figures.",
+    "The Kalman filter has only run in shadow mode. A disturbance observer I tried did not improve the crack trace on the arm (2.01 mm rms over three runs, against 2.04 mm over nine).",
+    "No learned controller has run on the arm.",
+  ],
+  credit: [
+    "Senior design at Fort Lewis College, advised by Dr. Yiyan Li. I work in a two-person team inside a larger senior-design group. My teammate is building a second arm from scratch. I am the only person working on this arm.",
+    "The arm (Seeed Studio reBot B601-DM), its Damiao motors and the Intel RealSense D405 camera are commercial products. The crack-segmentation weights are the public OpenCrack nnU-Net, used as released; I did not train them.",
+    "The motor maker's library sends the CAN messages, through a USB-to-CAN adapter. I built what decides and checks each command.",
+  ],
+  seoDescription:
+    "Python software for a seven-motor robot arm: a 200 Hz control loop with its timing distribution, a guard that checks every command, and a planner that finds, maps and traces a 3D-printed crack.",
+};

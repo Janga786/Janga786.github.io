@@ -1,40 +1,25 @@
-import type { ExperienceItem, HeadlineResult, SkillGroup } from "@/lib/types";
+import type { ExperienceItem, SkillGroup } from "@/lib/types";
 
-/**
- * Who I am, in the wording of my resume. Every number here also appears,
- * with its conditions, on the project page it links to.
- */
+/** The one place for the season I am looking for. Every page and link preview reads it from here. */
+export const internship = { season: "Summer 2027", from: "May 6, 2027" } as const;
+export const availability = `Looking for a ${internship.season} internship. Available from ${internship.from}.`;
+
+/** Who I am, in the wording of my resume. */
 export const profile = {
   name: "Jangara Bliss",
-  location: "Durango, Colorado",
-
-  /** First screen: who. */
-  who: "Computer engineering senior at Fort Lewis College. Incoming MSE in Robotics student at the University of Pennsylvania, starting Fall 2027.",
-  /** First screen: what. */
-  what: "I work on robot learning and control for real robots, and on the embedded and hardware layer under them.",
-  /** What has and has not left simulation. Shown with `what` on the first screen. */
-  whatSoFar:
-    "So far, my control and embedded work has run on a real arm and hexapod, and a pretrained model I deployed has run on a real humanoid. The policies I have trained have not yet worked outside simulation.",
-  /** First screen: availability. */
-  availability: "Looking for a Summer 2027 internship. Available from May 6, 2027.",
+  line: "Software engineer and computer engineering senior. I build software that runs on real machines: control loops, robot autonomy, and the firmware underneath.",
 
   bio: [
-    "I am a computer engineering senior at Fort Lewis College in Durango, Colorado, with minors in mathematics and business administration. I graduate in May 2027 and start the MSE in Robotics at the University of Pennsylvania that fall.",
-    "My senior design project is a robot arm that finds a 3D-printed crack with its wrist depth camera, maps it in 3D and traces it. I brought up its seven motors over CAN, built its 200 Hz control loop, and fit gravity and friction models to its logs. With the friction model, encoder-based tracking error on the crack trace averaged 2.0 mm rms over nine traces, against 4.8 mm over three with the earlier feed-forward.",
-    "Before that I spent a summer of full-time research on a Booster K1 humanoid. I ran the pretrained NaVILA navigation model live on the real robot through a relay I built, trained a reinforcement-learning walking policy for it in simulation (PPO, Isaac Lab), and measured how well one simulated benchmark result repeats from run to run. My trained policy has not yet worked outside simulation.",
-    "Under the robots is the hardware layer: FPGA logic in Verilog, CMOS design in SPICE, register-level C on an ATmega2560, and a board of my own that I designed, assembled and programmed.",
+    "I'm a computer engineering senior at Fort Lewis College in Durango, Colorado. I graduate in May 2027 and start the MSE in Robotics at the University of Pennsylvania that fall.",
+    "I build software, and most of it ends up moving something. My senior design project is the software for a robot arm: a Python loop that commands seven motors 200 times a second, a guard that checks every command, and a planner that finds a 3D-printed crack with a wrist camera and traces it.",
+    "In summer 2026 I worked full-time on a humanoid robot. I built the relay that let a pretrained vision-language model steer it from a GPU workstation, and the pipeline that ran the same model through 1,077 simulated episodes. I also trained a walking policy in simulation. It has not yet worked outside simulation.",
+    "Below that I have worked in register-level C on an ATmega2560 and in Verilog on an FPGA, and I designed, assembled and programmed a microcontroller board of my own.",
   ],
-
-  /** Direction, kept apart from results. */
-  direction:
-    "At Penn I want to go deep on robot learning: reinforcement and imitation learning for controllers that transfer from simulation to real machines, built on dynamics, control and estimation.",
-  /** About page only. */
-  longerAim: "The longer aim: making robots more general and adaptable.",
 
   education: [
     {
       school: "University of Pennsylvania",
-      detail: "MSE in Robotics (incoming, Fall 2027)",
+      detail: "MSE in Robotics, incoming, Fall 2027. Expected May 2029.",
     },
     {
       school: "Fort Lewis College",
@@ -43,8 +28,8 @@ export const profile = {
     },
   ],
 
-  coursework:
-    "Microcontrollers (A), Embedded Devices (A; FPGA design), Digital VLSI Design (A), Intro to Robotics (A), Statistics (A), Systems & Control, Digital Signal Processing, Data Structures & Algorithms, Analog Electronics (in progress).",
+  courses:
+    "Data Structures and Algorithms (A-), Advanced Algorithms and Data Structures (A-), Object-Oriented Programming with C++ (A), Computer Organization and Architecture (A-), Microcontrollers (A), Embedded Devices: FPGA Design (A), Digital VLSI Design (A), Intro to Robotics (A).",
 
   honors: [
     "2nd Place, Fort Lewis College Physics & Engineering Symposium (2025). The highest-placing solo project.",
@@ -60,94 +45,61 @@ export const profile = {
   ],
 } as const;
 
-/** The three results on the first screen. Real hardware first. */
-export const headlineResults: HeadlineResult[] = [
-  {
-    value: "2.0 mm rms",
-    text: "Encoder-based tracking error on a real robot arm as it traced a 3D-printed crack, averaged over nine runs with a friction model I fit. My earlier feed-forward, with a flat friction term, gave 4.8 mm over three. This is joint tracking, not distance from the crack.",
-    where: "hardware",
-    href: "/projects/rebot-crack-inspection/",
-  },
-  {
-    value: "200 Hz",
-    text: "Host loop I built for the same arm: it streams each of the seven motors its setpoint, gains and feed-forward torque over CAN, and each motor's driver closes the position loop. Median period 5.000 ms. Worst cycles: 13 to 17 ms in runs without a chain of segments, up to 40.6 ms in chained runs.",
-    where: "hardware",
-    href: "/projects/rebot-crack-inspection/",
-  },
-  {
-    value: "18.3%",
-    text: "Simulated navigation benchmark on a Booster K1 humanoid: the pretrained NaVILA vision-language model steering a walking policy I trained. 197 of 1,077 episodes succeeded (95% CI 16.1 to 20.7%). The published result for the H1 humanoid, also with a blind (proprioception-only) walking policy, is 24.4%.",
-    where: "simulation",
-    href: "/projects/k1-navila-research/",
-  },
-];
-
 export const experience: ExperienceItem[] = [
   {
-    title: "Senior Design: Bridge Crack-Inspection Robot Arm",
-    organization: "Fort Lewis College. Advisor: Dr. Yiyan Li.",
+    title: "Senior design, robot arm",
+    organization: "Fort Lewis College, advised by Dr. Yiyan Li",
     dateLabel: "Sep 2026 to present",
+    short: "All the software and hardware work on one arm.",
     summary:
-      "Brought up seven motors over CAN and built a 200 Hz control loop. Built the Jacobian, damped-least-squares IK and a minimum-jerk planner. The arm runs the full inspection on a 3D-printed crack with a wrist depth camera. A friction model I fit held encoder-based tracking error at 2.0 mm rms over nine traces, against 4.8 mm over three with the earlier feed-forward.",
+      "Brought up seven motors over CAN and built the 200 Hz Python loop that commands them. Built the arm's inverse kinematics and motion generator. The arm finds, maps and traces a 3D-printed crack with a wrist depth camera in 7 of 9 full runs. A friction model I fit held encoder-based tracking error at 2.0 mm rms over nine traces, against 4.8 mm over three with the earlier feed-forward.",
     href: "/projects/rebot-crack-inspection/",
   },
   {
-    title: "Research Assistant, Humanoid Robot Intelligence",
-    organization: "Fort Lewis College. Advisor: Dr. Yiyan Li. Full-time, solo project.",
+    title: "Research assistant, humanoid robot",
+    organization: "Fort Lewis College, advised by Dr. Yiyan Li. Full-time, paid, solo project",
     dateLabel: "May to Aug 2026",
+    short: "The relay, the benchmark pipeline and the cart program.",
     summary:
-      "Deployed the pretrained NaVILA model on a Booster K1 humanoid: my relay drove Booster's built-in walker from natural-language commands with zero teleoperation. Trained a 50 Hz reinforcement-learning walking policy in simulation (PPO, Isaac Lab), which has not yet worked outside simulation. Fixed errors in my evaluation pipeline and retrained the policy, which took benchmark success from under 1% to 18.3% of 1,077 simulated episodes, and ran a preregistered 2,400-episode ablation.",
+      "Built a relay that let the pretrained NaVILA model steer a Booster K1 humanoid's built-in walker from natural-language commands, with nobody driving. Ran all 1,077 episodes of a simulated navigation benchmark, found errors in my own evaluation setup, and took success from under 1% to 18.3% with pipeline fixes and a retrained walking policy. That policy has not yet worked outside simulation. Built a ROS 2 stack that walks the robot to a cart and circles it to read a QR code.",
     href: "/projects/k1-navila-research/",
   },
   {
-    title: "Team Lead, Colorado Robotics Challenge",
-    organization: "Presented by NASA's Colorado Space Grant Consortium. Advisor: Dr. Charles Hakes. Four-person team.",
+    title: "Team lead, Colorado Robotics Challenge",
+    organization: "Presented by NASA's Colorado Space Grant Consortium. Advised by Dr. Charles Hakes. Paid, team of four",
     dateLabel: "Oct 2025 to Apr 2026",
+    short: "Firmware and electrical system of a six-legged robot.",
     summary:
-      "Led a four-person team building an autonomous 18-DoF hexapod. Designed its electrical system, extended its C firmware with heading hold and bump avoidance, and built its coupled-oscillator gait generator, tested in simulation and then run on the robot.",
+      "Led four people building an autonomous six-legged robot with 18 servos. Designed its electrical system and extended its Arduino firmware with a state machine, heading hold and bump avoidance. Built a Python simulator for its gaits, open source with 34 tests in CI.",
     href: "/projects/hexapod-nasa-challenge/",
   },
   {
-    title: "Research Assistant, Computer Vision & Robotics",
-    organization: "Fort Lewis College. Advisor: Dr. Kevin Wedeward. Solo project.",
+    title: "Research assistant, computer vision and robotics",
+    organization: "Fort Lewis College, advised by Dr. Kevin Wedeward. Paid, solo project",
     dateLabel: "May to Sep 2025",
+    short: "Two dead robot arms brought back; a detector trained on rendered images.",
     summary:
-      "Trained a YOLOv8 thermal hotspot detector for solar panels on synthetic data from a Blender pipeline I built; with Baxter holding the thermal camera, it flagged an induced hotspot on every saved frame (qualitative). Revived two Rethink Robotics arms, a Sawyer and a Baxter, with no vendor support.",
+      "Got two Rethink Robotics arms running again with no vendor support. Traced one boot failure to a dead CMOS battery that had reset the BIOS. Built a Blender pipeline that renders thermal images and trained a hotspot detector on them. The check on real frames was qualitative.",
     href: "/projects/legacy-robot-restoration-inspection/",
   },
   {
-    title: "Research Assistant, AI & Data",
-    organization: "Fort Lewis College. Advisor: Dr. Matthew Welz. Part-time, solo project.",
+    title: "Research assistant, AI and data",
+    organization: "Fort Lewis College, advised by Dr. Matthew Welz. Part-time, paid, solo project",
     dateLabel: "Aug 2024 to Oct 2025",
+    short: "A music-library database for the college radio station.",
     summary:
       "Built a Power Apps music-library database with the college radio station, designed for 60+ daily users, and prototyped LLM agents that query a Neo4j graph.",
     href: "/projects/kdur-data-platform/",
   },
 ];
 
-/** Skill groups in the wording of my resume. */
 export const skills: SkillGroup[] = [
+  { title: "Languages", items: "Python (NumPy, PyTorch), C, C++ and Verilog from coursework" },
   {
-    title: "Machine learning and vision",
+    title: "Embedded",
     items:
-      "PyTorch, computer vision (YOLOv8, YOLO-World, OpenCV), vision-language model deployment, reinforcement learning (PPO, Isaac Lab), Blender synthetic data, statistics; familiar with scikit-learn and TensorFlow",
+      "Register-level C drivers (GPIO, PWM, ADC, UART, SPI, timers, interrupts), CAN bus, board bring-up, oscilloscope, logic analyzer, FPGA (Vivado)",
   },
-  {
-    title: "Embedded and hardware",
-    items:
-      "Embedded C firmware and drivers (GPIO, PWM, ADC, timers, ISRs; UART, SPI, I2C, CAN), board bring-up, schematic capture, PCB layout, digital logic (Verilog, Vivado), SPICE, Cadence Virtuoso, oscilloscope, logic analyzer",
-  },
-  {
-    title: "Robotics and control",
-    items:
-      "ROS 1 and ROS 2, MoveIt, MuJoCo, kinematics (Jacobian, IK), trajectory planning, PD plus feed-forward control",
-  },
-  {
-    title: "Programming",
-    items: "Python (NumPy), C, C++, Verilog, PicoBlaze assembly, basic Swift; Linux, Git",
-  },
-  {
-    title: "Languages",
-    items: "English; Spanish (conversational)",
-  },
+  { title: "Tools", items: "Linux, Git, Docker, ROS 2, Isaac Lab, MuJoCo" },
+  { title: "Spoken", items: "English; Spanish (conversational)" },
 ];

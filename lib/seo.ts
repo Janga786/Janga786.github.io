@@ -7,7 +7,7 @@ export function absoluteUrl(path: string): string {
 }
 
 const defaultImageAlt =
-  "Jangara Bliss: computer engineering senior at Fort Lewis College, incoming MSE in Robotics student at the University of Pennsylvania. Photo of a robot arm with a wrist depth camera.";
+  "Jangara Bliss, software that runs on real machines. Photo of a robot arm's camera and gripper over a test plate with a crack.";
 
 /**
  * Link-preview metadata for one page: canonical URL, Open Graph and Twitter

@@ -25,7 +25,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label="Switch between light and dark theme"
       title="Switch theme"
-      className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-muted hover:border-line-strong hover:text-fg"
+      className="toggle"
     >
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16">
         <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.5" />

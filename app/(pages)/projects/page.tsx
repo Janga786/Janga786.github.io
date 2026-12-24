@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { mainProjects, smallerProjects, type ProjectRow } from "@/content/project-table";
+import { pageMetadata } from "@/lib/seo";
+
+const description =
+  "All projects by Jangara Bliss: a robot arm runtime, a benchmark pipeline, a robot to GPU relay, firmware in C, FPGA labs and smaller work. What each does, what was measured, and the code.";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description,
+  ...pageMetadata({ path: "/projects/", title: "Projects | Jangara Bliss", description }),
+};
+
+function Table({ rows, caption }: { rows: ProjectRow[]; caption: string }) {
+  return (
+    <table className="grid-table work-table">
+      <caption className="vh">{caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Project</th>
+          <th scope="col">What it does</th>
+          <th scope="col">Result</th>
+          <th scope="col">Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.name}>
+            <th scope="row">
+              {row.page ? <Link href={row.page}>{row.name}</Link> : row.name}
+              <span className="small">{row.stack}</span>
+            </th>
+            <td>{row.does}</td>
+            <td>
+              {row.results.map(([value, what]) => [
+                <strong key={value}>{value}</strong>,
+                <div key={what} className="small">
+                  {what}
+                </div>,
+              ])}
+            </td>
+            <td>{row.code ? <a href={row.code.href}>{row.code.label}</a> : null}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+export default function ProjectsPage() {
+  return (
+    <>
+      <h1>Projects</h1>
+      <p className="lead intro">
+        Each page says what I built, how it was measured, and what it can&apos;t do. The Result column has measured or
+        counted outcomes only.
+      </p>
+      <section className="block" aria-labelledby="main-h">
+        <h2 id="main-h" className="vh">
+          Main projects
+        </h2>
+        <Table rows={mainProjects} caption="Main projects" />
+      </section>
+      <section className="block" aria-labelledby="smaller-h">
+        <h2 id="smaller-h">Smaller projects and coursework</h2>
+        <Table rows={smallerProjects} caption="Smaller projects and coursework" />
+      </section>
+    </>
+  );
+}
