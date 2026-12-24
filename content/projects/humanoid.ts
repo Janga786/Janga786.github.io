@@ -92,7 +92,7 @@ export const humanoid: Project = {
       heading: "Do the results repeat?",
       body: [
         "I ran one setup of 300 episodes twice with the same settings. The totals agreed: 15.0% and 16.0%. But 33 of the 300 episodes, 11.0%, changed outcome. So the rate repeats to within a few points, and a single episode does not.",
-        "That mattered for the statistics. My plan used a paired test. An early probe showed that the same episode can end differently under identical settings, so I switched to an unpaired test, which is more cautious and can miss smaller effects. The amendment is dated 27 July, but I only added it to the plan file on 22 August, after the runs had finished.",
+        "My plan used a paired test. An early probe showed that the same episode can end differently under identical settings, so I switched to an unpaired test, which is more cautious and can miss smaller effects. The amendment is dated 27 July, but I only added it to the plan file on 22 August, after the runs had finished.",
       ],
       links: [
         { label: "Repeatability analysis", href: `${K1}/blob/main/receipts/analysis/ROBUSTNESS.md` },
@@ -108,6 +108,10 @@ export const humanoid: Project = {
       ],
       links: [
         { label: "Ablation analysis", href: `${K1}/blob/main/receipts/analysis/ANALYSIS.md` },
+        {
+          label: "The fix, in the analysis script",
+          href: `${K1}/blob/9f134348a22edee4a931dcd6cc5204e547b25596/receipts/analysis/analyze_sweep.py#L67-L69`,
+        },
       ],
     },
     {
@@ -190,7 +194,7 @@ export const humanoid: Project = {
       detail:
         "May 2026, both on Booster's built-in walker. One is on video; the second was not filmed and is documented in the project record. No navigation score is claimed.",
       where: "hardware",
-      source: { label: "Live-episode receipt", href: `${K1}/blob/main/receipts/media/LIVE_EPISODE_RECEIPT.md` },
+      source: { label: "Record of the live episodes", href: `${K1}/blob/main/receipts/media/LIVE_EPISODE_RECEIPT.md` },
     },
     {
       label: "Cart-seek stack on the real K1, operator-supervised (no success rate claimed)",
@@ -205,7 +209,7 @@ export const humanoid: Project = {
       value: "not yet",
       detail:
         "A 50 Hz policy I trained with PPO in Isaac Lab. It walks without vision: the camera feeds only the NaVILA model. I re-ran it in a second simulator, MuJoCo, as a sim-to-sim check. In simulation it stalls when it touches a wall, and I have not yet diagnosed why.",
-      where: "simulation",
+      where: "hardware",
       source: { label: "Policy and run description", href: `${K1}/blob/main/FINAL_RESULTS_full1077.md` },
       source2: {
         label: "Evidence ledger, item 20",
@@ -222,7 +226,7 @@ export const humanoid: Project = {
   ],
   credit: [
     "NaVILA and the VLN-CE-Isaac benchmark are other groups' published work. The K1 and its built-in walker are Booster Robotics products.",
-    "Across the project I made 22 training runs, about 270 GPU-hours. The policy behind the 18.3% came from the June series of about ten runs.",
+    "My walking policies took 22 training runs, about 270 GPU-hours of training. The policy behind the 18.3% came from the June series of about ten runs.",
   ],
   seoDescription:
     "A 1,077-episode simulated benchmark and the bugs I found in my own evaluator, plus a relay that let a pretrained vision-language model steer a real humanoid robot from a GPU workstation.",

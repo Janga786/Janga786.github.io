@@ -23,7 +23,7 @@ export const mainProjects: ProjectRow[] = [
     does: "One program plans, another commands seven motors 200 times a second and checks every command first. Finds a 3D-printed crack with a wrist camera, maps it and traces it.",
     results: [
       ["7 of 9", "full find, map and trace runs"],
-      ["5.1 ms at p99", "loop period in October's runs. In November's crack runs it held while moving and slowed to about 10 ms a cycle in long holds"],
+      ["17 to 18 ms at p99", "loop period over whole crack runs on 18 November, against a 5 ms target; 5.2 ms while moving, slower in long holds"],
     ],
     code: { label: "GitHub", href: ARM },
   },

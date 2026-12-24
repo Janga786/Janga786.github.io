@@ -9,6 +9,11 @@
  "over10ms": 346,
  "secondsPerSlowCycle": 2.9,
  "shortestAfterSlow": 5.0,
+ "cyclesBetweenSlow": [
+  3,
+  256.0,
+  6474
+ ],
  "bins": [
   [
    4.0,

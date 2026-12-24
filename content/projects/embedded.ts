@@ -25,7 +25,7 @@ export const embedded: Project = {
       heading: "Register-level C",
       context: "CE 351 Microcontrollers, grade A. ATmega2560.",
       body: [
-        "I soldered and brought up the course's ATmega2560 board and wrote GPIO, PWM, ADC, UART and SPI drivers for it in register-level C, with timer interrupts.",
+        "I soldered and brought up the course's ATmega2560 board and built GPIO, PWM, ADC, UART and SPI drivers for it in register-level C, with timer interrupts.",
         "In the sampler, a timer interrupt fires every 25 µs and starts a conversion. The ADC interrupt waits for a trigger and then fills a 256-byte buffer. One flag says who owns the buffer: the interrupt writes only while it is set, and the main loop reads only after it clears. The timer is set for 40,000 samples a second; I have not measured its jitter.",
         "The infrared link started from a lab template. It sends messages between two boards, one bit per timer tick on a 38 kHz carrier. Each message has a source and a destination address, the text, an end marker and a checksum. A receiver rejects a message whose checksum doesn't match. There is no acknowledgement or retry.",
       ],
@@ -145,7 +145,7 @@ export const embedded: Project = {
   ],
   results: [],
   limits: [
-    "The course board used for the labs is the course's design. I soldered it, tested it and wrote the firmware.",
+    "The course board used for the labs is the course's design. I soldered it, tested it and built the firmware.",
     "The public repository has the ADC sampler, the IR link, the timer-interrupt music box and the bring-up sketches for the self-balancing robot's sensors and motor driver. The SPI and SD-card labs are not in it. Some sketches started from lab templates.",
     "No demo of the board or of the balancing robot is claimed.",
     "I do not have a photo of the assembled board yet, and the repository has no test record of it.",

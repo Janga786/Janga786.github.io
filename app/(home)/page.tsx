@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import timing from "@/content/loop-timing.json";
 import { experience, internship, profile } from "@/content/profile";
-import { ARM, CART, CPP, HEX, K1, MEGA, RELAY } from "@/content/repos";
+import { ARM, CART, CPP, HEX, K1, RELAY } from "@/content/repos";
 import { siteConfig } from "@/content/site-config";
 import { email, socials } from "@/content/socials";
 
@@ -85,14 +85,17 @@ export default function Home() {
                   alt="A camera and a green gripper on a robot arm's wrist, just above a gray plate with a crack-shaped groove."
                 />
                 <figcaption>
-                  The arm over its 3D-printed test crack. A public crack model spots it in the image; my code maps it and traces it from just above.
+                  The arm over its 3D-printed test crack. A public crack model spots it in the image; the software I built maps it and traces it from just above.
                 </figcaption>
               </figure>
               <LoopHistogram
                 wide={[436, 242]}
                 caption={
                   <>
-                    {`All ${timing.cycles.toLocaleString("en-US")} cycles in the ${timing.runs.length} public logs of whole-arm runs from October 2026. p99.9 is ${timing.p999} ms. Mostly test motions, before the crack runs. The cause of the slow group is not found.`}
+                    {`All ${timing.cycles.toLocaleString("en-US")} cycles in the ${timing.runs.length} public logs of whole-arm runs; p99.9 is ${timing.p999} ms. I don't know yet what causes the slow group. Over whole crack runs on 18 November the p99 was 17 to 18 ms. `}
+                    <a href={`${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/evidence/operator/lab-session-2026-11-20/runner_snapshot/demo_move.py#L2088-L2139`}>
+                      Code of one cycle
+                    </a>
                   </>
                 }
               />
@@ -104,10 +107,10 @@ export default function Home() {
               </p>
               <p>
                 Before a command reaches a motor, a guard checks it against joint limits, step size, stopping distance,
-                torque and keep-out zones. If it breaks a rule, the arm holds still and waits for me. I test the guard with 180,000 random commands, with a simulated arm driven by a deliberately broken planner, and by replaying 34 logged runs.
+                torque and keep-out zones. If one breaks a hard limit, the arm holds still and waits for me. I test the guard with 180,000 random commands, with a simulated arm driven by a deliberately broken planner, and by replaying 34 logged runs.
               </p>
               <p>
-                In November&apos;s crack runs the loop kept its 5 ms while the arm moved. In long holds, while a background thread checked the next move, it slowed to about 10 ms a cycle, with gaps of up to 40.6 ms. The likely cause is that the check and the loop share one Python process.
+                In November&apos;s crack runs the loop slowed to 10 to 11 ms a cycle in long holds, with gaps of up to 40.6 ms, while a background thread checked the next move. The likely cause is that this check runs inside the motor program, in the same Python process as the loop. While the arm moved, on 15 November, 99% of cycles were 5.2 ms or less.
               </p>
               <p>
                 In 7 of 9 full runs the arm found, mapped and traced the crack. One search found nothing, and once the planner would not send the trace because the plate was too far out.
@@ -130,11 +133,13 @@ export default function Home() {
             <h2 id="benchmark">Benchmark pipeline for a simulated humanoid</h2>
             <div className="text">
               <p>
-                I ran a pretrained navigation model through 1,077 simulated episodes. In the partial runs before that, about 61% of episodes were cut short: my evaluator ended an episode when the robot tilted, at an angle it had learned to recover from in training. Fixing that and a camera start-up bug raised the mean distance walked from 0.81 m to 1.95 m, though no episode succeeded yet.
+                I ran a pretrained navigation model through 1,077 simulated episodes. In early partial runs about 61% of episodes were cut short, and the cause was mine: the evaluator stopped an episode at a tilt the robot had learned to recover from. Fixing that and a camera start-up bug raised the mean distance walked from 0.81 m to 1.95 m.
               </p>
               <p>
-                The first full run scored under 1%. More fixes and a retrained walking policy brought it to 18.3%. Published results on this benchmark run from 24.4% to 50.2%; the 24.4% is a humanoid whose walker, like mine, has no camera. Then I ran one setup twice to see how far a result can be
-                trusted: the totals agreed, and 33 of 300 episodes did not.
+                The first full run still scored under 1%. More fixes and a retrained walking policy brought it to 18.3%. Published results on this benchmark run from 24.4% to 50.2%; the 24.4% is a humanoid whose walker, like mine, has no camera.
+              </p>
+              <p>
+                Then I ran one setup twice. The success rates were close, but 33 of the 300 episodes ended differently. My analysis had a bug too: taking the episodes numbered below 300 picked 195 instead of 300 and counted the rest as failures. The set is now checked on every run.
               </p>
             </div>
             <RunsTable />
@@ -201,7 +206,7 @@ export default function Home() {
             <div className="beside">
               <div className="text">
                 <p>
-                  In course labs I wrote register-level C for an ATmega2560: a sampler built on two interrupts and set
+                  In course labs I built register-level C programs for an ATmega2560: a sampler built on two interrupts and set
                   to 40,000 samples a second, and an infrared link with checksummed messages, from a lab template. I also designed,
                   assembled and programmed a board of my own.
                 </p>
@@ -228,11 +233,6 @@ export default function Home() {
             <p className="links meta-links">
               <Link href="/projects/embedded-hardware-systems/">Labs and board</Link>
               <Link href="/projects/hexapod-nasa-challenge/">Six-legged robot</Link>
-              <a
-                href={`${MEGA}/blob/42d120422075e17c987b5308d27204e082bbc4f5/bare-metal-adc-sampler/src/adc_sampler/adc_sampler.ino#L103-L145`}
-              >
-                Sampler code
-              </a>
               <a href={HEX}>Robot code</a>
             </p>
           </section>

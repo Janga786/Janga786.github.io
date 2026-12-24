@@ -48,7 +48,7 @@ def main() -> None:
         for p in (repo / "evidence" / "operator").rglob("*.csv*")
         if p.name.startswith(("traj_", "demo_")) and ".aux." not in p.name
     )
-    runs, all_periods, after_slow = [], [], []
+    runs, all_periods, after_slow, between = [], [], [], []
     for log in logs:
         periods = periods_ms(log)
         if not periods:  # a run that was refused before its first cycle
@@ -56,6 +56,8 @@ def main() -> None:
         runs.append({"log": log.relative_to(repo).as_posix(), "cycles": len(periods), "max": max(periods)})
         all_periods += periods
         after_slow += [b for a, b in zip(periods, periods[1:]) if a > 10]
+        slow = [i for i, p in enumerate(periods) if p > 10]
+        between += [b - a for a, b in zip(slow, slow[1:])]
 
     ordered = sorted(all_periods)
     bins = Counter(round(math.floor(p / BIN_MS + 0.5) * BIN_MS, 1) for p in ordered)
@@ -75,6 +77,7 @@ def main() -> None:
                 "over10ms": sum(p > 10 for p in ordered),
                 "secondsPerSlowCycle": round(sum(ordered) / 1000 / sum(p > 10 for p in ordered), 1),
                 "shortestAfterSlow": min(after_slow),
+                "cyclesBetweenSlow": [min(between), percentile(sorted(between), 0.5), max(between)],
                 "bins": sorted(bins.items()),
                 "runs": runs,
             },
