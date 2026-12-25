@@ -1,30 +1,30 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+
+const description = "This page does not exist on Jangara Bliss's site.";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  description,
+  alternates: {},
+  openGraph: { title: "Page not found | Jangara Bliss", description },
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
-    <div className="bg-grid-faint">
-      <div className="glow-top mx-auto flex min-h-[60vh] w-full max-w-6xl flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
-        <p className="meta-label">404 — route not found</p>
-        <h1 className="mt-4 text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-          That page doesn&apos;t exist — the projects do.
-        </h1>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/projects/"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-accent/85"
-          >
-            View projects
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-lg border border-line bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-line-strong"
-          >
-            Home
-          </Link>
-        </div>
-      </div>
-    </div>
+    <>
+      <SiteHeader />
+      <main id="main" tabIndex={-1} className="wrap page">
+        <h1>There is no page at this address.</h1>
+        <p className="intro">
+          Try the <Link href="/">home page</Link> or the{" "}
+          <Link href="/projects/">list of projects</Link>, or open <a href="/resume.pdf">my resume</a>.
+        </p>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

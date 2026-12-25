@@ -1,77 +1,65 @@
-# Jangara Bliss — Robotics Portfolio
+# Jangara Bliss: portfolio site
 
-Portfolio site for Jangara Bliss, a computer engineering senior at Fort Lewis College working on learned control for robots. The site states what was completed in simulation, what ran on hardware, what came from a team or course, and which upstream systems the work builds on.
+Source for [janga786.github.io](https://janga786.github.io). I am a software engineer and computer engineering senior at Fort Lewis College, and an incoming MSE in Robotics student at the University of Pennsylvania (Fall 2027).
 
-Featured projects:
+The site shows the perception and machine learning software I have built for robots: crack detection for a robot arm, a walking policy and its benchmark, a pretrained vision-language model on a humanoid, and the control software and firmware under them. Each project page gives the result, the conditions it holds under, the record behind it, and its limits.
 
-- Booster K1 / NaVILA navigation research: 1,077-episode simulation benchmark (under 1% to 18.3% success), a 2,400-episode ablation, and two live episodes on the real K1
-- Bridge crack-inspection arm (reBot B601-DM): seven-motor CAN bring-up at 200 Hz, measured gravity/friction feed-forward, and zero-shot crack segmentation
-- xembench: cross-embodiment manipulation benchmark in simulation
-
-The homepage systems section covers the Colorado Robotics Challenge hexapod, KUKA kinematics, Sawyer/Baxter restoration, and embedded/FPGA/PCB work; the projects page also includes CLiDA LiDAR motion analysis and the KDUR data platform.
-
-## Tech stack
+## Stack
 
 - Next.js 16 App Router with static export (`output: "export"`)
-- TypeScript and Tailwind CSS v4
-- Framer Motion for restrained reveals
+- TypeScript and one plain stylesheet, `app/globals.css`
+- Archivo, downloaded at build time and served from the site
+- Charts are static SVG, drawn at build time
+- No analytics, no trackers, no third-party scripts
 - GitHub Pages deployment from `out/`
 
-## Local development
+## Run it
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:3000
 ```
-
-Open `http://localhost:3000`.
-
-## Validation
 
 ```bash
 npm run lint
-npm run build
+npm run build      # static site in out/
+npx serve out      # preview the built site
 ```
 
-The production site is emitted to `out/`. There is no server runtime.
+There is no server runtime.
 
-`public/resume.pdf` is the final resume PDF with the phone number left off the public copy, copied in directly. `scripts/generate_resume.py` carries the same text in a different layout; running it (`python3 scripts/generate_resume.py`) overwrites that file.
+## Where things live
 
-## Content architecture
+- `app/(home)/page.tsx`: the home page
+- `app/(pages)/`: every other page, with the shared header and footer
+- `content/profile.ts`: name, first line, bio, education, experience, skills, and the season I am looking for
+- `content/projects/`: one entry per project page, with its story, results, limits, credit and media
+- `content/project-table.ts`: the table on the projects page
+- `content/loop-timing.json`: the numbers behind the loop chart
+- `content/writing.ts`: links to public reports and run records
+- `content/site-config.ts`: site URL and page metadata
+- `public/media/`: photos and clips of the robots and boards
+- `assets/og/`: photos used in link-preview images (built into `/og/<name>/card.png`)
+- `scripts/loop_timing.py`: rebuilds `loop-timing.json` from the run logs in `rebot-crack-vision`
+- `scripts/postbuild.mjs`: keeps the older link-preview addresses working after a build
+- `public/resume.pdf`: the public resume, copied in as is
 
-All public copy lives under `content/`:
+## Content rules
 
-- `profile.ts` — bio, three research questions, education, experience, capabilities, and leadership
-- `projects.ts` — case studies, methods, experimental design, metrics, attribution, failure analysis, limitations, and next questions
-- `writing.ts` — real research outputs with authorship and status labels; no planned-content cards
-- `site-config.ts` — canonical URL and visibility toggles
+- Every number on the site traces to my records: my resume, a run log, a generated table or a report in one of my repositories.
+- Every row in a results table says where it came from: real hardware, simulation, coursework or software.
+- A clip of a robot is captioned with what controlled it. A number carries the conditions it holds under.
+- Team work, course material and other people's models and hardware are credited on the page that uses them.
+- Limits stay on the page. A number without a record is removed.
 
-Project pages use distinct status labels including active research, completed study, fielded system, and validated library. Visible attribution fields identify the applicant's role, advisor when applicable, collaborators, and upstream systems/models. Separate provenance notes preserve team ownership, course context, inherited code, and simulation/hardware boundaries.
+## Media
 
-## Media and evidence
-
-- `public/diagrams/` contains deterministic SVG system diagrams.
-- `public/media/` contains project photographs, videos, and report-derived figures.
-- `public/og/k1-navigation-sim.png` is a real project frame used by the homepage social card; each project route also generates a project-specific social card.
-- `public/resume.pdf` is the final resume PDF without the phone number (see Validation above).
-
-External artifacts link to the canonical GitHub repository, result report, evidence ledger, or methods documentation. Files without a defensible public source are not presented as evidence.
+Video is H.264 MP4 without audio, under 8 MB per clip, with a poster frame. It does not autoplay. Images are WebP. Metadata is stripped from every file.
 
 ## Deployment
 
-The repository targets GitHub Pages. Pushing to `main` triggers `.github/workflows/deploy.yml`, which runs `npm ci && npm run build` and publishes `out/`.
-
-If the production domain changes, update `siteUrl` in `content/site-config.ts`.
-
-## Evidence policy
-
-- Do not convert a hardware clip into a model-control claim without synchronized command or model traces.
-- Do not publish a detector metric without a preserved held-out split and result artifact.
-- Distinguish designed, fabricated, assembled, and validated hardware milestones.
-- Name team roles, course origins, upstream frameworks, and inherited code.
-- Preserve denominators, per-episode artifacts, and negative results.
-- Keep limitations visible; an unsupported number is removed, not softened.
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `out/` to GitHub Pages. If the domain changes, update `siteUrl` in `content/site-config.ts`.
 
 ## License
 
-The site's code is under the [MIT License](LICENSE). Photos, videos, and other media in `public/` are not covered by that license.
+The site's code is under the [MIT License](LICENSE). Photos, videos and other media in `public/` are not covered by that license.
