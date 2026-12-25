@@ -4,7 +4,7 @@ import { mainProjects, smallerProjects, type ProjectRow } from "@/content/projec
 import { pageMetadata } from "@/lib/seo";
 
 const description =
-  "All projects by Jangara Bliss: a robot arm runtime, a benchmark pipeline, a robot to GPU relay, firmware in C, FPGA labs and smaller work. What each does, what was measured, and the code.";
+  "All projects by Jangara Bliss: crack detection for a robot arm, a walking policy and its benchmark, a pretrained vision-language model on a humanoid, control software, firmware and smaller work. What each does, what was measured, and the code.";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -42,7 +42,7 @@ function Table({ rows, caption, results }: { rows: ProjectRow[]; caption: string
                 ])}
               </td>
             ) : null}
-            <td>{row.code ? <a href={row.code.href}>{row.code.label}</a> : null}</td>
+            <td>{row.code ? <a href={row.code.href}>{row.code.label}</a> : <span className="small">Not public</span>}</td>
           </tr>
         ))}
       </tbody>

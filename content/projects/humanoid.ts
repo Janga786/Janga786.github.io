@@ -3,12 +3,12 @@ import { K1, RELAY, CART } from "@/content/repos";
 
 export const humanoid: Project = {
   slug: "k1-navila-research",
-  title: "Benchmark pipeline and GPU relay for a humanoid robot",
+  title: "A vision-language model on a humanoid robot, tested in simulation and live",
   dateLabel: "May to August 2026",
   role: "Solo project. Paid, full-time summer research at Fort Lewis College with Dr. Yiyan Li.",
   stack: "Python, PyTorch, Isaac Lab, ROS 2, TCP.",
   summary:
-    "Two systems around one pretrained model. A pipeline ran it through 1,077 simulated navigation episodes, and a relay let it steer a real humanoid from a GPU workstation.",
+    "I took one pretrained vision-language model and made it steer a humanoid. In simulation it ran on a walking policy I trained, through a benchmark of 1,077 episodes. On the real robot it ran through a relay to a GPU workstation, on the maker's own walker.",
   code: [
     { label: "Benchmark code and records", href: K1 },
     {
@@ -71,6 +71,15 @@ export const humanoid: Project = {
       ],
     },
     {
+      id: "training",
+      heading: "Training the walking policy",
+      body: [
+        "The policy is a small neural network that sets 12 leg joints 50 times a second. It sees the speed it is asked for and the last five steps of the robot's own joint and motion readings, and it has no camera. I trained it with PPO, a reinforcement learning method, in Isaac Lab, on 4,096 simulated robots at a time.",
+        "The policy behind the benchmark came out of about ten runs in June. The first one worth keeping walked, but swung its legs out to the side. I added five reward terms at once, and it got worse: it fell and turned too far. Starting over with two new terms worked. A short extra run with one more, for the distance between the feet, stopped the feet from hitting each other.",
+        "Later runs were mostly dead ends, and I kept a ledger of why. In one, the policy learned to collect a new reward without walking better. I replaced the reward with a penalty, which worked on the second try, in a later policy that is not the one in the benchmark. The ledger lists 22 training runs, about 270 GPU-hours of training.",
+      ],
+    },
+    {
       id: "benchmark",
       heading: "The bug in my evaluator",
       body: [
@@ -113,7 +122,7 @@ export const humanoid: Project = {
       id: "relay",
       heading: "The relay",
       body: [
-        "The model needs a big GPU, and the robot does not have one. The relay sends the robot's camera frames to a workstation with an RTX 5090 and turns each answer into a velocity command for the robot's walker. Messages are length-prefixed JSON plus a JPEG over one TCP connection. If a new frame arrives while the last one is still waiting, it replaces it, so the model gets the newest picture.",
+        "The model runs on a workstation with an RTX 5090, not on the robot. The relay sends the robot's camera frames there and turns each answer into a velocity command for the robot's walker. Messages are length-prefixed JSON plus a JPEG over one TCP connection. If a new frame arrives while the last one is still waiting, it replaces it, so the model gets the newest picture.",
         "One model call takes about 350 ms. That is the call alone. I did not measure the whole path from camera to robot.",
         "The laptop clips every velocity before it sends it. It sends zero if the server has not answered for 1.5 seconds, or if it could not fetch a recent camera frame for 3 seconds. It does not notice a camera that keeps sending the same picture.",
         "In May 2026 it ran two episodes on the real robot with nobody driving. One is on video. This section describes the code as it is now; the May runs used an earlier version.",
@@ -148,7 +157,7 @@ export const humanoid: Project = {
             `${CART}/blob/f0363aa1dd1a6a79d71bb161d5268da6f811d9b3/src/k1_qr_nav/k1_qr_nav/cart_track.py#L173-L237`,
         },
         {
-          label: "Regression test of the same logic",
+          label: "Test on a copy of this logic",
           href: `${CART}/blob/f0363aa1dd1a6a79d71bb161d5268da6f811d9b3/src/k1_qr_nav/test/test_cart_track.py`,
         },
       ],
@@ -178,7 +187,7 @@ export const humanoid: Project = {
       label: "Preregistered ablation, 2,400 episodes: success rate against image transform and camera height",
       value: "no difference found",
       detail:
-        "Four conditions of 300 episodes used different image transforms on the camera frame before it reaches the model (stretch, run twice, crop and pad); six of 200 set the camera height between 0.60 and 1.50 m. No difference in success rate was significant after Holm correction, and success showed no monotone trend with camera height (p = 0.41). The design could reliably detect only differences above about nine points at 300 episodes, and about eleven at 200. A fixed 900 s wall-clock limit also cut conditions off unequally: 2.0% of episodes timed out in one and 12.3% in another. A 10-episode pilot had suggested that with a cropped image the robot reached goals but did not stop; at 300 episodes the effect ran the other way (p = 0.008, exploratory), so I withdrew that explanation.",
+        "My change from a paired to an unpaired test was added to the plan after the runs had finished. Four conditions of 300 episodes used different image transforms on the camera frame before it reaches the model (stretch, run twice, crop and pad); six of 200 set the camera height between 0.60 and 1.50 m. No difference in success rate was significant after Holm correction, and success showed no monotone trend with camera height (p = 0.41). The design could reliably detect only differences above about nine points at 300 episodes, and about eleven at 200. A fixed 900 s wall-clock limit also cut conditions off unequally: 2.0% of episodes timed out in one and 12.3% in another. A 10-episode pilot had suggested that with a cropped image the robot reached goals but did not stop; at 300 episodes the effect ran the other way (p = 0.008, exploratory), so I withdrew that explanation.",
       where: "simulation",
       source: { label: "Ablation analysis", href: `${K1}/blob/main/receipts/analysis/ANALYSIS.md` },
       source2: { label: "Robustness notes", href: `${K1}/blob/main/receipts/analysis/ROBUSTNESS.md` },
@@ -221,7 +230,7 @@ export const humanoid: Project = {
   ],
   credit: [
     "NaVILA and the VLN-CE-Isaac benchmark are other groups' published work. The K1 and its built-in walker are Booster Robotics products.",
-    "My walking policies took 22 training runs, about 270 GPU-hours of training. The policy behind the 18.3% came from the June series of about ten runs.",
+    "My walking policies took 22 training runs, about 270 GPU-hours of training. The policy behind the 18.3% came from the June series of about ten runs. The training task sits inside Booster Robotics' booster_train code, and PPO comes from the rsl_rl library.",
   ],
   seoDescription:
     "A 1,077-episode simulated benchmark and the bugs I found in my own evaluator, plus a relay that let a pretrained vision-language model steer a real humanoid robot from a GPU workstation.",

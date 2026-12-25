@@ -7,7 +7,7 @@ export function absoluteUrl(path: string): string {
 }
 
 const defaultImageAlt =
-  "Jangara Bliss, software that runs on real machines. Photo of a robot arm's camera and gripper over a test plate with a crack.";
+  "Jangara Bliss, perception and machine learning software for robots. Photo of a robot arm's camera and gripper over a test plate with a crack.";
 
 /**
  * Link-preview metadata for one page: canonical URL, Open Graph and Twitter

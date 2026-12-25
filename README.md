@@ -2,7 +2,7 @@
 
 Source for [janga786.github.io](https://janga786.github.io). I am a software engineer and computer engineering senior at Fort Lewis College, and an incoming MSE in Robotics student at the University of Pennsylvania (Fall 2027).
 
-The site shows the software I have built for real machines: a robot arm's control loop, a benchmark pipeline, a robot to GPU relay, and firmware. Each project page gives the result, the conditions it holds under, the record behind it, and its limits.
+The site shows the perception and machine learning software I have built for robots: crack detection for a robot arm, a walking policy and its benchmark, a pretrained vision-language model on a humanoid, and the control software and firmware under them. Each project page gives the result, the conditions it holds under, the record behind it, and its limits.
 
 ## Stack
 

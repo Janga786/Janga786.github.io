@@ -1,8 +1,8 @@
 import type { ExperienceItem, SkillGroup } from "@/lib/types";
 
-/** The one place for the season I am looking for. Every page and link preview reads it from here. */
+/** The one place for the role and season I am looking for. Every page and link preview reads it from here. */
 export const internship = {
-  role: "Summer 2027 software engineering internship",
+  role: "Summer 2027 internship in machine learning, perception or software engineering",
   dates: "Available May 6 to August 2027",
 } as const;
 export const availability = `Looking for a ${internship.role}. ${internship.dates}.`;
@@ -10,12 +10,13 @@ export const availability = `Looking for a ${internship.role}. ${internship.date
 /** Who I am, in the wording of my resume. */
 export const profile = {
   name: "Jangara Bliss",
-  line: "Software engineer and computer engineering senior. I build software that runs on real machines: control loops, robot autonomy, and firmware.",
+  line: "Software engineer and computer engineering senior. I build perception and machine learning software for robots.",
 
   bio: [
     "I'm a computer engineering senior at Fort Lewis College in Durango, Colorado. I graduate in May 2027 and start the MSE in Robotics at the University of Pennsylvania that fall.",
-    "Most of the software I build runs on robots. My senior design project is the software for a robot arm: a Python loop that commands seven motors 200 times a second, a guard that checks every command, and a planner that finds a 3D-printed crack with a wrist camera and traces it.",
-    "In summer 2026 I worked full-time on a humanoid robot. I built the relay that let a pretrained vision-language model steer it from a GPU workstation, and the pipeline that ran the same model through 1,077 simulated episodes. I also trained a walking policy in simulation. It has not yet worked outside simulation.",
+    "Most of the software I build helps robots see and move. My senior design project is a robot arm that finds a 3D-printed crack with its wrist camera, maps it in 3D and traces it. I built the perception around a public crack model, the planner, and the Python loop that commands seven motors 200 times a second.",
+    "In summer 2026 I worked full-time on a humanoid robot. I built the relay that let a pretrained vision-language model steer it from a GPU workstation. In simulation I trained a walking policy with reinforcement learning, and ran it under the same model through 1,077 benchmark episodes. The policy has not yet worked outside simulation.",
+    "The summer before, I trained a detector for hot spots on solar panels with thermal images I rendered in Blender, and got two unsupported robot arms running again.",
     "Closer to the hardware, I have worked in register-level C on an ATmega2560 and in Verilog on an FPGA, and I designed, assembled and programmed a microcontroller board of my own.",
   ],
 
@@ -32,7 +33,7 @@ export const profile = {
   ],
 
   courses:
-    "Data Structures and Algorithms (A-), Advanced Algorithms and Data Structures (A-), Object-Oriented Programming with C++ (A), Computer Organization and Architecture (A-), Microcontrollers (A), Embedded Devices: FPGA Design (A), Digital VLSI Design (A), Intro to Robotics (A).",
+    "Data Structures and Algorithms (A-), Advanced Algorithms and Data Structures (A-), Engineering Statistics (A), Intro to Robotics (A), Object-Oriented Programming with C++ (A), Computer Organization and Architecture (A-), Microcontrollers (A), Embedded Devices: FPGA Design (A), Digital VLSI Design (A).",
 
   honors: [
     "2nd Place, Fort Lewis College Physics & Engineering Symposium (2025). The highest-placing solo project.",
@@ -53,16 +54,16 @@ export const experience: ExperienceItem[] = [
     title: "Senior design, robot arm",
     organization: "Fort Lewis College, advised by Dr. Yiyan Li",
     dateLabel: "Sep 2026 to present",
-    short: "Control software, motor bring-up and all testing for one arm.",
+    short: "Perception, control software, motor bring-up and all testing for one arm.",
     summary:
-      "Brought up seven motors over CAN and built the 200 Hz Python loop that commands them. Built the arm's inverse kinematics and motion generator. The arm finds, maps and traces a 3D-printed crack with a wrist depth camera in 7 of 9 full runs. Every command passes a guard that I test with random commands and with replays of logged runs.",
+      "The arm finds, maps and traces a 3D-printed crack with a wrist depth camera in 7 of 9 full runs. Built the filter that decides which marks are a crack, and a test that scores the detected line against a plate of known shape: 0.45 mm mean error on 12 real frames. Brought up seven motors over CAN and built the 200 Hz Python loop that commands them, the arm's inverse kinematics, and a guard that checks every command.",
     href: "/projects/rebot-crack-inspection/",
   },
   {
     title: "Research assistant, humanoid robot",
     organization: "Fort Lewis College, advised by Dr. Yiyan Li. Full-time, paid, solo project",
     dateLabel: "May to Aug 2026",
-    short: "The relay, the benchmark pipeline and the cart program.",
+    short: "A pretrained model on the live robot, a trained walking policy, and the benchmark that tested both in simulation.",
     summary:
       "Built a relay that let the pretrained NaVILA model steer a Booster K1 humanoid's built-in walker from natural-language commands, with nobody driving. Ran all 1,077 episodes of a simulated navigation benchmark, found errors in my own evaluation setup, and took success from under 1% to 18.3% with pipeline fixes and a retrained walking policy. That policy has not yet worked outside simulation. Built a ROS 2 stack that walks the robot to a cart and circles it to read a QR code.",
     href: "/projects/k1-navila-research/",
@@ -99,10 +100,16 @@ export const experience: ExperienceItem[] = [
 export const skills: SkillGroup[] = [
   { title: "Languages", items: "Python (NumPy, PyTorch), C, C++ and Verilog from coursework" },
   {
+    title: "Machine learning and perception",
+    items:
+      "PyTorch, reinforcement learning (PPO in Isaac Lab), YOLOv8 and YOLO-World detection, segmentation with a pretrained nnU-Net, synthetic training images in Blender, depth cameras and point clouds (Open3D)",
+  },
+  { title: "Evaluation", items: "Scoring against ground truth, confidence intervals and bootstrap, repeat runs" },
+  { title: "Robotics and tools", items: "ROS 2, Isaac Lab, MuJoCo, Linux, Git, Docker" },
+  {
     title: "Embedded",
     items:
       "Register-level C drivers (GPIO, PWM, ADC, UART, SPI, timers, interrupts), CAN bus, board bring-up, oscilloscope, logic analyzer, FPGA (Vivado)",
   },
-  { title: "Tools", items: "Linux, Git, Docker, ROS 2, Isaac Lab, MuJoCo" },
   { title: "Spoken", items: "English; Spanish (conversational)" },
 ];

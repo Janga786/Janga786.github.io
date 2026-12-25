@@ -98,12 +98,12 @@ export const kinematics: Project = {
 
 export const rethinkArms: Project = {
   slug: "legacy-robot-restoration-inspection",
-  title: "Two dead robot arms, and a hotspot detector",
+  title: "A detector trained on rendered images, and two dead robot arms",
   dateLabel: "May to September 2025",
   role: "Solo project. Paid summer research at Fort Lewis College with Dr. Kevin Wedeward.",
-  stack: "Linux, Docker, ROS 1 and ROS 2, Blender, YOLOv8.",
+  stack: "Python, YOLOv8, Blender, ROS 1 and ROS 2, Docker, Linux.",
   summary:
-    "I got a Sawyer and a Baxter arm running again after their maker had gone bankrupt, then used Baxter to hold a thermal camera for a solar-panel hotspot detector that I trained on rendered images.",
+    "I trained a hotspot detector for solar panels on thermal images rendered in Blender, and checked it on real frames from a thermal camera held by a robot arm. First I had to get that robot running again: its maker had gone bankrupt.",
   code: [
     { label: "Troubleshooting guide", href: `${GH}/Baxter-Troubleshooting` },
     { label: "Docker setup", href: `${GH}/Baxter-Sawyer_Work_Station_Windows` },
@@ -131,24 +131,6 @@ export const rethinkArms: Project = {
     },
     {
       kind: "image",
-      src: "/media/thermal-hotspot-1.webp",
-      width: 212,
-      height: 288,
-      alt:
-        "Thermal camera frame of a small two-by-two panel with one bright cell inside a detection box labeled hotspot.",
-      caption: "Saved thermal-camera frame from the check, with the detector's box on the heated cell.",
-    },
-    {
-      kind: "image",
-      src: "/media/thermal-hotspot-2.webp",
-      width: 212,
-      height: 288,
-      alt:
-        "A second thermal camera frame of the same panel from farther away, with a detection box labeled hotspot on one cell.",
-      caption: "A second saved frame, from farther away.",
-    },
-    {
-      kind: "image",
       src: "/media/sawyer-gazebo.webp",
       srcSmall: "/media/sawyer-gazebo-800.webp",
       width: 1600,
@@ -160,19 +142,40 @@ export const rethinkArms: Project = {
   ],
   story: [
     {
+      id: "detector",
+      heading: "The detector",
+      body: [
+        "The detector is meant to find overheated cells in solar panels, in images from a thermal camera. I built a Blender pipeline that renders thermal images of panels, and trained YOLOv8 on them.",
+        "For a check on the real thing, Baxter held the thermal camera over four small test modules while I heated one cell with a heat gun. The detector flagged the hot cell on every saved frame.",
+        "That is one induced hotspot, not a validated detector. I withdrew an earlier validation score because its validation set reused training images.",
+      ],
+      media: [
+        {
+          kind: "image",
+          src: "/media/thermal-hotspot-1.webp",
+          width: 212,
+          height: 288,
+          alt:
+            "Thermal camera frame of a small two-by-two panel with one bright cell inside a detection box labeled hotspot.",
+          caption: "Saved thermal-camera frame from the check, with the detector's box on the heated cell.",
+        },
+        {
+          kind: "image",
+          src: "/media/thermal-hotspot-2.webp",
+          width: 212,
+          height: 288,
+          alt:
+            "A second thermal camera frame of the same panel from farther away, with a detection box labeled hotspot on one cell.",
+          caption: "A second saved frame, from farther away.",
+        },
+      ],
+    },
+    {
       id: "revival",
       heading: "Bringing the arms back",
       body: [
         "Rethink Robotics went bankrupt, and the company that acquired it dropped support. Neither arm worked, and nobody supported them any more.",
         "Sawyer would not boot. I traced it through the BIOS settings to a dead CMOS battery, which had reset the BIOS into an incompatible Secure Boot setting. I got the software update it needed by writing to other universities. The fixes from this work are in a public guide, except the battery one.",
-      ],
-    },
-    {
-      id: "detector",
-      heading: "The detector",
-      body: [
-        "I built a Blender pipeline that renders thermal images of solar panels and trained a YOLOv8 detector on them. For a check on the real thing, Baxter held the thermal camera over four small test modules while I heated one cell with a heat gun. The detector flagged the hot cell on every saved frame.",
-        "That is one induced hotspot, not a validated detector. I withdrew an earlier validation score because its validation set reused training images.",
       ],
     },
   ],
@@ -202,7 +205,7 @@ export const rethinkArms: Project = {
     "Sawyer and Baxter are Rethink Robotics products.",
   ],
   seoDescription:
-    "Two unsupported Rethink Robotics arms brought back to life, one of them from a dead CMOS battery, and a thermal hotspot detector trained on rendered images.",
+    "A thermal hotspot detector for solar panels, trained on images rendered in Blender and checked on real frames, and two unsupported robot arms brought back to life.",
 };
 
 export const xembench: Project = {

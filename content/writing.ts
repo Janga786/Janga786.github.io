@@ -5,6 +5,15 @@ const GH = "https://github.com/Janga786";
 /** Public reports and records. None of these is peer reviewed. */
 export const writing: WritingItem[] = [
   {
+    slug: "arm-detection-real-frames",
+    title: "Inspection arm: crack detection on real frames",
+    typeLabel: "Evaluation",
+    summary:
+      "The detector scored frame by frame on 12 camera frames of a 3D-printed plate with a crack of known shape, before and after the fixes, with what each image scale adds.",
+    link: `${GH}/rebot-crack-vision/blob/32eda02df0a34044dbf669a5047dca457a55bc93/evidence/perception/real-plate-2026-11-12/crack_detection_real.md`,
+    dateLabel: "2026",
+  },
+  {
     slug: "arm-session-records",
     title: "Inspection arm: session records",
     typeLabel: "Run records",

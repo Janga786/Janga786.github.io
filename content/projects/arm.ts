@@ -3,15 +3,19 @@ import { GH, ARM } from "@/content/repos";
 
 export const arm: Project = {
   slug: "rebot-crack-inspection",
-  title: "Control software for a robot arm",
+  title: "Perception and control for a robot arm",
   dateLabel: "September 2026 to present",
   role:
     "Senior design at Fort Lewis College. I am the only one working on this arm; a teammate is building a second one.",
-  stack: "Python, CAN bus, Linux. A pretrained vision model on the GPU.",
+  stack: "Python, a pretrained nnU-Net on the GPU, a depth camera, CAN bus, Linux.",
   summary:
-    "The Python software that drives a seven-motor robot arm. One program plans, another commands the motors 200 times a second and checks every command first. Together they find a 3D-printed crack with a wrist camera, map it and trace it. 7 of 9 full runs finished.",
+    "A robot arm that finds a 3D-printed crack with its wrist camera, maps it in 3D and traces it. I built the perception around a public crack model, the planner, and the Python program that commands seven motors 200 times a second. 7 of 9 full runs finished.",
   code: [
     { label: "Repository", href: ARM },
+    {
+      label: "The crack filter",
+      href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/src/crackvision/crack_filter.py`,
+    },
     {
       label: "The guard",
       href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/packages/arm_guard/src/arm_guard/core.py`,
@@ -22,6 +26,16 @@ export const arm: Project = {
     },
   ],
   media: [
+    {
+      kind: "image",
+      src: "/media/arm-wrist-view-crack.webp",
+      width: 820,
+      height: 590,
+      alt:
+        "View from the arm's wrist camera: a gray plate with a branching crack marked in red, a white line along it, and the tip of the gripper at the bottom.",
+      caption:
+        "The wrist camera's view during a real run, 15 Nov 2026, with the results drawn on it. Red: what the crack model marked on the plate. White line: the path so far of the point below the fingertip, as measured by the camera. Blue: that point now. White ring: the fingertip.",
+    },
     {
       kind: "image",
       src: "/media/arm-wrist-over-plate.webp",
@@ -103,8 +117,81 @@ export const arm: Project = {
       id: "job",
       heading: "The job",
       body: [
+        "The task is to find a crack in the wrist camera's image, turn it into a path in 3D, and follow that path from a few centimeters above the plate.",
         "The arm is a commercial one with six joints and a gripper. Each of its seven motors has its own driver, which holds the position it was last given. My program has to give every motor a new command every 5 ms: a position, a speed, two gains and a torque. A wrong command moves a real arm, and a missing one leaves the motors following the last.",
-        "On top of that is the task: find a crack in the wrist camera's image, turn it into a path in 3D, and follow that path from just above the plate.",
+      ],
+    },
+    {
+      id: "perception",
+      heading: "Finding the crack",
+      body: [
+        "The wrist camera gives a color image and a depth image. A public crack model, an nnU-Net used with its released weights, marks the crack pixels in the color image. I didn't train or fine-tune it. Its output alone is not safe to follow: on my first search it also marked a wire, the edge of a photo and a line of print.",
+        "So every marked region goes through a filter. A region stays only if the model is confident, if it is long and thin, if it is darker than what is around it, if it lies in the surface, and if it is within the camera's working range of 7 to 50 cm.",
+        "That was not enough on 30 October. The arm's first search on real hardware chose the caption printed under a photo of a crack. The letters were three or four pixels tall, so a line of print looked like one thin dark stripe, and the model gave it 0.89, the same as the crack. But print is interrupted by the gaps between letters, and a crack is not. A test for those gaps now rejects all nine caption regions in my saved frames and none of the eight crack regions. I set its threshold on those same frames.",
+      ],
+      links: [
+        {
+          label: "The crack filter",
+          href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/src/crackvision/crack_filter.py`,
+        },
+        {
+          label: "The test for print",
+          href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/src/crackvision/text_veto.py`,
+        },
+      ],
+    },
+    {
+      id: "scoring",
+      heading: "Scoring it on real frames",
+      body: [
+        "Until then I had judged detection on real images by eye. I moved to a 3D-printed plate with a crack of known shape, and four holes that show where the plate is in the image. For 12 frames from the arm's runs on 11 November, that gives the true crack line to compare with.",
+        "The code I had lost the crack completely in 2 of the 12 frames, and found 47% of the main crack line on average. In those two frames a depth check had rejected the crack as raised above the surface, because it fitted one plane to everything around the crack. It now uses the main surface only. The second fix runs the model on an enlarged copy of the image as well, which recovers the thin parts. Together they found 82%. With a third scale it is 86%, and the detected line is 0.45 mm from the true one on average. These figures leave out the crack's side branch.",
+        "My target was 90%, and I missed it. The ends of the crack are 0.6 mm wide, and the model does not see them from 13 to 24 cm away. I also chose the number of scales on these same 12 frames, so 86% may be a little high. A third scale costs time too: 2.5 seconds for a frame instead of 1.7, measured on one frame. So the arm uses three scales for its close scan, and one while it searches.",
+      ],
+      figure: "detection",
+      links: [
+        {
+          label: "Every frame",
+          href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/evidence/perception/real-plate-2026-11-12/crack_detection_real.md`,
+        },
+        {
+          label: "The scoring code",
+          href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/src/crackvision/specimen_eval.py`,
+        },
+      ],
+    },
+    {
+      id: "mapping",
+      heading: "From pixels to a path in 3D",
+      body: [
+        "The filtered region is thinned to a line one pixel wide and turned into an ordered path with branches. Then each pixel needs a place in 3D.",
+        "The depth image can't give that at the crack itself. On this plate the camera reads only 5 to 11% of the groove's real depth, because its stereo matching fills the groove in. So the program fits small planes to the depth beside the crack and finds where each pixel's line of sight meets the plane. That puts the path on the surface and also gives the direction the tool should point. On 140 rendered test images it placed every point of the path. The first version, which read the depth in a ring around each pixel, placed 77%.",
+      ],
+      links: [
+        {
+          label: "The lift to 3D",
+          href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/src/crackvision/crack_path3d.py`,
+        },
+        {
+          label: "Groove depth on the real plate",
+          href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/evidence/perception/real-plate-2026-11-12/README.md`,
+        },
+      ],
+    },
+    {
+      id: "audit",
+      heading: "A 7 cm error in the camera pose",
+      body: [
+        "On 11 November the tool passed a median 3.2 and 4.2 mm from the crack in two runs, which looked good. In another run, planned from higher up, it was 13.9 mm off. I rebuilt each plan from the logs and measured it against the crack's position on the plate. The planned paths were 64 to 87 mm to the side.",
+        "The model of how the camera is mounted was about 70 mm wrong. A wrong tool point and a tilted approach pushed the other way, so the errors mostly canceled, and from higher up they did not.",
+        "I estimated the camera's pose again from data and added a check that uses only the camera. In the nine full runs after that, seven traced the crack, with a camera-measured median offset of 1.0 to 7.2 mm. In the other two, one search found no crack, and the planner held back one trace because the plate was too far out. The crack's true position here comes from a camera pose I fitted to the same views, so this is a consistency check, not an independent one.",
+      ],
+      links: [
+        {
+          label: "The audit",
+          href:
+            `${ARM}/blob/main/evidence/operator/smooth-run-2026-11-11/trace_accuracy_audit_2026-11-12/README.md`,
+        },
       ],
     },
     {
@@ -131,9 +218,9 @@ export const arm: Project = {
       id: "timing",
       heading: "Loop timing",
       body: [
-        "The loop sleeps until the next 5 ms mark, so a median of 5.0 ms says little. The slow cycles matter more. In October's logs, 346 of 200,630 cycles took between 12.1 and 16.6 ms, about one every three seconds, and none fell between 8.1 and 12.1. If the loop had only woken up late, the next cycle would have been short, because the schedule stays fixed. That never happened, so the time is lost while the cycle does its work. The operating system interrupting that work would look the same. The slow cycles come at irregular intervals, which argues against a fixed timer. I have not timed the steps separately, so I don't know the cause yet.",
+        "The loop sleeps until the next 5 ms mark, so a median of 5.0 ms says little. The slow cycles matter more. In October's logs, 346 of 200,630 cycles took between 12.1 and 16.6 ms, about one every three seconds. If the loop had only woken up late, the next cycle would have been short, because the schedule stays fixed. That never happened, so the time is lost while the cycle does its work, or while the operating system interrupts it. I have not timed the steps separately, so I don't know the cause yet.",
         "The crack runs in November were slower in one phase. In the full runs of 15 November, 99% of cycles were 5.2 ms or less while the arm moved, and the worst was 20 ms. In long holds, while the program prepared the next piece of motion, the average cycle was 10 to 11 ms and the p99 21 to 22 ms. Over whole runs on 18 November the p99 was 17 to 18 ms.",
-        "In those holds a background thread checks the next piece. It runs in the same Python process as the loop, and both need Python's interpreter lock. That is the likely cause; the logs don't prove it, and an earlier note of mine also lists the camera and the vision model. In one 9-second hold on 11 November, no gap passed 10 ms for the first 4.7 seconds, with the planner already running the vision model. The long gaps began when the next piece arrived to be checked. After those runs I made the check pause regularly and shortened the interval at which Python switches threads. The figures from 15 and 18 November are from after that change, and on 21 November the longest gap in each crack-trace run was still 24 to 35 ms. The longest in these logs, 40.6 ms, was in a run with the on-screen viewer on. A separate process would be the clean fix, and I have not built it.",
+        "In those holds a background thread checks the next piece. It runs in the same Python process as the loop, and both need Python's interpreter lock. That is the likely cause; the logs don't prove it, and an earlier note of mine also lists the camera and the vision model. In one 9-second hold on 11 November, no gap passed 10 ms for the first 4.7 seconds, with the planner already running the vision model. The long gaps began when the next piece arrived to be checked. After those runs I made the check pause regularly and shortened the interval at which Python switches threads. The figures from 15 and 18 November are from after that change, and on 21 November the longest gap in each crack-trace run was still 24 to 35 ms. A separate process would be the clean fix, and I have not built it.",
         "If a gap passes 50 ms, the runner stops the task and parks the arm. This is an ordinary Ubuntu workstation, not a real-time system. A late cycle costs little while the arm holds still, because each motor keeps its last position. About a third of October's slow cycles came while the arm was following a path, and I have not measured what they cost there.",
       ],
       figure: "loop",
@@ -176,22 +263,6 @@ export const arm: Project = {
       ],
     },
     {
-      id: "audit",
-      heading: "A 7 cm error in the camera pose",
-      body: [
-        "On 11 November the tool passed a median 3.2 and 4.2 mm from the crack in two runs, which looked good. In another run, planned from higher up, it was 13.9 mm off. I rebuilt each plan from the logs and measured it against the crack's position on the plate. The planned paths were 64 to 87 mm to the side.",
-        "The model of how the camera is mounted was about 70 mm wrong. A wrong tool point and a tilted approach pushed the other way, so the errors mostly canceled, and from higher up they did not.",
-        "I estimated the camera's pose again from data and added a check that uses only the camera. In the nine full runs after that, seven traced the crack, with a camera-measured median offset of 1.0 to 7.2 mm. In the other two, one search found no crack, and the planner held back one trace because the plate was too far out. The crack's true position here comes from a camera pose I fitted to the same views, so this is a consistency check, not an independent one.",
-      ],
-      links: [
-        {
-          label: "The audit",
-          href:
-            `${ARM}/blob/main/evidence/operator/smooth-run-2026-11-11/trace_accuracy_audit_2026-11-12/README.md`,
-        },
-      ],
-    },
-    {
       id: "friction",
       heading: "Gravity and friction model",
       body: [
@@ -222,6 +293,17 @@ export const arm: Project = {
       source2: {
         label: "Session record, 18 Nov",
         href: `${ARM}/blob/main/evidence/operator/lab-session-2026-11-18/README.md`,
+      },
+    },
+    {
+      label: "Detected crack line against the true one, 12 real camera frames, 11 Nov",
+      value: "0.45 mm mean error",
+      detail:
+        "0.98 mm at the 95th percentile. 86% of the main crack line was found within 1 mm, 80% in the worst frame, against my target of 90%. The side branch is not counted. Pixel precision is 0.83. Frames taken by the arm at 13 to 24 cm and scored afterwards on a workstation. The public model as released, with my filter and three image scales, the setting for the arm's close scan. The number of scales was chosen on the same 12 frames, so this is not a held-out score. One 3D-printed plate.",
+      where: "hardware",
+      source: {
+        label: "Every frame",
+        href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/evidence/perception/real-plate-2026-11-12/crack_detection_real.md`,
       },
     },
     {
@@ -332,7 +414,8 @@ export const arm: Project = {
     },
   ],
   limits: [
-    "One 3D-printed plate on a bench. No concrete and no bridge. The tool hovers above the plate and does not touch it.",
+    "If the motor program dies, the motors keep following their last command until someone cuts the power. They have no timeout set.",
+    "One 3D-printed plate on a bench. No concrete and no bridge, for the detection as well as the tracing. The tool hovers above the plate and does not touch it.",
     "Code that calls the motor library's C interface directly would go around the guard.",
     "The camera read the tool about 6 mm to the side of the crack's centerline on 21 Nov with the friction model, and 3.7 mm with the earlier feed-forward. The cause is not verified.",
     "The nine friction-model traces and the three earlier-feed-forward traces ran in separate blocks of the 21 Nov session, in random order within each block. They were not interleaved. The motors also warmed up during the session (rotors at 23 to 36 °C through run 21, up to 44 °C in the later trace and path runs), and the three earlier-feed-forward traces came late, so the two sets differ in temperature too.",
@@ -346,5 +429,5 @@ export const arm: Project = {
     "The open-source motorbridge library sends the CAN messages, through a USB-to-CAN adapter. I built what decides and checks each command.",
   ],
   seoDescription:
-    "Python software for a seven-motor robot arm: a 200 Hz control loop with its timing distribution, a guard that checks every command, and a planner that finds, maps and traces a 3D-printed crack.",
+    "A robot arm that finds, maps and traces a 3D-printed crack: the filter around a public crack model, its score on real camera frames, the path in 3D, and the 200 Hz loop that drives the motors.",
 };

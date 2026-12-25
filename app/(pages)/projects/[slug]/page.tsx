@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DetectionRecall } from "@/components/DetectionRecall";
 import { Figure } from "@/components/Figure";
 import { Flow } from "@/components/Flow";
 import { LoopHistogram } from "@/components/LoopHistogram";
@@ -69,6 +70,12 @@ function LoopTiming() {
 }
 
 const figures: Record<FigureName, React.ReactNode> = {
+  detection: (
+    <DetectionRecall
+      wide={[824, 280]}
+      caption="One pair of dots per frame, sorted by the earlier result. Found means a detection within 1 mm of the true main crack line; the side branch is not counted. The later dots are from the version with two image scales. With three the average is 86%, lowest frame 80%."
+    />
+  ),
   loop: <LoopTiming />,
   "trace-error": <TraceErrorPlot />,
   "benchmark-runs": <RunsTable />,
@@ -134,7 +141,7 @@ function Links({ links }: { links: SourceLink[] }) {
 function Media({ items }: { items: MediaItem[] }) {
   const size = (m: MediaItem) => (m.height > m.width ? "tall" : m.width < 520 ? "tiny" : undefined);
   return (
-    <div className="media">
+    <div className={items.every((m) => m.width < 300) ? "media small-media" : "media"}>
       {items.map((m) => (
         <Figure key={m.src} media={m} className={size(m)} />
       ))}

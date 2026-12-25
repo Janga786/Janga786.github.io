@@ -37,7 +37,7 @@ export interface MediaItem {
 }
 
 /** Charts and diagrams that a story section can show. */
-export type FigureName = "arm-flow" | "loop" | "trace-error" | "benchmark-runs" | "relay-flow" | "sampler-flow";
+export type FigureName = "detection" | "arm-flow" | "loop" | "trace-error" | "benchmark-runs" | "relay-flow" | "sampler-flow";
 
 /** One titled part of a project page. */
 export interface StorySection {

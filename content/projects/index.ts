@@ -9,11 +9,11 @@ import { kinematics, musicDatabase, pointClouds, rethinkArms, xembench } from ".
 export const projects: Project[] = [
   arm,
   humanoid,
-  embedded,
-  hexapod,
-  kinematics,
   rethinkArms,
   xembench,
+  hexapod,
+  embedded,
+  kinematics,
   pointClouds,
   musicDatabase,
 ];

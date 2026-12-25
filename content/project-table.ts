@@ -12,26 +12,27 @@ export interface ProjectRow {
   code?: NavItem;
 }
 
+const armPage = "/projects/rebot-crack-inspection/";
 const humanoid = "/projects/k1-navila-research/";
 const labs = "/projects/embedded-hardware-systems/";
 
 export const mainProjects: ProjectRow[] = [
   {
-    name: "Control software for a robot arm",
-    page: "/projects/rebot-crack-inspection/",
-    stack: "Python, CAN bus. 2026",
-    does: "One program plans, another commands seven motors 200 times a second and checks every command first. Finds a 3D-printed crack with a wrist camera, maps it and traces it.",
+    name: "Crack detection for a robot arm",
+    page: `${armPage}#perception`,
+    stack: "Python, nnU-Net, depth camera. 2026",
+    does: "Finds a crack in a wrist camera's image, rejects what only looks like one, and turns it into a 3D path that the arm traces. The crack model is public; I built what goes around it.",
     results: [
+      ["0.45 mm", "mean error of the detected line in 12 real frames, with 86% of the main crack line found against a 90% target"],
       ["7 of 9", "full find, map and trace runs"],
-      ["17 to 18 ms at p99", "loop period over whole crack runs on 18 November, against a 5 ms target; 5.2 ms while moving, slower in long holds"],
     ],
     code: { label: "GitHub", href: ARM },
   },
   {
-    name: "Benchmark pipeline",
-    page: `${humanoid}#benchmark`,
+    name: "Walking policy and benchmark",
+    page: `${humanoid}#training`,
     stack: "Python, PyTorch, Isaac Lab. 2026",
-    does: "Runs a pretrained navigation model through 1,077 episodes on a simulated humanoid. I found bugs in my own evaluator that cut early episodes short.",
+    does: "I trained a humanoid's walking policy with reinforcement learning and ran it under a pretrained navigation model for 1,077 simulated episodes. I found bugs in my own evaluator that cut early episodes short.",
     results: [
       ["18.3%", "success in simulation, from under 1%, after fixes and a retrained walking policy; published results on this benchmark run from 24.4% to 50.2%"],
       ["33 of 300", "episodes changed outcome between two identical runs"],
@@ -39,15 +40,32 @@ export const mainProjects: ProjectRow[] = [
     code: { label: "GitHub", href: K1 },
   },
   {
-    name: "Robot to GPU relay",
+    name: "Vision-language model on a humanoid",
     page: `${humanoid}#relay`,
     stack: "Python, TCP. 2026",
-    does: "Sends a humanoid's camera frames to a workstation, where a pretrained model picks the next move, and sends the answer to the robot's built-in walker.",
+    does: "Sends the robot's camera frames to a GPU workstation, where a pretrained model picks the next move, and sends the answer to the robot's built-in walker.",
     results: [
       ["about 350 ms", "per model call; the full path from camera to robot is not measured"],
       ["2 episodes", "live, with nobody driving; a demonstration, not scored"],
     ],
     code: { label: "GitHub", href: RELAY },
+  },
+  {
+    name: "Control software for the arm",
+    page: `${armPage}#processes`,
+    stack: "Python, CAN bus. 2026",
+    does: "One program plans, another commands seven motors 200 times a second and checks every command first.",
+    results: [
+      ["17 to 18 ms at p99", "loop period over whole crack runs on 18 November, against a 5 ms target; the slow part is long holds"],
+    ],
+    code: { label: "GitHub", href: ARM },
+  },
+  {
+    name: "Hotspot detector",
+    page: "/projects/legacy-robot-restoration-inspection/",
+    stack: "Python, YOLOv8, Blender. 2025",
+    does: "Looks for overheated solar cells in thermal images. Trained on images I rendered in Blender.",
+    results: [["one heated cell", "flagged in every saved frame; a check on real frames, not an accuracy figure"]],
   },
   {
     name: "Cart finder",
@@ -68,6 +86,37 @@ export const mainProjects: ProjectRow[] = [
 ];
 
 export const smallerProjects: ProjectRow[] = [
+  {
+    name: "xembench",
+    page: "/projects/xembench/",
+    stack: "Python, PyTorch, ManiSkill3. 2026",
+    does: "A simulation benchmark for one control interface on two robot bodies. 6,550 evaluation episodes so far; every transfer test scored 0%, and the baselines are too weak to say why.",
+    results: [],
+    code: { label: "GitHub", href: XEM },
+  },
+  {
+    name: "C++17 algorithms",
+    stack: "C++. Coursework, 2025",
+    does: "Seven small programs: union-find, Kruskal and Prim, topological sort, radix sort, Huffman coding, an optimal search tree and a maze.",
+    results: [],
+    code: { label: "GitHub", href: CPP },
+  },
+  {
+    name: "Point-cloud size and rotation",
+    page: "/projects/clida-lidar-motion/",
+    stack: "Python, Open3D. Team project, 2024",
+    does: "My algorithms for an object's size, orientation and rotation rate. Tested on made-up boxes, not validated on real captures.",
+    results: [],
+    code: { label: "GitHub", href: LIDAR },
+  },
+  {
+    name: "Kinematics library",
+    page: "/projects/kuka-kr6-kinematics/",
+    stack: "Python. Course final, 2026",
+    does: "Forward and inverse kinematics for an industrial arm, the main formulas checked against a second method. 39 tests run in CI.",
+    results: [],
+    code: { label: "GitHub", href: KUKA },
+  },
   {
     name: "Register-level C labs",
     page: `${labs}#atmega`,
@@ -93,43 +142,12 @@ export const smallerProjects: ProjectRow[] = [
     code: { label: "GitHub", href: FPGA },
   },
   {
-    name: "C++17 algorithms",
-    stack: "C++. Coursework, 2025",
-    does: "Seven small programs: union-find, Kruskal and Prim, topological sort, radix sort, Huffman coding, an optimal search tree and a maze.",
-    results: [],
-    code: { label: "GitHub", href: CPP },
-  },
-  {
-    name: "Kinematics library",
-    page: "/projects/kuka-kr6-kinematics/",
-    stack: "Python. Course final, 2026",
-    does: "Forward and inverse kinematics for an industrial arm, the main formulas checked against a second method. 39 tests run in CI.",
-    results: [],
-    code: { label: "GitHub", href: KUKA },
-  },
-  {
-    name: "Two dead robot arms, and a hotspot detector",
-    page: "/projects/legacy-robot-restoration-inspection/",
-    stack: "Linux, ROS, Blender, YOLOv8. 2025",
-    does: "Brought back two arms with no vendor support, one from a flat BIOS battery. Trained a thermal detector on rendered images; the check on real frames was qualitative.",
+    name: "Two dead robot arms",
+    page: "/projects/legacy-robot-restoration-inspection/#revival",
+    stack: "Linux, ROS, Docker. 2025",
+    does: "Brought back two arms with no vendor support, one from a dead CMOS battery.",
     results: [],
     code: { label: "Repair guide", href: `${GH}/Baxter-Troubleshooting` },
-  },
-  {
-    name: "xembench",
-    page: "/projects/xembench/",
-    stack: "Python, PyTorch, ManiSkill3. 2026",
-    does: "A simulation benchmark for one control interface on two robot bodies. 6,550 evaluation episodes so far; every transfer test scored 0%, and the baselines are too weak to say why.",
-    results: [],
-    code: { label: "GitHub", href: XEM },
-  },
-  {
-    name: "Point-cloud size and rotation",
-    page: "/projects/clida-lidar-motion/",
-    stack: "Python, Open3D. Team project, 2024",
-    does: "My algorithms for an object's size, orientation and rotation rate. Tested on made-up boxes, not validated on real captures.",
-    results: [],
-    code: { label: "GitHub", href: LIDAR },
   },
   {
     name: "Radio station music database",
