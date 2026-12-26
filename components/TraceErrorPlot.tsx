@@ -72,7 +72,7 @@ export function TraceErrorPlot() {
   const ticks = Array.from({ length: MAX_MM + 1 }, (_, i) => i);
 
   return (
-    <figure style={{ maxWidth: 560 }}>
+    <figure className="panel narrow">
       <p className="fig-title">Distance between planned and measured gripper position, one dot per trace</p>
       {rows.map((row) => (
         <div key={row.name}>
@@ -100,7 +100,7 @@ export function TraceErrorPlot() {
               strokeDasharray="3 3"
             />
             {swarm(row.traces).map(({ cx, cy, t }) => (
-              <circle key={t.run} cx={cx} cy={cy} r={R} fill={row.color} stroke="var(--bg)" strokeWidth="2">
+              <circle key={t.run} cx={cx} cy={cy} r={R} fill={row.color} stroke="var(--surface)" strokeWidth="2">
                 <title>{`Run ${t.run}: ${t.mm.toFixed(2)} mm rms`}</title>
               </circle>
             ))}
