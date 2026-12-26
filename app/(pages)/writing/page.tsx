@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IconOut } from "@/components/Icons";
 import { writing } from "@/content/writing";
 import { pageMetadata } from "@/lib/seo";
 
@@ -18,22 +19,24 @@ export default function WritingPage() {
       <p className="lead intro">
         The documents behind the numbers on this site, all in my public repositories. None is peer reviewed.
       </p>
-      <section className="block">
-        <dl className="rows wide">
-          {writing.map((w) => (
-            <div key={w.slug}>
-              <dt>
-                {w.typeLabel}, {w.dateLabel}
-              </dt>
-              <dd>
-                <a href={w.link}>{w.title}</a>
-                <br />
-                {w.summary}
-              </dd>
+      <ul className="timeline block">
+        {writing.map((w) => (
+          <li key={w.slug}>
+            <span className="when">
+              {w.typeLabel}, {w.dateLabel}
+            </span>
+            <div>
+              <h2>
+                <a href={w.link}>
+                  {w.title}
+                  <IconOut />
+                </a>
+              </h2>
+              <p>{w.summary}</p>
             </div>
-          ))}
-        </dl>
-      </section>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

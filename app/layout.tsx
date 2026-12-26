@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/content/profile";
 import { siteConfig } from "@/content/site-config";
@@ -7,7 +7,8 @@ import { email, socials } from "@/content/socials";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
 // Downloaded at build time and served from this site.
-const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap" });
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -20,8 +21,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#121415" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f6f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#090b0c" },
   ],
   colorScheme: "light dark",
 };
@@ -33,6 +34,7 @@ const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
+  jobTitle: profile.title,
   url: absoluteUrl("/"),
   email: `mailto:${email}`,
   description: siteConfig.description,
@@ -42,7 +44,7 @@ const person = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+    <html lang="en" className={archivo.variable + " " + mono.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

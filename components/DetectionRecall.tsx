@@ -47,10 +47,12 @@ function Plot({ w, h, className }: { w: number; h: number; className?: string })
         my target, {TARGET}%
       </text>
       {frames.map(([before, after], i) => (
-        <g key={i}>
+        <g key={i} className="pt">
+          <title>{Math.round(before) + "% before, " + Math.round(after) + "% after"}</title>
+          <rect x={x(i) - step / 2} y={top} width={step} height={h - top - bottom} fill="transparent" />
           <line x1={x(i)} x2={x(i)} y1={y(before)} y2={y(after)} stroke="var(--muted)" strokeWidth="1" />
-          <circle cx={x(i)} cy={y(before)} r="5.5" fill="var(--mark-2)" stroke="var(--bg)" strokeWidth="1.5" />
-          <circle cx={x(i)} cy={y(after)} r="5.5" fill="var(--mark)" stroke="var(--bg)" strokeWidth="1.5" />
+          <circle cx={x(i)} cy={y(before)} r="5.5" fill="var(--mark-2)" stroke="var(--surface)" strokeWidth="2" />
+          <circle cx={x(i)} cy={y(after)} r="5.5" fill="var(--mark)" stroke="var(--surface)" strokeWidth="2" />
         </g>
       ))}
       <text x={x(1) + 12} y={y(0) - 8}>
@@ -65,7 +67,7 @@ function Plot({ w, h, className }: { w: number; h: number; className?: string })
 
 export function DetectionRecall({ wide, caption }: { wide: [number, number]; caption: React.ReactNode }) {
   return (
-    <figure>
+    <figure className="panel">
       <p className="fig-title">Share of the main crack line found in each camera frame</p>
       <p className="small key">
         <span className="dot dot-2" /> before two fixes, {mean(0)}% on average

@@ -18,10 +18,11 @@ export default function NotFound() {
     <>
       <SiteHeader />
       <main id="main" tabIndex={-1} className="wrap page">
+        <p className="kicker">404</p>
         <h1>There is no page at this address.</h1>
-        <p className="intro">
-          Try the <Link href="/">home page</Link> or the{" "}
-          <Link href="/projects/">list of projects</Link>, or open <a href="/resume.pdf">my resume</a>.
+        <p className="lead intro">
+          Try the <Link href="/">home page</Link> or the <Link href="/projects/">list of projects</Link>, or open{" "}
+          <a href="/resume.pdf">my resume</a>.
         </p>
       </main>
       <SiteFooter />

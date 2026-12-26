@@ -10,6 +10,8 @@ export interface ProjectRow {
   /** Measured or counted outcomes only. A row without one leaves this empty. */
   results: [value: string, what: string][];
   code?: NavItem;
+  /** Thumbnail for the work page. The title beside it says what it is. */
+  image?: string;
 }
 
 const armPage = "/projects/rebot-crack-inspection/";
@@ -19,6 +21,7 @@ const labs = "/projects/embedded-hardware-systems/";
 export const mainProjects: ProjectRow[] = [
   {
     name: "Crack detection for a robot arm",
+    image: "/media/arm-wrist-loop-poster.webp",
     page: `${armPage}#perception`,
     stack: "Python, nnU-Net, depth camera. 2026",
     does: "Finds a crack in a wrist camera's image, rejects what only looks like one, and turns it into a 3D path that the arm traces. The crack model is public; I built what goes around it.",
@@ -30,6 +33,7 @@ export const mainProjects: ProjectRow[] = [
   },
   {
     name: "Walking policy and benchmark",
+    image: "/media/k1-sim-red-box-800.webp",
     page: `${humanoid}#training`,
     stack: "Python, PyTorch, Isaac Lab. 2026",
     does: "I trained a humanoid's walking policy with reinforcement learning and ran it under a pretrained navigation model for 1,077 simulated episodes. I found bugs in my own evaluator that cut early episodes short.",
@@ -41,6 +45,7 @@ export const mainProjects: ProjectRow[] = [
   },
   {
     name: "Vision-language model on a humanoid",
+    image: "/media/k1-walk-to-volleyball-poster.webp",
     page: `${humanoid}#relay`,
     stack: "Python, TCP. 2026",
     does: "Sends the robot's camera frames to a GPU workstation, where a pretrained model picks the next move, and sends the answer to the robot's built-in walker.",
@@ -52,31 +57,27 @@ export const mainProjects: ProjectRow[] = [
   },
   {
     name: "Control software for the arm",
+    image: "/media/arm-wrist-over-plate-800.webp",
     page: `${armPage}#processes`,
     stack: "Python, CAN bus. 2026",
     does: "One program plans, another commands seven motors 200 times a second and checks every command first.",
     results: [
       ["17 to 18 ms at p99", "loop period over whole crack runs on 18 November, against a 5 ms target; the slow part is long holds"],
+      ["180,000", "random commands in the guard's tests"],
     ],
     code: { label: "GitHub", href: ARM },
   },
   {
     name: "Hotspot detector",
+    image: "/media/baxter-over-panel-800.webp",
     page: "/projects/legacy-robot-restoration-inspection/",
     stack: "Python, YOLOv8, Blender. 2025",
     does: "Looks for overheated solar cells in thermal images. Trained on images I rendered in Blender.",
     results: [["one heated cell", "flagged in every saved frame; a check on real frames, not an accuracy figure"]],
   },
   {
-    name: "Cart finder",
-    page: `${humanoid}#cart`,
-    stack: "Python, ROS 2, YOLO-World. 2026",
-    does: "Walks the same humanoid to a cart, stops about 1 m away and circles it to read a QR code.",
-    results: [["about 25", "supervised live runs; no success rate claimed"]],
-    code: { label: "GitHub", href: CART },
-  },
-  {
     name: "Six-legged robot firmware",
+    image: "/media/hexapod-sand-800.webp",
     page: "/projects/hexapod-nasa-challenge/",
     stack: "Arduino C, Python. 2025 to 2026. Led a team of four",
     does: "I extended an open-source firmware: one loop reads the sensors, takes commands and drives 18 servos. A separate gait simulator in Python has not driven the robot.",
@@ -86,6 +87,14 @@ export const mainProjects: ProjectRow[] = [
 ];
 
 export const smallerProjects: ProjectRow[] = [
+  {
+    name: "Cart finder",
+    page: `${humanoid}#cart`,
+    stack: "Python, ROS 2, YOLO-World. 2026",
+    does: "Walks the same humanoid to a cart, stops about 1 m away and circles it to read a QR code.",
+    results: [["about 25", "supervised live runs; no success rate claimed"]],
+    code: { label: "GitHub", href: CART },
+  },
   {
     name: "xembench",
     page: "/projects/xembench/",

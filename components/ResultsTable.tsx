@@ -25,7 +25,7 @@ export function ResultsTable({ rows, caption }: { rows: ResultRow[]; caption: st
             <th scope="row">{row.label}</th>
             <td>
               <strong>{row.value}</strong>
-              <div className="small">{whereText[row.where]}</div>
+              <span className={"where " + row.where}>{whereText[row.where]}</span>
             </td>
             <td>
               {row.detail}

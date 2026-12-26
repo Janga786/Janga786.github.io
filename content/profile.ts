@@ -2,18 +2,33 @@ import type { ExperienceItem, SkillGroup } from "@/lib/types";
 
 /** The one place for the role and season I am looking for. Every page and link preview reads it from here. */
 export const internship = {
+  short: "Summer 2027 internship",
   role: "Summer 2027 internship in machine learning, perception or software engineering",
   dates: "Available May 6 to August 2027",
 } as const;
 export const availability = `Looking for a ${internship.role}. ${internship.dates}.`;
 
+/** Courses and grades, in the order the site lists them. */
+export const courseList: [name: string, grade: string][] = [
+  ["Data Structures and Algorithms", "A-"],
+  ["Advanced Algorithms and Data Structures", "A-"],
+  ["Engineering Statistics", "A"],
+  ["Intro to Robotics", "A"],
+  ["Object-Oriented Programming with C++", "A"],
+  ["Computer Organization and Architecture", "A-"],
+  ["Microcontrollers", "A"],
+  ["Embedded Devices: FPGA Design", "A"],
+  ["Digital VLSI Design", "A"],
+];
+
 /** Who I am, in the wording of my resume. */
 export const profile = {
   name: "Jangara Bliss",
-  line: "Software engineer and computer engineering senior. I build perception and machine learning software for robots.",
+  title: "Robotics engineer",
+  line: "Robotics engineer and computer engineering senior. I build perception and machine learning software for robots.",
 
   bio: [
-    "I'm a computer engineering senior at Fort Lewis College in Durango, Colorado. I graduate in May 2027 and start the MSE in Robotics at the University of Pennsylvania that fall.",
+    "I'm a robotics engineer and a computer engineering senior at Fort Lewis College in Durango, Colorado. I graduate in May 2027 and start the MSE in Robotics at the University of Pennsylvania that fall.",
     "Most of the software I build helps robots see and move. My senior design project is a robot arm that finds a 3D-printed crack with its wrist camera, maps it in 3D and traces it. I built the perception around a public crack model, the planner, and the Python loop that commands seven motors 200 times a second.",
     "In summer 2026 I worked full-time on a humanoid robot. I built the relay that let a pretrained vision-language model steer it from a GPU workstation. In simulation I trained a walking policy with reinforcement learning, and ran it under the same model through 1,077 benchmark episodes. The policy has not yet worked outside simulation.",
     "The summer before, I trained a detector for hot spots on solar panels with thermal images I rendered in Blender, and got two unsupported robot arms running again.",
@@ -32,8 +47,7 @@ export const profile = {
     },
   ],
 
-  courses:
-    "Data Structures and Algorithms (A-), Advanced Algorithms and Data Structures (A-), Engineering Statistics (A), Intro to Robotics (A), Object-Oriented Programming with C++ (A), Computer Organization and Architecture (A-), Microcontrollers (A), Embedded Devices: FPGA Design (A), Digital VLSI Design (A).",
+  courses: courseList.map(([name, grade]) => name + " (" + grade + ")").join(", ") + ".",
 
   honors: [
     "2nd Place, Fort Lewis College Physics & Engineering Symposium (2025). The highest-placing solo project.",

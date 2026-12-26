@@ -27,26 +27,6 @@ export const arm: Project = {
   ],
   media: [
     {
-      kind: "image",
-      src: "/media/arm-wrist-view-crack.webp",
-      width: 820,
-      height: 590,
-      alt:
-        "View from the arm's wrist camera: a gray plate with a branching crack marked in red, a white line along it, and the tip of the gripper at the bottom.",
-      caption:
-        "The wrist camera's view during a real run, 15 Nov 2026, with the results drawn on it. Red: what the crack model marked on the plate. White line: the path so far of the point below the fingertip, as measured by the camera. Blue: that point now. White ring: the fingertip.",
-    },
-    {
-      kind: "image",
-      src: "/media/arm-wrist-over-plate.webp",
-      srcSmall: "/media/arm-wrist-over-plate-800.webp",
-      width: 1280,
-      height: 720,
-      alt:
-        "Close view of the arm's wrist: a black camera housing and a green gripper hovering a few centimeters above a gray plate with a crack-shaped groove.",
-      caption: "The wrist camera and gripper over the 3D-printed crack plate.",
-    },
-    {
       kind: "video",
       src: "/media/arm-inspection-run.mp4",
       seconds: 50,
@@ -57,6 +37,16 @@ export const arm: Project = {
         "Replay of an inspection run: three wrist-camera views with the crack highlighted, a 3D view of the arm planning its path, the trace along the crack with distance readouts, and a results summary.",
       caption:
         "Replay of one full run on the real arm (15 Nov 2026), built from the arm's own camera frames and logs. The 3D arm is drawn from logged joint data; it is not footage. The on-screen numbers are from that single run, which used the earlier feed-forward. The 21 Nov session figures are in the table above.",
+    },
+    {
+      kind: "image",
+      src: "/media/arm-wrist-over-plate.webp",
+      srcSmall: "/media/arm-wrist-over-plate-800.webp",
+      width: 1280,
+      height: 720,
+      alt:
+        "Close view of the arm's wrist: a black camera housing and a green gripper hovering a few centimeters above a gray plate with a crack-shaped groove.",
+      caption: "The wrist camera and gripper over the 3D-printed crack plate.",
     },
     {
       kind: "image",
@@ -137,6 +127,18 @@ export const arm: Project = {
         {
           label: "The test for print",
           href: `${ARM}/blob/32eda02df0a34044dbf669a5047dca457a55bc93/src/crackvision/text_veto.py`,
+        },
+      ],
+      media: [
+        {
+          kind: "image",
+          src: "/media/arm-wrist-view-crack.webp",
+          width: 820,
+          height: 590,
+          alt:
+            "View from the arm's wrist camera: a gray plate with a branching crack marked in red, a white line along it, and the tip of the gripper at the bottom.",
+          caption:
+            "The wrist camera's view during a real run, 15 Nov 2026, with the results drawn on it. Red: what the crack model marked on the plate. White line: the path so far of the point below the fingertip, as measured by the camera. Blue: that point now. White ring: the fingertip.",
         },
       ],
     },
