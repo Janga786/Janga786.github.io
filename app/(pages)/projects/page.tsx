@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { IconArrow } from "@/components/Icons";
 import { mainProjects, smallerProjects, type ProjectRow } from "@/content/project-table";
 import { pageMetadata } from "@/lib/seo";
 
@@ -12,60 +13,100 @@ export const metadata: Metadata = {
   ...pageMetadata({ path: "/projects/", title: "Projects | Jangara Bliss", description }),
 };
 
-function Table({ rows, caption, results }: { rows: ProjectRow[]; caption: string; results?: boolean }) {
+function Cards({ rows }: { rows: ProjectRow[] }) {
   return (
-    <table className={results ? "grid-table work-table" : "grid-table work-table no-results"}>
-      <caption className="vh">{caption}</caption>
-      <thead>
-        <tr>
-          <th scope="col">Project</th>
-          <th scope="col">What it does</th>
-          {results ? <th scope="col">Result</th> : null}
-          <th scope="col">Code</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row.name}>
-            <th scope="row">
-              {row.page ? <Link href={row.page}>{row.name}</Link> : row.name}
-              <span className="small">{row.stack}</span>
-            </th>
-            <td>{row.does}</td>
-            {results ? (
-              <td>
-                {row.results.map(([value, what]) => [
-                  <strong key={value}>{value}</strong>,
-                  <div key={what} className="small">
-                    {what}
-                  </div>,
-                ])}
-              </td>
+    <div className="cards">
+      {rows.map((row, i) => (
+        <article key={row.name} className="card">
+          {row.image ? (
+            <div className="card-media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={row.image} alt="" loading={i < 3 ? "eager" : "lazy"} decoding="async" />
+            </div>
+          ) : null}
+          <div className="card-body">
+            <h3>{row.page ? <Link href={row.page}>{row.name}</Link> : row.name}</h3>
+            <p>{row.does}</p>
+            {row.results.length ? (
+              <ul className="stats">
+                {row.results.map(([value, what]) => (
+                  <li key={value}>
+                    <b>{value}</b>
+                    <span>{what}</span>
+                  </li>
+                ))}
+              </ul>
             ) : null}
-            <td>{row.code ? <a href={row.code.href}>{row.code.label}</a> : <span className="small">Not public</span>}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+            <ul className="tags" aria-label="Built with">
+              {row.stack.split(/\.\s+|,\s+/).map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="actions">
+              {row.page ? (
+                <span className="arrow" aria-hidden="true">
+                  Read the write-up
+                  <IconArrow />
+                </span>
+              ) : null}
+              {row.code ? (
+                <a className="code" href={row.code.href}>
+                  Code on {row.code.label}
+                </a>
+              ) : (
+                <span className="small">Code not public</span>
+              )}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function Rows({ rows }: { rows: ProjectRow[] }) {
+  return (
+    <ul className="timeline">
+      {rows.map((row) => (
+        <li key={row.name}>
+          <span className="when">{row.stack}</span>
+          <div>
+            <h3>{row.page ? <Link href={row.page}>{row.name}</Link> : row.name}</h3>
+            <p>{row.does}</p>
+            {row.results.map(([value, what]) => (
+              <p key={value} className="small">
+                <b>{value}</b> {what}
+              </p>
+            ))}
+            {row.code ? (
+              <p className="small">
+                <a href={row.code.href}>{row.code.label}</a>
+              </p>
+            ) : null}
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export default function ProjectsPage() {
   return (
     <>
-      <h1>Projects</h1>
-      <p className="lead intro">
-        The main projects, with what I measured, and then smaller projects and coursework.
+      <p className="crumbs">
+        <span>Work</span>
       </p>
-      <section className="block" aria-labelledby="main-h">
+      <h1>Projects</h1>
+      <p className="lead intro">The main projects, with what I measured, and then smaller projects and coursework.</p>
+      <section aria-labelledby="main-h">
         <h2 id="main-h" className="vh">
           Main projects
         </h2>
-        <Table rows={mainProjects} caption="Main projects" results />
+        <Cards rows={mainProjects} />
       </section>
       <section className="block" aria-labelledby="smaller-h">
         <h2 id="smaller-h">Smaller projects and coursework</h2>
-        <Table rows={smallerProjects} caption="Smaller projects and coursework" />
+        <Rows rows={smallerProjects} />
       </section>
     </>
   );

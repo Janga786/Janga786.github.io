@@ -71,7 +71,7 @@ const share = ((100 * timing.atMost6ms) / timing.cycles).toFixed(1);
 
 export function LoopHistogram({ wide, caption }: { wide: [number, number]; caption: React.ReactNode }) {
   return (
-    <figure>
+    <figure className="panel">
       <p className="fig-title">Time between motor commands in October&apos;s test runs: {share}% at 6 ms or less</p>
       <div
         role="img"
