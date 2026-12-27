@@ -125,10 +125,10 @@ export const embedded: Project = {
     {
       id: "vlsi",
       heading: "Chip design",
-      context: "Electric VLSI, SPICE, Cadence. CE 338 Digital VLSI Design, grade A.",
+      context: "Electric VLSI, SPICE. CE 338 Digital VLSI Design, grade A.",
       body: [
         "I designed and simulated an 8-bit ALU (438 transistors), a mirror-adder 8-bit ripple-carry adder and a ring oscillator in a 0.6 µm process.",
-        "I also completed Cadence Virtuoso labs and an RTL-to-GDSII flow. Nothing was fabricated, and there is no public repository for this part.",
+        "Nothing was fabricated, and there is no public repository for this part.",
       ],
     },
     {
