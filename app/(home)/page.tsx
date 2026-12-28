@@ -68,7 +68,7 @@ const smaller: { title: string; href: string; text: string }[] = [
   {
     title: "Kinematics library",
     href: "/projects/kuka-kr6-kinematics/",
-    text: "For an industrial arm, in Python, with 39 tests in CI.",
+    text: "For an industrial arm, in Python, with 48 tests in CI.",
   },
   {
     title: "Point-cloud algorithms",
@@ -187,7 +187,7 @@ export default function Home() {
               <div>
                 <dt>Now</dt>
                 <dd>
-                  B.S. Computer Engineering, Fort Lewis College<span>May 2027. GPA 3.65. Minor in Mathematics</span>
+                  B.S. Computer Engineering, Fort Lewis College<span>May 2027. GPA 3.67. Minor in Mathematics</span>
                 </dd>
               </div>
               <div>

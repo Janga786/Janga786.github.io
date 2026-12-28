@@ -8,7 +8,7 @@ export const kinematics: Project = {
   role: "Final project for Intro to Robotics at Fort Lewis College, grade A. Later cleaned up into a package.",
   stack: "Python, NumPy, tests in CI.",
   summary:
-    "A small Python package that works out where a KUKA KR 6 arm ends up for given joint angles, and which angles reach a given point. 39 tests, the main ones checking one method against another.",
+    "A small Python package that works out where a KUKA KR 6 arm ends up for given joint angles, and which angles reach a given point. 48 tests, the main ones checking one method against another.",
   code: [
     { label: "Repository", href: KUKA },
     {
@@ -56,7 +56,7 @@ export const kinematics: Project = {
   results: [
     {
       label: "Test suite",
-      value: "39 tests",
+      value: "48 tests",
       detail: "Run in CI on Linux and macOS across three Python versions.",
       where: "software",
       source: { label: "Tests", href: `${KUKA}/tree/main/tests` },
@@ -93,13 +93,13 @@ export const kinematics: Project = {
     "Course project for Intro to Robotics at Fort Lewis College.",
   ],
   seoDescription:
-    "A Python kinematics package for the KUKA KR 6 R900 sixx: forward and inverse kinematics, Jacobian and trajectories, with 39 tests run in CI.",
+    "A Python kinematics package for the KUKA KR 6 R900 sixx: forward and inverse kinematics, Jacobian and trajectories, with 48 tests run in CI.",
 };
 
 export const rethinkArms: Project = {
   slug: "legacy-robot-restoration-inspection",
   title: "A detector trained on rendered images, and two dead robot arms",
-  dateLabel: "May to September 2025",
+  dateLabel: "May to August 2025",
   role: "Solo project. Paid summer research at Fort Lewis College with Dr. Kevin Wedeward.",
   stack: "Python, YOLOv8, Blender, ROS 1 and ROS 2, Docker, Linux.",
   summary:

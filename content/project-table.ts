@@ -122,7 +122,7 @@ export const smallerProjects: ProjectRow[] = [
     name: "Kinematics library",
     page: "/projects/kuka-kr6-kinematics/",
     stack: "Python. Course final, 2026",
-    does: "Forward and inverse kinematics for an industrial arm, the main formulas checked against a second method. 39 tests run in CI.",
+    does: "Forward and inverse kinematics for an industrial arm, the main formulas checked against a second method. 48 tests run in CI.",
     results: [],
     code: { label: "GitHub", href: KUKA },
   },
