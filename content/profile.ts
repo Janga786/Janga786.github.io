@@ -4,7 +4,7 @@ import type { ExperienceItem, SkillGroup } from "@/lib/types";
 export const internship = {
   short: "Summer 2027 internship",
   role: "Summer 2027 internship in machine learning, perception or software engineering",
-  dates: "Available May 6 to August 2027",
+  dates: "Available mid-May to mid-August 2027",
 } as const;
 export const availability = `Looking for a ${internship.role}. ${internship.dates}.`;
 
@@ -43,7 +43,7 @@ export const profile = {
     {
       school: "Fort Lewis College",
       detail:
-        "B.S. Computer Engineering, expected May 2027. Minors in Mathematics and Business Administration. GPA 3.65 cumulative, 3.80 upper-division. Dean's List (2026).",
+        "B.S. Computer Engineering, expected May 2027. Minors in Mathematics and Business Administration. GPA 3.67 cumulative, 3.80 upper-division. Dean's List (2026).",
     },
   ],
 
@@ -94,7 +94,7 @@ export const experience: ExperienceItem[] = [
   {
     title: "Research assistant, computer vision and robotics",
     organization: "Fort Lewis College, advised by Dr. Kevin Wedeward. Paid, solo project",
-    dateLabel: "May to Sep 2025",
+    dateLabel: "May to Aug 2025",
     short: "Two dead robot arms brought back; a detector trained on rendered images.",
     summary:
       "Got two Rethink Robotics arms running again with no vendor support. Traced one boot failure to a dead CMOS battery that had reset the BIOS. Built a Blender pipeline that renders thermal images and trained a hotspot detector on them. The check on real frames was qualitative.",
