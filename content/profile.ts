@@ -19,6 +19,8 @@ export const courseList: [name: string, grade: string][] = [
   ["Microcontrollers", "A"],
   ["Embedded Devices: FPGA Design", "A"],
   ["Digital VLSI Design", "A"],
+  ["Analog Electronics", "A"],
+  ["Discrete Mathematics", "A-"],
 ];
 
 /** Who I am, in the wording of my resume. */
