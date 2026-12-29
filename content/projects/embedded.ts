@@ -1,5 +1,5 @@
 import type { Project } from "@/lib/types";
-import { MEGA, FPGA } from "@/content/repos";
+import { MEGA, FPGA, VLSI } from "@/content/repos";
 
 export const embedded: Project = {
   slug: "embedded-hardware-systems",
@@ -17,6 +17,7 @@ export const embedded: Project = {
         `${MEGA}/blob/42d120422075e17c987b5308d27204e082bbc4f5/bare-metal-adc-sampler/src/adc_sampler/adc_sampler.ino#L103-L145`,
     },
     { label: "FPGA labs", href: FPGA },
+    { label: "Chip design", href: VLSI },
   ],
   media: [],
   story: [
@@ -226,6 +227,9 @@ export const embedded: Project = {
             "The gates I drew first. Each is shown at its own scale.",
         },
       ],
+      links: [
+        { label: "Chip design files and ALU test", href: VLSI },
+      ],
     },
     {
       id: "on-the-robots",
@@ -248,7 +252,7 @@ export const embedded: Project = {
     "These are course labs. The PicoBlaze processor core is Xilinx's, and some support modules follow the course textbook; the repository lists what is third-party.",
     "The heart-rate monitor uses three of Digilent's files to start and drive the screen. They are not in the repository. The first number it shows, 72, is a starting value; a measured one appears at the second beat.",
     "The heart-rate number is not smoothed. In a longer recording it moved between 72 and 97 BPM within a few seconds, and I never compared it with another monitor.",
-    "The chip designs were never made. The ALU test covers the schematic, not the wiring in the layout. The layout was checked against the schematic for connections, not for transistor sizes. The files are not public.",
+    "The chip designs were never made. The ALU test covers the schematic, not the wiring in the layout. The layout was checked against the schematic for connections, not for transistor sizes.",
   ],
   credit: [],
   seoDescription:

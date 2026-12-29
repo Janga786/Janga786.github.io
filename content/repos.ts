@@ -7,6 +7,7 @@ export const CART = `${GH}/k1_checkout_validator`;
 export const HEX = `${GH}/hexapod-cpg`;
 export const MEGA = `${GH}/arduino-mega-microcontrollers`;
 export const FPGA = `${GH}/basys3-fpga-portfolio`;
+export const VLSI = `${GH}/cmos-vlsi-spice-portfolio`;
 export const KUKA = `${GH}/kuka-kr6-kinematics`;
 export const XEM = `${GH}/xembench`;
 export const LIDAR = `${GH}/lidar-pointcloud-motion-pipeline`;
