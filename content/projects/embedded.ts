@@ -6,9 +6,9 @@ export const embedded: Project = {
   title: "Firmware, FPGA and chip design",
   dateLabel: "2025 to 2026",
   role: "Course labs and course projects at Fort Lewis College, including one board of my own design.",
-  stack: "C on an ATmega2560, Verilog on a Basys 3, SPICE.",
+  stack: "C on an ATmega2560, Verilog on a Basys 3, chip layout in Electric VLSI.",
   summary:
-    "Register-level C with interrupts, an infrared serial link with checksums, a microcontroller board I designed, and a heart-rate monitor on an FPGA. All of it is from courses.",
+    "Register-level C with interrupts, an infrared serial link with checksums, a microcontroller board I designed, a heart-rate monitor on an FPGA, and an 8-bit ALU drawn by hand down to the chip layout. All of it is from courses.",
   code: [
     { label: "Microcontroller labs", href: MEGA },
     {
@@ -64,10 +64,21 @@ export const embedded: Project = {
       media: [
         {
           kind: "image",
+          src: "/media/atmega-board-layout.webp",
+          srcSmall: "/media/atmega-board-layout-800.webp",
+          width: 1109,
+          height: 693,
+          alt:
+            "Circuit board layout with red and blue traces. The main chip is left of center, with connectors for motors, a gyro and an ultrasonic sensor around the edges.",
+          caption:
+            "The finished layout in EAGLE. Red is the top copper, blue is the bottom.",
+        },
+        {
+          kind: "image",
           src: "/media/atmega-custom-board.webp",
           srcSmall: "/media/atmega-custom-board-800.webp",
-          width: 1455,
-          height: 1092,
+          width: 2000,
+          height: 1500,
           alt:
             "A green circuit board with small parts soldered on, connected to a battery pack, a round speaker, an ultrasonic sensor and a gyro module. The large square footprint in the middle is empty.",
           caption:
@@ -84,19 +95,19 @@ export const embedded: Project = {
       context: "Basys 3 (Artix-7), Verilog and PicoBlaze assembly. CE 433 final project.",
       body: [
         "A finger sensor feeds the FPGA's analog-to-digital converter. A small processor inside the FPGA (Xilinx's PicoBlaze) times the gap between beats, works out beats per minute and draws the number and the waveform on an OLED screen. The raw samples also go to an Arduino, which plots them on a PC.",
-        "In December 2026 I ran the assembled firmware on the processor core in simulation. Simulated beats every 800 ms showed 75 BPM, and every 500 ms showed 120.",
+        "In December 2026 the assembled firmware was tested on the processor core in simulation. Simulated beats every 800 ms showed 75 BPM, and every 500 ms showed 120.",
       ],
       media: [
         {
           kind: "video",
           src: "/media/fpga-heart-rate.mp4",
-          seconds: 9,
+          seconds: 4,
           poster: "/media/fpga-heart-rate-poster.webp",
-          width: 720,
-          height: 406,
+          width: 960,
+          height: 540,
           alt:
-            "A Basys 3 FPGA board with a small OLED screen plugged in. The screen reads HR and a number of BPM that changes.",
-          caption: "The monitor reading a live pulse. The number updates at each beat.",
+            "A Basys 3 FPGA board with a small OLED screen plugged in. The screen reads HR: 80 BPM above a nearly flat line.",
+          caption: "The monitor showing 80 BPM. The sensor is out of view.",
         },
       ],
       links: [
@@ -165,15 +176,62 @@ export const embedded: Project = {
       heading: "Chip design",
       context: "Electric VLSI, SPICE. CE 338 Digital VLSI Design, grade A.",
       body: [
-        "I designed and simulated an 8-bit ALU (438 transistors), a mirror-adder 8-bit ripple-carry adder and a ring oscillator in a 0.6 µm process.",
-        "Nothing was fabricated, and there is no public repository for this part.",
+        "I drew an 8-bit ALU by hand, first as a transistor schematic and then as a chip layout. It has 438 transistors in a 0.6 µm process and does AND, OR, add and subtract. The layout is about 0.87 by 0.34 mm.",
+        "I built it up from gates I also drew: NAND, NOR, AND, OR, XOR, a 2-to-1 mux and a 28-transistor mirror full adder. I made a ring oscillator too.",
+        "A SPICE test in December 2026 put 200 inputs through the ALU's circuit, 50 for each operation. All 200 gave the right answer, and the slowest settled in 3.7 ns.",
+      ],
+      media: [
+        {
+          kind: "image",
+          src: "/media/alu-layout.webp",
+          srcSmall: "/media/alu-layout-800.webp",
+          width: 2274,
+          height: 918,
+          alt:
+            "Chip layout of the 8-bit ALU: rows of small colored cells for each bit, joined by long horizontal and vertical metal wires.",
+          caption:
+            "The 8-bit ALU layout, drawn by hand in Electric VLSI.",
+        },
+        {
+          kind: "image",
+          src: "/media/alu-schematic.webp",
+          srcSmall: "/media/alu-schematic-800.webp",
+          width: 1842,
+          height: 1108,
+          alt:
+            "Schematic of the 8-bit ALU: inputs A, B, S0 and S1 on the left feed AND, OR, adder and mux blocks that lead to the output on the right.",
+          caption:
+            "The ALU schematic. S1 and S0 pick the operation, and S0 also inverts B for subtraction.",
+        },
+        {
+          kind: "image",
+          src: "/media/mirror-adder-layout.webp",
+          srcSmall: "/media/mirror-adder-layout-800.webp",
+          width: 2116,
+          height: 1088,
+          alt:
+            "Close-up chip layout of a one-bit full adder, with green transistor areas, pink gates, and blue and purple metal wires.",
+          caption:
+            "One bit of the adder: a 28-transistor mirror full adder.",
+        },
+        {
+          kind: "image",
+          src: "/media/gate-layouts.webp",
+          srcSmall: "/media/gate-layouts-800.webp",
+          width: 1960,
+          height: 1380,
+          alt:
+            "Six small chip layouts labeled NAND, NOR, AND, OR, XOR and 2-to-1 mux.",
+          caption:
+            "The gates I drew first. Each is shown at its own scale.",
+        },
       ],
     },
     {
       id: "on-the-robots",
       heading: "The same work on robots",
       body: [
-        "On the robot arm I brought up seven motors over CAN and built the loop that commands them. On the six-legged robot I designed the electrical system (Arduino Mega, 9-axis IMU, bump sensors, LiPo battery with a separate servo supply) and extended the firmware.",
+        "On the robot arm I brought up seven motors over CAN and built the loop that commands them. On the six-legged robot I designed the electrical system (Arduino Mega, 9-axis IMU, bump sensors, LiPo battery with a separate servo supply) and designed the firmware on top of open-source walking code.",
       ],
       links: [
         { label: "Control software for a robot arm", href: "/projects/rebot-crack-inspection/" },
@@ -187,11 +245,12 @@ export const embedded: Project = {
     "The public repository has the ADC sampler, the IR link, the timer-interrupt music box and the bring-up sketches for the self-balancing robot's sensors and motor driver. The SPI and SD-card labs are not in it. Some sketches started from lab templates.",
     "No demo of the board or of the balancing robot is claimed.",
     "I do not have a photo of my board with the main chip on it, and the repository has no test record of it.",
-    "The schematic, board file and Gerbers in the repository are not all from the same revision. The board file there has parts placed but no routed copper; the routed copper is in the Gerbers.",
     "These are course labs. The PicoBlaze processor core is Xilinx's, and some support modules follow the course textbook; the repository lists what is third-party.",
     "The heart-rate monitor uses three of Digilent's files to start and drive the screen. They are not in the repository. The first number it shows, 72, is a starting value; a measured one appears at the second beat.",
+    "The heart-rate number is not smoothed. In a longer recording it moved between 72 and 97 BPM within a few seconds, and I never compared it with another monitor.",
+    "The chip designs were never made. The ALU test covers the schematic, not the wiring in the layout. The layout was checked against the schematic for connections, not for transistor sizes. The files are not public.",
   ],
   credit: [],
   seoDescription:
-    "Register-level C with interrupts on an ATmega2560, an infrared serial link with checksums, a microcontroller board of my own, an FPGA heart-rate monitor and an ALU in SPICE. Coursework.",
+    "Register-level C with interrupts on an ATmega2560, an infrared serial link with checksums, a microcontroller board of my own, an FPGA heart-rate monitor and an 8-bit ALU drawn by hand down to the chip layout. Coursework.",
 };
