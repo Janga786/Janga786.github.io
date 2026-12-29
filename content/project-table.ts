@@ -1,4 +1,4 @@
-import { ARM, CART, CPP, FPGA, GH, HEX, K1, KUKA, LIDAR, MEGA, RELAY, XEM } from "@/content/repos";
+import { ARM, CART, CPP, FPGA, VLSI, GH, HEX, K1, KUKA, LIDAR, MEGA, RELAY, XEM } from "@/content/repos";
 import type { NavItem } from "@/lib/types";
 
 export interface ProjectRow {
@@ -156,6 +156,7 @@ export const smallerProjects: ProjectRow[] = [
     stack: "Electric VLSI, SPICE. Coursework, 2025",
     does: "A 438-transistor chip design, from single gates up to the full layout. It gave the right answer for all 200 inputs in a circuit simulation. It was never made.",
     results: [],
+    code: { label: "GitHub", href: VLSI },
   },
   {
     name: "FPGA labs",
