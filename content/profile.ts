@@ -54,6 +54,7 @@ export const profile = {
     "Katz School of Business Leadership Award, Fort Lewis College (2024).",
     "Selected for the Goldman Sachs Emerging Leaders Series (2024).",
     "Dean's List (2026).",
+    "Undergraduate research supply grant, $1,000, for the crack-following robot arm (2026 to 2027), and a $500 travel grant (2026), Fort Lewis College.",
   ],
 
   leadership: [

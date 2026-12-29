@@ -126,8 +126,8 @@ export const rethinkArms: Project = {
       width: 1600,
       height: 1200,
       alt:
-        "A red and gray two-armed Baxter robot powered on in a lab with its arms raised, and a laptop in the foreground showing a robot model on a grid.",
-      caption: "Baxter powered on in the lab, with a robot model open on the laptop in front.",
+        "A red one-armed Sawyer robot with its arm raised, a two-armed Baxter robot behind it, and a laptop in front showing a robot model on a grid.",
+      caption: "Sawyer in front and Baxter behind it, with a robot model open on the laptop.",
     },
     {
       kind: "image",
