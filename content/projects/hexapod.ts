@@ -8,7 +8,7 @@ export const hexapod: Project = {
   role: "Team lead, four people, paid. Advised by Dr. Charles Hakes at Fort Lewis College.",
   stack: "Arduino C on an ATmega2560; Python for the simulator.",
   summary:
-    "One loop on a microcontroller reads the sensors, takes commands and drives 18 servos. I extended the firmware, designed the electrical system and built a separate gait simulator in Python.",
+    "One loop on a microcontroller reads the sensors, takes commands and drives 18 servos. I 3D-printed and assembled the robot, designed its electrical system, and designed the firmware on top of open-source walking code. I also built a separate gait simulator in Python.",
   code: [
     { label: "Repository", href: HEX },
     {
@@ -83,7 +83,8 @@ export const hexapod: Project = {
       id: "context",
       heading: "The robot",
       body: [
-        "We built it for the 2026 Colorado Robotics Challenge, presented by NASA's Colorado Space Grant Consortium and held on 11 April at Great Sand Dunes National Park. The chassis and the original gamepad firmware are an open-source design by Mark W. I replaced the gamepad with a command input and added the sensing.",
+        "We built it for the 2026 Colorado Robotics Challenge, presented by NASA's Colorado Space Grant Consortium and held on 11 April at Great Sand Dunes National Park. The chassis and the original gamepad firmware are an open-source design by Mark W. I 3D-printed all the parts, assembled the robot and designed its electrical system.",
+        "Mark W's code gave us walking and inverse kinematics. The rest of the firmware is ours: the command input, the state machine, heading hold, bump avoidance and the gyro calibration.",
       ],
     },
     {
@@ -143,7 +144,7 @@ export const hexapod: Project = {
   ],
   credit: [
     "A four-person team; I was the team lead, and the role was paid. Advisor: Dr. Charles Hakes.",
-    "The 3D-printed chassis design and the original gamepad firmware are Mark W's open-source hexapod. The firmware I extended starts from his.",
+    "The 3D-printed chassis design and the original gamepad firmware are Mark W's open-source hexapod. Our firmware starts from his.",
     "Field photos courtesy of Fort Lewis College, used with permission.",
   ],
   seoDescription:
