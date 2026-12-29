@@ -8,7 +8,7 @@ export const embedded: Project = {
   role: "Course labs and course projects at Fort Lewis College, including one board of my own design.",
   stack: "C on an ATmega2560, Verilog on a Basys 3, SPICE.",
   summary:
-    "Register-level C with interrupts, an infrared serial link with checksums, a microcontroller board I designed, and digital logic on an FPGA. All of it is from courses.",
+    "Register-level C with interrupts, an infrared serial link with checksums, a microcontroller board I designed, and a heart-rate monitor on an FPGA. All of it is from courses.",
   code: [
     { label: "Microcontroller labs", href: MEGA },
     {
@@ -61,8 +61,46 @@ export const embedded: Project = {
         "My own board, separate from the course board. I did schematic capture and 2-layer PCB layout in Autodesk EAGLE, then assembled and programmed it as the controller for a self-balancing robot (MPU-6050 IMU, TB6612FNG motor driver).",
         "The EAGLE schematic and board files and the Gerbers are in the repository.",
       ],
+      media: [
+        {
+          kind: "image",
+          src: "/media/atmega-custom-board.webp",
+          srcSmall: "/media/atmega-custom-board-800.webp",
+          width: 1455,
+          height: 1092,
+          alt:
+            "A green circuit board with small parts soldered on, connected to a battery pack, a round speaker, an ultrasonic sensor and a gyro module. The large square footprint in the middle is empty.",
+          caption:
+            "My board with its parts soldered on, in December 2025, before the main chip went on. That is the empty square in the middle.",
+        },
+      ],
       links: [
         { label: "Board design files", href: `${MEGA}/tree/main/custom-mega-pcb` },
+      ],
+    },
+    {
+      id: "heart-rate",
+      heading: "A heart-rate monitor on an FPGA",
+      context: "Basys 3 (Artix-7), Verilog and PicoBlaze assembly. CE 433 final project.",
+      body: [
+        "A finger sensor feeds the FPGA's analog-to-digital converter. A small processor inside the FPGA (Xilinx's PicoBlaze) times the gap between beats, works out beats per minute and draws the number and the waveform on an OLED screen. The raw samples also go to an Arduino, which plots them on a PC.",
+        "In December 2026 I ran the assembled firmware on the processor core in simulation. Simulated beats every 800 ms showed 75 BPM, and every 500 ms showed 120.",
+      ],
+      media: [
+        {
+          kind: "video",
+          src: "/media/fpga-heart-rate.mp4",
+          seconds: 9,
+          poster: "/media/fpga-heart-rate-poster.webp",
+          width: 720,
+          height: 406,
+          alt:
+            "A Basys 3 FPGA board with a small OLED screen plugged in. The screen reads HR and a number of BPM that changes.",
+          caption: "The monitor reading a live pulse. The number updates at each beat.",
+        },
+      ],
+      links: [
+        { label: "Heart-rate monitor", href: `${FPGA}/tree/main/pmod-oled-system` },
       ],
     },
     {
@@ -70,7 +108,7 @@ export const embedded: Project = {
       heading: "FPGA logic in Verilog",
       context: "Basys 3 (Artix-7), Verilog, Vivado. CE 433 Embedded Devices, grade A.",
       body: [
-        "I built an LCD driver, traffic-light state machines with a testbench, and small systems on Xilinx's PicoBlaze processor, programmed in assembly.",
+        "I built an LCD driver, traffic-light state machines with a testbench, and small systems on Xilinx's PicoBlaze processor, programmed in assembly. One of them is driven only by interrupts: it counts button presses, or pulses from a function generator.",
         "One lab sends analog readings from the FPGA to an Arduino over a clocked three-wire link. I checked the link on an oscilloscope; the capture below shows the 500 Hz clock against the select line.",
       ],
       media: [
@@ -148,12 +186,12 @@ export const embedded: Project = {
     "The course board used for the labs is the course's design. I soldered it, tested it and built the firmware.",
     "The public repository has the ADC sampler, the IR link, the timer-interrupt music box and the bring-up sketches for the self-balancing robot's sensors and motor driver. The SPI and SD-card labs are not in it. Some sketches started from lab templates.",
     "No demo of the board or of the balancing robot is claimed.",
-    "I do not have a photo of the assembled board yet, and the repository has no test record of it.",
+    "I do not have a photo of my board with the main chip on it, and the repository has no test record of it.",
     "The schematic, board file and Gerbers in the repository are not all from the same revision. The board file there has parts placed but no routed copper; the routed copper is in the Gerbers.",
     "These are course labs. The PicoBlaze processor core is Xilinx's, and some support modules follow the course textbook; the repository lists what is third-party.",
-    "The Verilog top-level for the OLED heart-rate build is not in the repository. Its assembly firmware and the clips are the record of that build.",
+    "The heart-rate monitor uses three of Digilent's files to start and drive the screen. They are not in the repository. The first number it shows, 72, is a starting value; a measured one appears at the second beat.",
   ],
   credit: [],
   seoDescription:
-    "Register-level C with interrupts on an ATmega2560, an infrared serial link with checksums, a microcontroller board of my own, FPGA logic in Verilog and an ALU in SPICE. Coursework.",
+    "Register-level C with interrupts on an ATmega2560, an infrared serial link with checksums, a microcontroller board of my own, an FPGA heart-rate monitor and an ALU in SPICE. Coursework.",
 };

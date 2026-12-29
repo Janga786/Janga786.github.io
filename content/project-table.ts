@@ -80,7 +80,7 @@ export const mainProjects: ProjectRow[] = [
     image: "/media/hexapod-sand-800.webp",
     page: "/projects/hexapod-nasa-challenge/",
     stack: "Arduino C, Python. 2025 to 2026. Led a team of four",
-    does: "I extended an open-source firmware: one loop reads the sensors, takes commands and drives 18 servos. A separate gait simulator in Python has not driven the robot.",
+    does: "I printed and assembled the robot and designed its firmware on top of open-source walking code. One loop reads the sensors, takes commands and drives 18 servos. A separate gait simulator in Python has not driven the robot.",
     results: [["34 tests", "of the simulator, run in CI"]],
     code: { label: "GitHub", href: HEX },
   },
@@ -141,6 +141,14 @@ export const smallerProjects: ProjectRow[] = [
     does: "Schematic, two-layer layout, assembly and programming of an ATmega2560 board.",
     results: [],
     code: { label: "Design files", href: `${MEGA}/tree/main/custom-mega-pcb` },
+  },
+  {
+    name: "Heart-rate monitor on an FPGA",
+    page: `${labs}#heart-rate`,
+    stack: "Verilog, PicoBlaze assembly. Course final, 2026",
+    does: "Reads a finger sensor, works out beats per minute on a processor inside the FPGA, and draws the number and waveform on a small screen.",
+    results: [],
+    code: { label: "GitHub", href: `${FPGA}/tree/main/pmod-oled-system` },
   },
   {
     name: "FPGA and chip design labs",

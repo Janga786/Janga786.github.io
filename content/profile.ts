@@ -59,7 +59,7 @@ export const profile = {
   leadership: [
     "Co-Founder and President, Entrepreneurial Ventures Association (2023 to 2024). Led an eight-person executive team to New Registered Student Organization of the Year, ran a pitch competition allocating $1,500 in micro-grants, and helped bring NASA's Technology Transfer University (T2U) program to campus.",
     "Student Representative, Strategic Implementation Committee, Fort Lewis College (2025 to 2026). One of four students working with the college president, trustees and deans on the 2025 to 2030 Strategic Plan.",
-    "STEM Tutor, Fort Lewis College (2024 to 2025). Tutored math, physics and programming.",
+    "STEM Tutor, Fort Lewis College (2024 to present, with short breaks). Tutors math, physics and programming.",
   ],
 } as const;
 
@@ -70,7 +70,7 @@ export const experience: ExperienceItem[] = [
     dateLabel: "Sep 2026 to present",
     short: "Perception, control software, motor bring-up and all testing for one arm.",
     summary:
-      "The arm finds, maps and traces a 3D-printed crack with a wrist depth camera in 7 of 9 full runs. Built the filter that decides which marks are a crack, and a test that scores the detected line against a plate of known shape: 0.45 mm mean error on 12 real frames. Brought up seven motors over CAN and built the 200 Hz Python loop that commands them, the arm's inverse kinematics, and a guard that checks every command.",
+      "The arm finds, maps and traces a 3D-printed crack with a wrist depth camera in 7 of 9 full runs. Built the filter that decides which marks are a crack, and a test that scores the detected line against a plate of known shape: 0.45 mm mean error on 12 real frames. Assembled the arm from a kit, brought up its seven motors over CAN and built the 200 Hz Python loop that commands them, the arm's inverse kinematics, and a guard that checks every command.",
     href: "/projects/rebot-crack-inspection/",
   },
   {
@@ -86,9 +86,9 @@ export const experience: ExperienceItem[] = [
     title: "Team lead, Colorado Robotics Challenge",
     organization: "Presented by NASA's Colorado Space Grant Consortium. Advised by Dr. Charles Hakes. Paid, team of four",
     dateLabel: "Oct 2025 to Apr 2026",
-    short: "Firmware and electrical system of a six-legged robot.",
+    short: "Build, firmware and electrical system of a six-legged robot.",
     summary:
-      "Led a four-person team building an autonomous six-legged robot with 18 servos. Designed its electrical system and extended its open-source Arduino firmware with a state machine, heading hold and bump avoidance. Built a separate gait simulator in Python, open source with 34 tests in CI. It has not driven the robot.",
+      "Led a four-person team building an autonomous six-legged robot with 18 servos. 3D-printed and assembled it, designed its electrical system, and built its firmware on open-source walking code: a state machine, heading hold and bump avoidance. Built a separate gait simulator in Python, open source with 34 tests in CI. It has not driven the robot.",
     href: "/projects/hexapod-nasa-challenge/",
   },
   {

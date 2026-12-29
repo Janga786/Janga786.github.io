@@ -108,7 +108,7 @@ export const arm: Project = {
       heading: "The job",
       body: [
         "The task is to find a crack in the wrist camera's image, turn it into a path in 3D, and follow that path from a few centimeters above the plate.",
-        "The arm is a commercial one with six joints and a gripper. Each of its seven motors has its own driver, which holds the position it was last given. My program has to give every motor a new command every 5 ms: a position, a speed, two gains and a torque. A wrong command moves a real arm, and a missing one leaves the motors following the last.",
+        "The arm is a commercial kit with six joints and a gripper. I assembled it from parts, wired it, gave each motor its ID over a serial adapter, and set the joint zeros. Each of its seven motors has its own driver, which holds the position it was last given. My program has to give every motor a new command every 5 ms: a position, a speed, two gains and a torque. A wrong command moves a real arm, and a missing one leaves the motors following the last.",
       ],
     },
     {
