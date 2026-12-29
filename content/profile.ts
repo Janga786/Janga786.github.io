@@ -45,7 +45,7 @@ export const profile = {
     {
       school: "Fort Lewis College",
       detail:
-        "B.S. Computer Engineering, expected May 2027. Minors in Mathematics and Business Administration. GPA 3.67 cumulative, 3.80 upper-division. Dean's List (2026).",
+        "B.S. Computer Engineering, expected May 2027. Minors in Mathematics and Business Administration. GPA 3.67 cumulative, 3.83 upper-division. Dean's List (2026).",
     },
   ],
 
